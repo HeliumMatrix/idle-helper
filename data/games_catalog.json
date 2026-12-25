@@ -1,0 +1,159 @@
+{
+ "updated": "2026-12-08",
+ "games": [
+  {
+   "key": "cividle",
+   "title": "放置文明 CivIdle",
+   "status": "ready",
+   "source": "app.asar 配方表",
+   "difficulty": "done"
+  },
+  {
+   "key": "industryidle",
+   "title": "放置工业 Industry Idle",
+   "status": "ready",
+   "source": "app.asar 建筑表 + 存档价格",
+   "difficulty": "done"
+  },
+  {
+   "key": "foundry",
+   "title": "FOUNDRY",
+   "status": "ready",
+   "source": "Templates YAML + locale .mo",
+   "difficulty": "done"
+  },
+  {
+   "key": "factorio",
+   "title": "异星工厂 Factorio",
+   "status": "planned",
+   "source": "官方 factorio-data (Lua) / 社区 JSON",
+   "difficulty": "medium"
+  },
+  {
+   "key": "satisfactory",
+   "title": "Satisfactory",
+   "status": "planned",
+   "source": "SatisfactoryTools data.json",
+   "difficulty": "medium"
+  },
+  {
+   "key": "mindustry",
+   "title": "Mindustry",
+   "status": "planned",
+   "source": "开源仓库 Java 内容 / 模组 JSON",
+   "difficulty": "medium"
+  },
+  {
+   "key": "dsp",
+   "title": "戴森球计划 DSP",
+   "status": "planned",
+   "source": "本机 Unity 资源 + Locale",
+   "difficulty": "hard"
+  },
+  {
+   "key": "shapez2",
+   "title": "Shapez 2",
+   "status": "planned",
+   "source": "游戏数据",
+   "difficulty": "medium"
+  },
+  {
+   "key": "captainindustry",
+   "title": "Captain of Industry",
+   "status": "consider",
+   "source": "Unity 资源",
+   "difficulty": "hard"
+  },
+  {
+   "key": "oni",
+   "title": "缺氧 Oxygen Not Included",
+   "status": "consider",
+   "source": "Unity 资源 + 社区数据库",
+   "difficulty": "hard"
+  },
+  {
+   "key": "anno1800",
+   "title": "Anno 1800",
+   "status": "consider",
+   "source": ".rda 归档 + 社区计算器",
+   "difficulty": "medium-hard"
+  },
+  {
+   "key": "factorytown",
+   "title": "Factory Town",
+   "status": "consider",
+   "source": "Unity 资源",
+   "difficulty": "medium"
+  },
+  {
+   "key": "desynced",
+   "title": "Desynced",
+   "status": "consider",
+   "source": "Unity 资源",
+   "difficulty": "medium"
+  },
+  {
+   "key": "techtonica",
+   "title": "Techtonica",
+   "status": "low",
+   "source": "UE .pak",
+   "difficulty": "hard"
+  },
+  {
+   "key": "railgrade",
+   "title": "RAILGRADE",
+   "status": "low",
+   "source": "UE .pak（本机已装）",
+   "difficulty": "hard"
+  },
+  {
+   "key": "endfield",
+   "title": "明日方舟：终末地",
+   "status": "skip",
+   "source": "仅线上数据",
+   "difficulty": "unsafe"
+  }
+ ],
+ "mods": [
+  {
+   "key": "factorio-k2",
+   "title": "Factorio: Krastorio 2",
+   "base": "factorio"
+  },
+  {
+   "key": "factorio-se",
+   "title": "Factorio: Space Exploration",
+   "base": "factorio"
+  },
+  {
+   "key": "factorio-ba",
+   "title": "Factorio: Bob's/Angel's",
+   "base": "factorio"
+  },
+  {
+   "key": "factorio-py",
+   "title": "Factorio: Pyanodons",
+   "base": "factorio"
+  },
+  {
+   "key": "dsp-genesisbook",
+   "title": "DSP: 创世之书 GenesisBook",
+   "base": "dsp"
+  },
+  {
+   "key": "dsp-moremegastructure",
+   "title": "DSP: MoreMegaStructure",
+   "base": "dsp"
+  },
+  {
+   "key": "foundry-mods",
+   "title": "FOUNDRY 模组（创意工坊）",
+   "base": "foundry"
+  },
+  {
+   "key": "mindustry-mods",
+   "title": "Mindustry 模组（JSON）",
+   "base": "mindustry"
+  }
+ ]
+}

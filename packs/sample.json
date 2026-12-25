@@ -1,0 +1,125 @@
+{
+ "key": "sample",
+ "title": "示例（合成数据，用于演示与测试）",
+ "features": {
+  "construction": true,
+  "power": true,
+  "map": false,
+  "rate_unit": "每分"
+ },
+ "notes": [
+  "这是编造的示例配方，不含任何真实游戏数据",
+  "用于 clone 后立刻跑通界面"
+ ],
+ "items": {
+  "ore": {
+   "zh": "矿石",
+   "en": "Ore"
+  },
+  "plate": {
+   "zh": "板材",
+   "en": "Plate"
+  },
+  "gear": {
+   "zh": "齿轮",
+   "en": "Gear"
+  },
+  "power": {
+   "zh": "电力",
+   "en": "Power"
+  }
+ },
+ "buildings": {
+  "mine": {
+   "zh": "矿机",
+   "size": [
+    2,
+    2
+   ]
+  },
+  "smelter": {
+   "zh": "熔炉",
+   "size": [
+    2,
+    2
+   ]
+  },
+  "assembler": {
+   "zh": "装配机",
+   "size": [
+    3,
+    3
+   ]
+  },
+  "generator": {
+   "zh": "发电机",
+   "size": [
+    2,
+    2
+   ]
+  }
+ },
+ "units": [
+  {
+   "id": "mine::ore",
+   "building": "mine",
+   "label_zh": "矿机－矿石",
+   "input": {},
+   "output": {
+    "ore": 30
+   },
+   "construction": {
+    "plate": 5
+   },
+   "power": -5
+  },
+  {
+   "id": "smelter::plate",
+   "building": "smelter",
+   "label_zh": "熔炉－板材",
+   "input": {
+    "ore": 30
+   },
+   "output": {
+    "plate": 15
+   },
+   "construction": {
+    "plate": 10
+   },
+   "power": -10
+  },
+  {
+   "id": "assembler::gear",
+   "building": "assembler",
+   "label_zh": "装配机－齿轮",
+   "input": {
+    "plate": 10
+   },
+   "output": {
+    "gear": 5
+   },
+   "construction": {
+    "plate": 20
+   },
+   "power": -20
+  },
+  {
+   "id": "generator::power",
+   "building": "generator",
+   "label_zh": "发电机－电力",
+   "input": {},
+   "output": {
+    "power": 50
+   },
+   "construction": {
+    "plate": 8
+   },
+   "power": 0
+  }
+ ],
+ "goals": {
+  "tech": "gear",
+  "econ": null
+ },
+ "title_en": "Sample (synthetic)"
+}

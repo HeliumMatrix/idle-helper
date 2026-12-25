@@ -1,0 +1,79 @@
+{
+ "key": "mygame",
+ "title": "我的游戏",
+ "features": {
+  "construction": true,
+  "power": false,
+  "map": false,
+  "rate_unit": "每分"
+ },
+ "notes": [
+  "数据来源、已知简化写在这里"
+ ],
+ "items": {
+  "ore": {
+   "zh": "矿石",
+   "en": "Ore"
+  },
+  "plate": {
+   "zh": "板材",
+   "en": "Plate"
+  },
+  "gear": {
+   "zh": "齿轮",
+   "en": "Gear"
+  }
+ },
+ "buildings": {
+  "smelter": {
+   "zh": "熔炉",
+   "size": [
+    2,
+    2
+   ]
+  },
+  "assembler": {
+   "zh": "装配机",
+   "size": [
+    3,
+    3
+   ]
+  }
+ },
+ "units": [
+  {
+   "id": "smelter::plate",
+   "building": "smelter",
+   "label_zh": "熔炉－板材",
+   "input": {
+    "ore": 2
+   },
+   "output": {
+    "plate": 1
+   },
+   "construction": {
+    "plate": 5
+   },
+   "power": -10
+  },
+  {
+   "id": "assembler::gear",
+   "building": "assembler",
+   "label_zh": "装配机－齿轮",
+   "input": {
+    "plate": 2
+   },
+   "output": {
+    "gear": 1
+   },
+   "construction": {
+    "plate": 10
+   },
+   "power": -20
+  }
+ ],
+ "goals": {
+  "tech": "gear",
+  "econ": null
+ }
+}

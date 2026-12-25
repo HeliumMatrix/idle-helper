@@ -1,0 +1,1083 @@
+{
+ "source": "IndustryIdle app.asar (read-only extraction)",
+ "total_registrations": 468,
+ "parsed": 110,
+ "excluded_dlc": 79,
+ "buildings": {
+  "LumberMill": {
+   "input": {
+    "Wood": 2.0
+   },
+   "output": {
+    "Lumb": 1.0
+   },
+   "power": -2.0
+  },
+  "PaperMill": {
+   "input": {
+    "Wood": 2.0
+   },
+   "output": {
+    "Paper": 1.0
+   },
+   "power": -2.0
+  },
+  "SteelMill": {
+   "input": {
+    "Fe": 2.0,
+    "Coal": 1.0
+   },
+   "output": {
+    "Steel": 1.0
+   },
+   "power": -2.0
+  },
+  "OilRefinery": {
+   "input": {
+    "Oil": 2.0
+   },
+   "output": {
+    "Petrol": 1.0,
+    "Pla": 1.0
+   },
+   "power": -2.0
+  },
+  "GasProcessingPlant": {
+   "input": {
+    "Gas": 1.0
+   },
+   "output": {
+    "Pla": 1.0
+   },
+   "power": -2.0
+  },
+  "UraniumEnrichmentPlant": {
+   "input": {
+    "U": 10.0
+   },
+   "output": {
+    "ErU": 1.0
+   },
+   "power": -10.0
+  },
+  "SemiconductorFactory": {
+   "input": {
+    "Si": 2.0,
+    "Fe": 1.0,
+    "Coal": 1.0
+   },
+   "output": {
+    "Sem": 1.0
+   },
+   "power": -4.0
+  },
+  "CircuitFoundry": {
+   "input": {
+    "Sem": 2.0,
+    "Cu": 1.0
+   },
+   "output": {
+    "IC": 1.0
+   },
+   "power": -4.0
+  },
+  "ChipManufacturer": {
+   "input": {
+    "Cu": 6.0,
+    "Si": 6.0,
+    "Al": 6.0
+   },
+   "output": {
+    "IC": 1.0,
+    "Sci": 1.0
+   },
+   "power": -4.0
+  },
+  "PhoneFactory": {
+   "input": {
+    "Bat": 1.0,
+    "Al": 2.0,
+    "Cam": 1.0,
+    "Scr": 1.0,
+    "IC": 2.0,
+    "Pla": 3.0
+   },
+   "output": {
+    "Phone": 1.0
+   },
+   "power": -6.0
+  },
+  "RobotFactory": {
+   "input": {
+    "Bat": 1.0,
+    "Al": 2.0,
+    "Sem": 2.0,
+    "Steel": 2.0
+   },
+   "output": {
+    "Rob": 1.0
+   },
+   "power": -5.0
+  },
+  "ToyFactory": {
+   "input": {
+    "Pla": 2.0,
+    "Bat": 1.0
+   },
+   "output": {
+    "Toy": 1.0
+   },
+   "power": -2.0
+  },
+  "ShoeFactory": {
+   "input": {
+    "Pla": 2.0
+   },
+   "output": {
+    "Sho": 2.0
+   },
+   "power": -2.0
+  },
+  "ClothingFactory": {
+   "input": {
+    "Pla": 1.0,
+    "Paper": 1.0
+   },
+   "output": {
+    "Clo": 3.0
+   },
+   "power": -2.0
+  },
+  "FashionFactory": {
+   "input": {
+    "Sho": 5.0,
+    "Clo": 5.0
+   },
+   "output": {
+    "Fas": 1.0
+   },
+   "power": -2.0
+  },
+  "BatteryFactory": {
+   "input": {
+    "Al": 1.0,
+    "Coal": 1.0,
+    "Fe": 1.0
+   },
+   "output": {
+    "Bat": 1.0
+   },
+   "power": -4.0
+  },
+  "TitaniumAlloyPlant": {
+   "input": {
+    "Cr": 1.0,
+    "Steel": 1.0
+   },
+   "output": {
+    "Ti": 1.0
+   },
+   "power": -4.0
+  },
+  "ChromiumAlloyPlant": {
+   "input": {
+    "Li": 1.0,
+    "Al": 1.0
+   },
+   "output": {
+    "Cr": 1.0
+   },
+   "power": -4.0
+  },
+  "GalvanicBatteryFactory": {
+   "input": {
+    "Cu": 2.0,
+    "Si": 1.0
+   },
+   "output": {
+    "Bat": 1.0
+   },
+   "power": -1.0
+  },
+  "ScreenFactory": {
+   "input": {
+    "Glass": 1.0,
+    "Pla": 2.0,
+    "Si": 1.0
+   },
+   "output": {
+    "Scr": 1.0
+   },
+   "power": -3.0
+  },
+  "CameraFactory": {
+   "input": {
+    "Al": 1.0,
+    "Glass": 1.0,
+    "Sem": 1.0,
+    "Pla": 2.0,
+    "Bat": 1.0
+   },
+   "output": {
+    "Cam": 1.0
+   },
+   "power": -6.0
+  },
+  "ComputerFactory": {
+   "input": {
+    "Bat": 2.0,
+    "Al": 2.0,
+    "Scr": 1.0,
+    "IC": 2.0,
+    "Pla": 2.0
+   },
+   "output": {
+    "PC": 1.0
+   },
+   "power": -6.0
+  },
+  "SuperComputerLab": {
+   "input": {
+    "PC": 10.0,
+    "IC": 10.0,
+    "Fib": 10.0
+   },
+   "output": {
+    "SuCp": 1.0
+   },
+   "power": -15.0
+  },
+  "QuantumComputerLab": {
+   "input": {
+    "SuCp": 10.0,
+    "ErU": 100.0,
+    "WWW": 5.0
+   },
+   "output": {
+    "QtCp": 1.0
+   },
+   "power": -30.0
+  },
+  "BitcoinFarm": {
+   "input": {
+    "PC": 5.0,
+    "IC": 5.0
+   },
+   "output": {
+    "Bit": 1.0
+   },
+   "power": -100.0
+  },
+  "DogecoinFarm": {
+   "input": {
+    "Bit": 1.0,
+    "Fas": 5.0,
+    "Toy": 5.0
+   },
+   "output": {
+    "Doge": 1.0
+   },
+   "power": -100.0
+  },
+  "CarFactory": {
+   "input": {
+    "Eng": 1.0,
+    "Steel": 10.0,
+    "Sem": 2.0,
+    "Glass": 2.0,
+    "Al": 2.0,
+    "Pla": 5.0,
+    "Petrol": 10.0,
+    "Lumb": 2.0
+   },
+   "output": {
+    "Car": 1.0
+   },
+   "power": -4.0
+  },
+  "EngineFactory": {
+   "input": {
+    "Steel": 2.0,
+    "Al": 1.0,
+    "Pla": 1.0
+   },
+   "output": {
+    "Eng": 1.0
+   },
+   "power": -2.0
+  },
+  "JetEngineFactory": {
+   "input": {
+    "Eng": 2.0,
+    "Al": 2.0,
+    "Steel": 2.0
+   },
+   "output": {
+    "Jet": 1.0
+   },
+   "power": -4.0
+  },
+  "GunFactory": {
+   "input": {
+    "Steel": 1.0,
+    "Pla": 1.0,
+    "Lumb": 1.0
+   },
+   "output": {
+    "Gun": 1.0
+   },
+   "power": -2.0
+  },
+  "RadarFactory": {
+   "input": {
+    "Al": 2.0,
+    "Sem": 2.0,
+    "Bat": 2.0
+   },
+   "output": {
+    "Radar": 1.0
+   },
+   "power": -2.0
+  },
+  "ArtilleryFactory": {
+   "input": {
+    "Dynm": 2.0,
+    "Gun": 2.0,
+    "Steel": 2.0
+   },
+   "output": {
+    "Art": 1.0
+   },
+   "power": -2.0
+  },
+  "MissileFactory": {
+   "input": {
+    "Art": 10.0,
+    "Radar": 8.0,
+    "Dynm": 6.0,
+    "Pplt": 6.0,
+    "Jet": 6.0
+   },
+   "output": {
+    "Mis": 1.0
+   },
+   "power": -5.0
+  },
+  "AtomicBombFactory": {
+   "input": {
+    "ErU": 10.0,
+    "Dynm": 10.0,
+    "Al": 10.0,
+    "Fe": 10.0
+   },
+   "output": {
+    "Abom": 1.0
+   },
+   "power": -5.0
+  },
+  "NuclearMissileFactory": {
+   "input": {
+    "Abom": 5.0,
+    "Mis": 5.0,
+    "Ti": 5.0
+   },
+   "output": {
+    "Nmis": 1.0
+   },
+   "power": -5.0
+  },
+  "DynamiteFactory": {
+   "input": {
+    "Wood": 2.0,
+    "Oil": 2.0,
+    "Coal": 1.0
+   },
+   "output": {
+    "Dynm": 1.0
+   },
+   "power": -2.0
+  },
+  "LiquidPropellantFactory": {
+   "input": {
+    "Petrol": 10.0
+   },
+   "output": {
+    "Pplt": 1.0
+   },
+   "power": -4.0
+  },
+  "GasPropellantFactory": {
+   "input": {
+    "Gas": 24.0
+   },
+   "output": {
+    "Pplt": 1.0
+   },
+   "power": -4.0
+  },
+  "RocketFactory": {
+   "input": {
+    "Radar": 5.0,
+    "Steel": 5.0,
+    "Jet": 5.0,
+    "Pplt": 10.0,
+    "Ti": 10.0
+   },
+   "output": {
+    "Roc": 1.0
+   },
+   "power": -10.0
+  },
+  "SatelliteFactory": {
+   "input": {
+    "Radar": 10.0,
+    "Al": 10.0,
+    "IC": 10.0,
+    "Glass": 10.0,
+    "Ti": 10.0
+   },
+   "output": {
+    "Sat": 1.0
+   },
+   "power": -10.0
+  },
+  "SpaceshipFactory": {
+   "input": {
+    "Mis": 5.0,
+    "IC": 10.0,
+    "ErU": 20.0,
+    "Radar": 20.0
+   },
+   "output": {
+    "Spa": 1.0
+   },
+   "power": -15.0
+  },
+  "AirShuttleInc": {
+   "input": {
+    "Roc": 5.0,
+    "Air": 4.0,
+    "Zep": 4.0,
+    "Jet": 12.0,
+    "Rob": 12.0
+   },
+   "output": {
+    "Spa": 1.0
+   },
+   "power": -15.0
+  },
+  "ArmyCommand": {
+   "input": {
+    "Tank": 1000.0,
+    "Art": 1000.0,
+    "Gun": 5000.0
+   },
+   "output": {
+    "Army": 1.0
+   },
+   "power": -15.0
+  },
+  "SpaceStationFactory": {
+   "input": {
+    "Spa": 10.0,
+    "Sat": 10.0,
+    "Roc": 10.0
+   },
+   "output": {
+    "ISS": 1.0
+   },
+   "power": -25.0
+  },
+  "SpaceColonyInc": {
+   "input": {
+    "ISS": 2.0,
+    "SNS": 2.0
+   },
+   "output": {
+    "SpCo": 1.0
+   },
+   "power": -50.0
+  },
+  "TankFactory": {
+   "input": {
+    "Eng": 2.0,
+    "Steel": 15.0,
+    "Pla": 5.0,
+    "Art": 2.0,
+    "Al": 2.0,
+    "Coal": 10.0
+   },
+   "output": {
+    "Tank": 1.0
+   },
+   "power": -4.0
+  },
+  "Shipyard": {
+   "input": {
+    "Eng": 10.0,
+    "Steel": 50.0,
+    "Glass": 10.0,
+    "Al": 10.0,
+    "Pla": 10.0,
+    "Radar": 5.0,
+    "Lumb": 10.0
+   },
+   "output": {
+    "Ship": 1.0
+   },
+   "power": -15.0
+  },
+  "AircraftFactory": {
+   "input": {
+    "Jet": 4.0,
+    "Steel": 40.0,
+    "Ti": 5.0,
+    "Radar": 5.0,
+    "Glass": 5.0,
+    "Al": 20.0,
+    "Pla": 10.0
+   },
+   "output": {
+    "Air": 1.0
+   },
+   "power": -15.0
+  },
+  "ZeppelinFactory": {
+   "input": {
+    "Eng": 5.0,
+    "Steel": 5.0,
+    "Lumb": 10.0,
+    "Glass": 5.0,
+    "Al": 15.0,
+    "Pla": 50.0,
+    "Radar": 5.0
+   },
+   "output": {
+    "Zep": 1.0
+   },
+   "power": -10.0
+  },
+  "VideoFarm": {
+   "input": {
+    "Cam": 1.0,
+    "Fas": 1.0
+   },
+   "output": {
+    "Video": 5.0
+   },
+   "power": -10.0
+  },
+  "MovieStudio": {
+   "input": {
+    "Video": 5.0,
+    "PC": 1.0,
+    "Cam": 2.0,
+    "Fas": 2.0
+   },
+   "output": {
+    "Movie": 1.0
+   },
+   "power": -10.0
+  },
+  "GameStudio": {
+   "input": {
+    "Phone": 10.0,
+    "PC": 10.0,
+    "Toy": 10.0
+   },
+   "output": {
+    "Game": 1.0
+   },
+   "power": -15.0
+  },
+  "ConsoleFactory": {
+   "input": {
+    "Game": 5.0,
+    "IC": 25.0,
+    "Pla": 25.0,
+    "Video": 25.0,
+    "Al": 25.0
+   },
+   "output": {
+    "Con": 1.0
+   },
+   "power": -15.0
+  },
+  "SoftwareCompany": {
+   "input": {
+    "Phone": 10.0,
+    "PC": 10.0,
+    "Book": 10.0
+   },
+   "output": {
+    "Soft": 1.0
+   },
+   "power": -15.0
+  },
+  "OperatingSystemCompany": {
+   "input": {
+    "PC": 10.0,
+    "Soft": 10.0,
+    "Video": 10.0
+   },
+   "output": {
+    "OS": 1.0
+   },
+   "power": -25.0
+  },
+  "DatabaseCompany": {
+   "input": {
+    "Soft": 10.0,
+    "Fib": 10.0
+   },
+   "output": {
+    "DB": 1.0
+   },
+   "power": -25.0
+  },
+  "WebBrowser": {
+   "input": {
+    "OS": 1.0,
+    "Soft": 2.0,
+    "Cr": 50.0,
+    "Fib": 25.0
+   },
+   "output": {
+    "WWW": 1.0
+   },
+   "power": -25.0
+  },
+  "SocialNetworkInc": {
+   "input": {
+    "WWW": 1.0,
+    "DB": 1.0,
+    "Video": 100.0,
+    "Mus": 25.0
+   },
+   "output": {
+    "SNS": 1.0
+   },
+   "power": -100.0
+  },
+  "SnapTokInc": {
+   "input": {
+    "Cam": 130.0,
+    "Phone": 90.0,
+    "Movie": 50.0,
+    "SuCp": 50.0
+   },
+   "output": {
+    "SNS": 1.0
+   },
+   "power": -100.0
+  },
+  "FaceAppInc": {
+   "input": {
+    "SkyNt": 1.0
+   },
+   "output": {
+    "SNS": 4.0
+   },
+   "power": -50.0
+  },
+  "BitcoinMiner": {
+   "input": {
+    "SuCp": 1.0,
+    "Soft": 1.0
+   },
+   "output": {
+    "Bit": 18.0
+   },
+   "power": -100.0
+  },
+  "MusifyInc": {
+   "input": {
+    "SNS": 1.0,
+    "DB": 5.0,
+    "Mus": 500.0
+   },
+   "output": {
+    "CldSm": 1.0
+   },
+   "power": -100.0
+  },
+  "TVStudioPlus": {
+   "input": {
+    "Sitcom": 10.0,
+    "QtCp": 1.0
+   },
+   "output": {
+    "CldSm": 1.0
+   },
+   "power": -200.0
+  },
+  "GlassFactory": {
+   "input": {
+    "Si": 2.0,
+    "Coal": 1.0
+   },
+   "output": {
+    "Glass": 1.0
+   },
+   "power": -2.0
+  },
+  "FiberFactory": {
+   "input": {
+    "Glass": 4.0,
+    "Pla": 4.0
+   },
+   "output": {
+    "Fib": 1.0
+   },
+   "power": -4.0
+  },
+  "GuitarFactory": {
+   "input": {
+    "Pla": 1.0,
+    "Lumb": 2.0
+   },
+   "output": {
+    "Gui": 2.0
+   },
+   "power": -2.0
+  },
+  "DrumFactory": {
+   "input": {
+    "Pla": 1.0,
+    "Fe": 2.0,
+    "Lumb": 1.0
+   },
+   "output": {
+    "Dru": 1.0
+   },
+   "power": -2.0
+  },
+  "MusicProducer": {
+   "input": {
+    "Gui": 1.0,
+    "Dru": 1.0,
+    "Paper": 12.0
+   },
+   "output": {
+    "Mus": 1.0
+   },
+   "power": -5.0
+  },
+  "BatteryRecycler": {
+   "input": {
+    "BatSl": 1.0
+   },
+   "output": {
+    "Al": 1.0,
+    "Fe": 1.0
+   },
+   "power": -2.0
+  },
+  "School": {
+   "input": {
+    "Book": 1.0
+   },
+   "output": {
+    "Sci": 4.0
+   },
+   "power": -4.0
+  },
+  "Polytechnic": {
+   "input": {
+    "Sem": 1.0
+   },
+   "output": {
+    "Sci": 1.0
+   },
+   "power": -2.0
+  },
+  "Colosseum": {
+   "input": {
+    "Sho": 1.0,
+    "Clo": 1.0
+   },
+   "output": {
+    "Cul": 1.0
+   },
+   "power": -5.0
+  },
+  "BookPublisher": {
+   "input": {
+    "Paper": 6.0,
+    "Coal": 8.0
+   },
+   "output": {
+    "Book": 1.0,
+    "Cul": 1.0
+   },
+   "power": -2.0
+  },
+  "EBookInc": {
+   "input": {
+    "Scr": 1.0,
+    "Bat": 1.0,
+    "Sem": 1.0
+   },
+   "output": {
+    "Book": 1.0,
+    "Sci": 1.0
+   },
+   "power": -4.0
+  },
+  "CoalPowerPlant": {
+   "input": {
+    "Coal": 1.0
+   },
+   "output": {},
+   "power": 15.0
+  },
+  "NuclearPowerPlant": {
+   "input": {
+    "ErU": 1.0
+   },
+   "output": {},
+   "power": 200.0
+  },
+  "PetrolPowerPlant": {
+   "input": {
+    "Petrol": 1.0
+   },
+   "output": {},
+   "power": 20.0
+  },
+  "GasPowerPlant": {
+   "input": {
+    "Gas": 1.0
+   },
+   "output": {},
+   "power": 15.0
+  },
+  "BiofuelPowerPlant": {
+   "input": {
+    "Biofl": 1.0
+   },
+   "output": {},
+   "power": 15.0
+  },
+  "WindTurbine": {
+   "input": {},
+   "output": {},
+   "power": 5.0
+  },
+  "SolarPanel": {
+   "input": {},
+   "output": {},
+   "power": 10.0
+  },
+  "GeothermalPowerPlant": {
+   "input": {},
+   "output": {},
+   "power": 100.0
+  },
+  "HydroPowerPlant": {
+   "input": {},
+   "output": {},
+   "power": 100.0
+  },
+  "Wormhole": {
+   "input": {},
+   "output": {},
+   "power": 5.0
+  },
+  "IronMine": {
+   "input": {},
+   "output": {
+    "Fe": 1.0
+   },
+   "power": -1.0
+  },
+  "LithiumMine": {
+   "input": {},
+   "output": {
+    "Li": 1.0
+   },
+   "power": -1.0
+  },
+  "ChromiumMine": {
+   "input": {},
+   "output": {
+    "Cr": 1.0
+   },
+   "power": -1.0
+  },
+  "TitaniumMine": {
+   "input": {},
+   "output": {
+    "Ti": 1.0
+   },
+   "power": -1.0
+  },
+  "UraniumMine": {
+   "input": {},
+   "output": {
+    "U": 1.0
+   },
+   "power": -5.0
+  },
+  "CoalMine": {
+   "input": {},
+   "output": {
+    "Coal": 1.0
+   },
+   "power": -1.0
+  },
+  "CopperMine": {
+   "input": {},
+   "output": {
+    "Cu": 1.0
+   },
+   "power": -1.0
+  },
+  "SiliconMine": {
+   "input": {},
+   "output": {
+    "Si": 1.0
+   },
+   "power": -1.0
+  },
+  "AluminumMine": {
+   "input": {},
+   "output": {
+    "Al": 1.0
+   },
+   "power": -1.0
+  },
+  "OilWell": {
+   "input": {},
+   "output": {
+    "Oil": 1.0
+   },
+   "power": -1.0
+  },
+  "LoggingCamp": {
+   "input": {},
+   "output": {
+    "Wood": 1.0
+   },
+   "power": -1.0
+  },
+  "GasPump": {
+   "input": {},
+   "output": {
+    "Gas": 1.0
+   },
+   "power": -2.0
+  },
+  "WaterPump": {
+   "input": {},
+   "output": {
+    "Water": 1.0
+   },
+   "power": -2.0
+  },
+  "MangaPublisher": {
+   "input": {
+    "Book": 5.0,
+    "Paper": 5.0,
+    "Fas": 5.0
+   },
+   "output": {
+    "Mga": 1.0
+   },
+   "power": -2.0
+  },
+  "AnimeStudio": {
+   "input": {
+    "Mus": 5.0,
+    "Sitcom": 5.0,
+    "Movie": 5.0,
+    "Fas": 5.0
+   },
+   "output": {
+    "Anm": 1.0,
+    "Cul": 10.0
+   },
+   "power": -2.0
+  },
+  "KungFuDojo": {
+   "input": {
+    "Santa": 5.0,
+    "Art": 5.0,
+    "Fas": 5.0
+   },
+   "output": {
+    "Kfu": 1.0
+   },
+   "power": -5.0
+  },
+  "TaiChiDojo": {
+   "input": {
+    "Kfu": 10.0,
+    "Movie": 10.0,
+    "Roc": 10.0
+   },
+   "output": {
+    "Tai": 1.0,
+    "Cul": 10.0
+   },
+   "power": -25.0
+  },
+  "MapleSyrupFactory": {
+   "input": {
+    "Wood": 2.0
+   },
+   "output": {
+    "MpSy": 2.0
+   },
+   "power": -2.0
+  },
+  "Headquarter": {
+   "input": {},
+   "output": {},
+   "power": 0.0
+  },
+  "CentralBank": {
+   "input": {},
+   "output": {},
+   "power": 0.0
+  },
+  "ResearchLab": {
+   "input": {
+    "Sci": 10.0
+   },
+   "output": {
+    "RP": 1.0
+   },
+   "power": 0.0
+  },
+  "WholesaleCenter": {
+   "input": {},
+   "output": {},
+   "power": 0.0
+  },
+  "PolicyCenter": {
+   "input": {
+    "Cul": 10.0
+   },
+   "output": {
+    "PP": 1.0
+   },
+   "power": 0.0
+  },
+  "LogisticsDepartment": {
+   "input": {},
+   "output": {},
+   "power": 0.0
+  },
+  "SwissShop": {
+   "input": {},
+   "output": {},
+   "power": 0.0
+  },
+  "StatisticsCenter": {
+   "input": {},
+   "output": {},
+   "power": 0.0
+  }
+ }
+}

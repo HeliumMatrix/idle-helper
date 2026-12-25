@@ -1,0 +1,21 @@
+# ---- 缓存与构建产物 ----
+__pycache__/
+*.pyc
+*.pyo
+*.spec
+build/
+build2/
+idle-app/build/
+idle-app/dist/
+dist-public/
+*.log
+
+# ---- 私有/工作用备份，不入库 ----
+_backup-*/
+_publish-*/
+交接文档-*.md
+idle-app/_*.py
+idle-app/交接摘要.md
+
+# 说明：本仓库已按作者决定完整公开 packs/、data/、icons/（含真实游戏数据与图标）。
+# 版权归各自权利人、不适用 MIT，详见 DISCLAIMER.md。

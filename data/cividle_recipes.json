@@ -1,0 +1,1735 @@
+{
+ "source": "CivIdle 1.5.0 app.asar (read-only extraction)",
+ "total_D_calls": 710,
+ "parsed": 131,
+ "skipped": [
+  "Caravansary",
+  "Market",
+  "Warehouse",
+  "CloneFactory",
+  "CloneLab",
+  "Statistics",
+  "Petra",
+  "Alps",
+  "GrottaAzzurra",
+  "Aphrodite",
+  "Poseidon",
+  "NileRiver",
+  "MountSinai",
+  "Stonehenge",
+  "HatshepsutTemple",
+  "LighthouseOfAlexandria",
+  "PyramidOfGiza",
+  "ColossusOfRhodes",
+  "GreatMosqueOfSamarra",
+  "HangingGarden",
+  "TempleOfHeaven",
+  "Parthenon",
+  "TempleOfArtemis",
+  "LuxorTemple",
+  "ChichenItza",
+  "MausoleumAtHalicarnassus",
+  "HagiaSophia",
+  "AngkorWat",
+  "TerracottaArmy",
+  "Persepolis",
+  "OxfordUniversity",
+  "SaintBasilsCathedral",
+  "ForbiddenCity",
+  "HimejiCastle",
+  "TajMahal",
+  "Colosseum",
+  "MogaoCaves",
+  "StatueOfZeus",
+  "CircusMaximus",
+  "EiffelTower",
+  "Rijksmuseum",
+  "SummerPalace",
+  "StatueOfLiberty",
+  "Neuschwanstein",
+  "BrandenburgGate",
+  "GrandBazaar",
+  "AbuSimbel",
+  "GreatSphinx",
+  "Hollywood",
+  "GoldenGateBridge",
+  "CristoRedentor",
+  "UnitedNations",
+  "ManhattanProject",
+  "SagradaFamilia",
+  "GreatWall",
+  "YellowCraneTower",
+  "PorcelainTower",
+  "MountTai",
+  "YangtzeRiver",
+  "CNTower",
+  "SpaceNeedle",
+  "ApolloProgram",
+  "Atomium",
+  "ChoghaZanbil",
+  "Broadway",
+  "TheMet",
+  "WallStreet",
+  "Shenandoah",
+  "NiagaraFalls",
+  "StPetersBasilica",
+  "ProphetsMosque",
+  "GreatDagonPagoda",
+  "Pantheon",
+  "WallOfBabylon",
+  "TowerOfBabel",
+  "ZigguratOfUr",
+  "EuphratesRiver",
+  "ZagrosMountains",
+  "InternationalSpaceStation",
+  "MarinaBaySands",
+  "PalmJumeirah",
+  "AldersonDisk",
+  "DysonSphere",
+  "MatrioshkaBrain",
+  "Superintelligence",
+  "LargeHadronCollider",
+  "BigBen",
+  "ItsukushimaShrine",
+  "GoldenPavilion",
+  "OsakaCastle",
+  "Kanagawa",
+  "MountFuji",
+  "CologneCathedral",
+  "Elbphilharmonie",
+  "Zugspitze",
+  "RhineGorge",
+  "BlackForest",
+  "SantaClausVillage",
+  "Lapland",
+  "RockefellerCenterChristmasTree",
+  "YearOfTheSnake",
+  "BritishMuseum",
+  "CambridgeUniversity",
+  "TowerBridge",
+  "EastIndiaCompany",
+  "CerneAbbasGiant",
+  "DuneOfPilat",
+  "ArcDeTriomphe",
+  "MontSaintMichel",
+  "Louvre",
+  "CentrePompidou",
+  "EasterBunny",
+  "BlueMosque",
+  "TopkapiPalace",
+  "Cappadocia",
+  "Pamukkale",
+  "MountArarat",
+  "SwissBank",
+  "ItaipuDam",
+  "CathedralOfBrasilia",
+  "Capybara",
+  "GiantOtter",
+  "Hoatzin",
+  "RoyalFlycatcher",
+  "GlassFrog",
+  "PygmyMarmoset",
+  "RedFort",
+  "SanchiStupa",
+  "QutbMinar",
+  "GangesRiver",
+  "Sundarbans",
+  "BranCastle",
+  "PortOfSingapore",
+  "SydneyOperaHouse",
+  "SydneyHarbourBridge",
+  "GreatOceanRoad",
+  "GreatBarrierReef",
+  "Uluru",
+  "LakeBaikal",
+  "KizhiPogost",
+  "Hermitage",
+  "Sputnik1",
+  "AkademikLomonosov",
+  "AuroraBorealis",
+  "LakeLouise",
+  "DinosaurProvincialPark",
+  "ChateauFrontenac",
+  "Habitat67",
+  "WorldTradeOrganization",
+  "CothonOfCarthage",
+  "AtlasMountains",
+  "Mauritshuis",
+  "Keukenhof",
+  "Midsummer",
+  "Rome",
+  "Athens",
+  "Memphis",
+  "Beijing",
+  "Babylon",
+  "Kyoto",
+  "German",
+  "English",
+  "French",
+  "Ottoman",
+  "Brazilian",
+  "Indian",
+  "Australian",
+  "Russian",
+  "Canadian",
+  "Carthaginian",
+  "Dutch",
+  "RamessesII",
+  "TangOfShang",
+  "Narmer",
+  "KingDavid",
+  "Socrates",
+  "Aristophanes",
+  "Confucius",
+  "HannoTheNavigator",
+  "Zenobia",
+  "Plato",
+  "AshokaTheGreat",
+  "Laozi",
+  "IsidoreOfMiletus",
+  "WuZetian",
+  "Rurik",
+  "Fibonacci",
+  "Saladin",
+  "MarcoPolo",
+  "GenghisKhan",
+  "GalileoGalilei",
+  "IsaacNewton",
+  "Michelangelo",
+  "JohannesGutenberg",
+  "ChristopherColumbus",
+  "LouisSullivan",
+  "CharlesDarwin",
+  "CarlFriedrichGauss",
+  "FlorenceNightingale",
+  "AkbarTheGreat",
+  "ThomasEdison",
+  "AdamSmith",
+  "MichaelFaraday",
+  "Beethoven",
+  "Tchaikovsky",
+  "AlanTuring",
+  "NielsBohr",
+  "MahatmaGandhi",
+  "PabloPicasso",
+  "JohnVonNeumann",
+  "CharlieChaplin",
+  "FrankLloydWright",
+  "OskarSchindler",
+  "JohnBradfield",
+  "PaulSamuelson",
+  "JamesWatson",
+  "RichardFeynman",
+  "LinusPauling",
+  "IMPei",
+  "BobHope",
+  "ElvisPresley",
+  "YuriGagarin",
+  "NeilArmstrong",
+  "Pele",
+  "StephenHawking",
+  "ZahaHadid",
+  "PeterHiggs",
+  "GabrielGarciaMarquez",
+  "MaryamMirzakhani",
+  "SidMeier",
+  "WilliamShepherd",
+  "LeeKuanYew",
+  "EmmanuelleCharpentier",
+  "DanAlderson",
+  "FreemanDyson",
+  "VeraRubin",
+  "GeoffreyHinton",
+  "Housing",
+  "Herding",
+  "HorsebackRiding",
+  "Stateship",
+  "Writing",
+  "Construction",
+  "Machinery",
+  "Democracy",
+  "Geography",
+  "Physics",
+  "Optics",
+  "Banking",
+  "Exploration",
+  "Enlightenment",
+  "Capitalism",
+  "Railway",
+  "Electricity",
+  "Assembly",
+  "Globalization",
+  "Robotics",
+  "Cultivation1",
+  "Cultivation2",
+  "Cultivation3",
+  "Cultivation4",
+  "Commerce1",
+  "Commerce2",
+  "Commerce3",
+  "Commerce4",
+  "Honor1",
+  "Honor2",
+  "Honor3",
+  "Honor4",
+  "Expansion1",
+  "Expansion2",
+  "Expansion3",
+  "Expansion4",
+  "Christianity1",
+  "Christianity2",
+  "Christianity3",
+  "Christianity4",
+  "Christianity5",
+  "Islam1",
+  "Islam2",
+  "Islam3",
+  "Islam4",
+  "Islam5",
+  "Buddhism1",
+  "Buddhism2",
+  "Buddhism3",
+  "Buddhism4",
+  "Buddhism5",
+  "Polytheism1",
+  "Polytheism2",
+  "Polytheism3",
+  "Polytheism4",
+  "Polytheism5",
+  "Liberalism1",
+  "Liberalism2",
+  "Liberalism3",
+  "Liberalism5",
+  "Conservatism1",
+  "Conservatism2",
+  "Conservatism3",
+  "Conservatism4",
+  "Conservatism5",
+  "Socialism1",
+  "Socialism2",
+  "Socialism3",
+  "Socialism4",
+  "Socialism5",
+  "Communism1",
+  "Communism2",
+  "Communism3",
+  "Communism4",
+  "Communism5",
+  "IrrigatedEstate",
+  "HarborWarehouse",
+  "GranaryAdministration",
+  "PincerMovement",
+  "TreatyDiplomacy",
+  "HannibalStrategy",
+  "MediterraneanTrades",
+  "SuffeteAdministration",
+  "BerberAlliance",
+  "MerchantFleet",
+  "SacredBand",
+  "CothonDockyards",
+  "PunicGoldenAge",
+  "IberianColonies",
+  "MedinaOfTunis",
+  "HafsidDynasty",
+  "AcropoliumOfCarthage"
+ ],
+ "recipes": {
+  "Hut": {
+   "input": {},
+   "output": {
+    "Worker": 1
+   },
+   "construction": {
+    "Wood": 1
+   }
+  },
+  "House": {
+   "input": {
+    "Wheat": 1,
+    "Water": 1
+   },
+   "output": {
+    "Worker": 6
+   },
+   "construction": {
+    "Wood": 1,
+    "Stone": 1,
+    "Water": 1
+   }
+  },
+  "Apartment": {
+   "input": {
+    "Cheese": 1,
+    "Meat": 2,
+    "Bread": 1
+   },
+   "output": {
+    "Worker": 84
+   },
+   "construction": {
+    "Brick": 1,
+    "Cheese": 1,
+    "Meat": 1,
+    "Bread": 1
+   }
+  },
+  "Condo": {
+   "input": {
+    "Pizza": 3
+   },
+   "output": {
+    "Worker": 510
+   },
+   "construction": {
+    "ReinforcedConcrete": 3,
+    "Steel": 1
+   }
+  },
+  "Penthouse": {
+   "input": {
+    "Bond": 1
+   },
+   "output": {
+    "Worker": 4358
+   }
+  },
+  "WheatFarm": {
+   "input": {},
+   "output": {
+    "Wheat": 1
+   },
+   "construction": {
+    "Wood": 1
+   }
+  },
+  "StoneQuarry": {
+   "input": {},
+   "deposit": {
+    "Stone": true
+   },
+   "output": {
+    "Stone": 1
+   },
+   "construction": {
+    "Wood": 1
+   }
+  },
+  "LoggingCamp": {
+   "input": {},
+   "deposit": {
+    "Wood": true
+   },
+   "output": {
+    "Wood": 1
+   },
+   "construction": {
+    "Stone": 1
+   }
+  },
+  "Aqueduct": {
+   "input": {},
+   "deposit": {
+    "Water": true
+   },
+   "output": {
+    "Water": 1
+   },
+   "construction": {
+    "Stone": 1
+   }
+  },
+  "IronMiningCamp": {
+   "input": {},
+   "deposit": {
+    "Iron": true
+   },
+   "output": {
+    "Iron": 1
+   },
+   "construction": {
+    "Brick": 1
+   }
+  },
+  "CopperMiningCamp": {
+   "input": {},
+   "deposit": {
+    "Copper": true
+   },
+   "output": {
+    "Copper": 1
+   },
+   "construction": {
+    "Stone": 1,
+    "Wood": 1
+   }
+  },
+  "CoalMine": {
+   "input": {},
+   "deposit": {
+    "Coal": true
+   },
+   "output": {
+    "Coal": 1
+   },
+   "construction": {
+    "Iron": 1,
+    "Brick": 1,
+    "Lumber": 1
+   }
+  },
+  "Sandpit": {
+   "input": {},
+   "output": {
+    "Sand": 1
+   },
+   "construction": {
+    "Wood": 1
+   }
+  },
+  "GoldMiningCamp": {
+   "input": {},
+   "deposit": {
+    "Gold": true
+   },
+   "output": {
+    "Gold": 1
+   },
+   "construction": {
+    "Brick": 1,
+    "Copper": 1
+   }
+  },
+  "UraniumMine": {
+   "input": {},
+   "deposit": {
+    "Uranium": true
+   },
+   "output": {
+    "Uranium": 1
+   },
+   "construction": {
+    "ReinforcedConcrete": 1,
+    "Tool": 1
+   }
+  },
+  "UraniumEnrichmentPlant": {
+   "input": {
+    "Uranium": 10
+   },
+   "output": {
+    "NuclearFuelRod": 1
+   },
+   "construction": {
+    "ReinforcedConcrete": 4,
+    "Steel": 5
+   }
+  },
+  "FusionFuelPlant": {
+   "input": {
+    "NuclearFuelRod": 10
+   },
+   "output": {
+    "FusionFuel": 1
+   }
+  },
+  "OilWell": {
+   "input": {},
+   "deposit": {
+    "Oil": true
+   },
+   "output": {
+    "Oil": 1
+   },
+   "construction": {
+    "Brick": 1,
+    "Tool": 1,
+    "Sand": 1
+   }
+  },
+  "NaturalGasWell": {
+   "input": {},
+   "deposit": {
+    "NaturalGas": true
+   },
+   "output": {
+    "NaturalGas": 1
+   },
+   "construction": {
+    "Brick": 1,
+    "Tool": 1,
+    "Lumber": 1
+   }
+  },
+  "AluminumSmelter": {
+   "input": {},
+   "deposit": {
+    "Aluminum": true
+   },
+   "output": {
+    "Aluminum": 1
+   },
+   "construction": {
+    "Tool": 1,
+    "Brick": 1,
+    "Lumber": 1
+   }
+  },
+  "WindTurbine": {
+   "input": {},
+   "output": {
+    "Power": 1
+   },
+   "construction": {
+    "ReinforcedConcrete": 1
+   }
+  },
+  "CoalPowerPlant": {
+   "input": {
+    "Coal": 1
+   },
+   "output": {
+    "Power": 1
+   },
+   "construction": {
+    "Lumber": 5,
+    "Brick": 4
+   }
+  },
+  "GasPowerPlant": {
+   "input": {
+    "NaturalGas": 2
+   },
+   "output": {
+    "Power": 3
+   },
+   "construction": {
+    "Concrete": 2
+   }
+  },
+  "HydroDam": {
+   "input": {},
+   "deposit": {
+    "Water": true
+   },
+   "output": {
+    "Water": 1,
+    "Power": 2
+   },
+   "construction": {
+    "Dynamite": 1,
+    "ReinforcedConcrete": 1
+   }
+  },
+  "NuclearPowerPlant": {
+   "input": {
+    "NuclearFuelRod": 2
+   },
+   "output": {
+    "Power": 65
+   },
+   "construction": {
+    "ReinforcedConcrete": 16,
+    "Steel": 16
+   }
+  },
+  "FusionPowerPlant": {
+   "input": {
+    "FusionFuel": 2
+   },
+   "output": {
+    "Power": 1140
+   }
+  },
+  "SwordForge": {
+   "input": {
+    "Tool": 2
+   },
+   "output": {
+    "Sword": 1
+   },
+   "construction": {
+    "Tool": 1,
+    "Brick": 1,
+    "Copper": 2
+   }
+  },
+  "Armory": {
+   "input": {
+    "Tool": 2
+   },
+   "output": {
+    "Armor": 1
+   },
+   "construction": {
+    "Tool": 1,
+    "Brick": 1,
+    "Iron": 1,
+    "Wood": 1
+   }
+  },
+  "ChariotWorkshop": {
+   "input": {
+    "Horse": 2,
+    "Lumber": 2,
+    "Copper": 1
+   },
+   "output": {
+    "Chariot": 1
+   },
+   "construction": {
+    "Horse": 1,
+    "Copper": 1,
+    "Lumber": 2,
+    "Brick": 2
+   }
+  },
+  "KnightCamp": {
+   "input": {
+    "Horse": 1,
+    "Armor": 1,
+    "Sword": 1
+   },
+   "output": {
+    "Knight": 1
+   }
+  },
+  "CannonWorkshop": {
+   "input": {
+    "Iron": 2,
+    "Wood": 1,
+    "Tool": 1
+   },
+   "output": {
+    "Cannon": 1
+   },
+   "construction": {
+    "Iron": 1,
+    "Wood": 1,
+    "Tool": 1,
+    "Brick": 1,
+    "Stone": 1
+   }
+  },
+  "GunpowderMill": {
+   "input": {
+    "Wood": 1,
+    "Coal": 1
+   },
+   "output": {
+    "Gunpowder": 1
+   },
+   "construction": {
+    "Stone": 1,
+    "Coal": 1
+   }
+  },
+  "DynamiteWorkshop": {
+   "input": {
+    "Wheat": 1,
+    "Gunpowder": 1,
+    "Coal": 1
+   },
+   "output": {
+    "Dynamite": 1
+   },
+   "construction": {
+    "Stone": 2,
+    "Gunpowder": 1,
+    "Coal": 1
+   }
+  },
+  "SiegeWorkshop": {
+   "input": {
+    "Lumber": 2,
+    "Iron": 2,
+    "Tool": 1
+   },
+   "output": {
+    "SiegeRam": 1
+   },
+   "construction": {
+    "Lumber": 2,
+    "Iron": 1,
+    "Brick": 1,
+    "Tool": 1,
+    "Stone": 1
+   }
+  },
+  "CaravelBuilder": {
+   "input": {
+    "Lumber": 5,
+    "Cloth": 2,
+    "Tool": 2
+   },
+   "output": {
+    "Caravel": 1
+   },
+   "construction": {
+    "Lumber": 5,
+    "Marble": 1,
+    "Brick": 2,
+    "Tool": 2
+   }
+  },
+  "GalleonBuilder": {
+   "input": {
+    "Caravel": 1,
+    "Sword": 1,
+    "SiegeRam": 1,
+    "Armor": 1
+   },
+   "output": {
+    "Galleon": 1
+   }
+  },
+  "FrigateBuilder": {
+   "input": {
+    "Galleon": 1,
+    "Knight": 1,
+    "Cannon": 1,
+    "Lens": 1
+   },
+   "output": {
+    "Frigate": 1
+   }
+  },
+  "RifleFactory": {
+   "input": {
+    "Gunpowder": 5,
+    "Tool": 5
+   },
+   "output": {
+    "Rifle": 1
+   }
+  },
+  "GatlingGunFactory": {
+   "input": {
+    "Rifle": 1,
+    "Gunpowder": 5
+   },
+   "output": {
+    "GatlingGun": 1
+   }
+  },
+  "ArtilleryFactory": {
+   "input": {
+    "GatlingGun": 1,
+    "Dynamite": 1,
+    "Aluminum": 5
+   },
+   "output": {
+    "Artillery": 1
+   }
+  },
+  "IroncladBuilder": {
+   "input": {
+    "GatlingGun": 1,
+    "Rifle": 1,
+    "Frigate": 1
+   },
+   "output": {
+    "Ironclad": 1
+   }
+  },
+  "BattleshipBuilder": {
+   "input": {
+    "Ironclad": 1,
+    "Artillery": 1,
+    "Cable": 5,
+    "Steel": 5,
+    "Aluminum": 5
+   },
+   "output": {
+    "Battleship": 1
+   }
+  },
+  "TankFactory": {
+   "input": {
+    "Engine": 1,
+    "Steel": 10,
+    "Cannon": 1,
+    "GatlingGun": 1
+   },
+   "output": {
+    "Tank": 1
+   }
+  },
+  "BiplaneFactory": {
+   "input": {
+    "Engine": 1,
+    "Steel": 1,
+    "Lens": 1,
+    "Petrol": 5
+   },
+   "output": {
+    "Biplane": 1
+   }
+  },
+  "RocketFactory": {
+   "input": {
+    "Engine": 1,
+    "Artillery": 1,
+    "Steel": 5,
+    "Cable": 5,
+    "Petrol": 10
+   },
+   "output": {
+    "Rocket": 1
+   }
+  },
+  "AtomicFacility": {
+   "input": {
+    "Dynamite": 10,
+    "Uranium": 10
+   },
+   "output": {
+    "AtomicBomb": 1
+   }
+  },
+  "FighterJetPlant": {
+   "input": {
+    "Airplane": 1,
+    "Artillery": 1
+   },
+   "output": {
+    "FighterJet": 2
+   }
+  },
+  "AircraftCarrierYard": {
+   "input": {
+    "Battleship": 1,
+    "FighterJet": 10
+   },
+   "output": {
+    "AircraftCarrier": 1
+   }
+  },
+  "SubmarineYard": {
+   "input": {
+    "Ironclad": 2
+   },
+   "output": {
+    "Submarine": 1
+   }
+  },
+  "NuclearSubmarineYard": {
+   "input": {
+    "Submarine": 2,
+    "NuclearMissile": 2
+   },
+   "output": {
+    "NuclearSubmarine": 1
+   }
+  },
+  "NuclearMissileSilo": {
+   "input": {
+    "AtomicBomb": 1,
+    "Rocket": 1
+   },
+   "output": {
+    "NuclearMissile": 1
+   }
+  },
+  "Peacekeeper": {
+   "input": {
+    "NuclearMissile": 4,
+    "Diplomacy": 1,
+    "Radio": 1
+   },
+   "output": {
+    "Peace": 1
+   }
+  },
+  "WritersGuild": {
+   "input": {
+    "Paper": 2
+   },
+   "output": {
+    "Poem": 1
+   },
+   "construction": {
+    "Brick": 2
+   }
+  },
+  "PoetrySchool": {
+   "input": {
+    "Paper": 2,
+    "Alcohol": 1
+   },
+   "output": {
+    "Poem": 2
+   },
+   "construction": {
+    "Brick": 1,
+    "Lumber": 1
+   }
+  },
+  "PaintersGuild": {
+   "input": {
+    "Paper": 2
+   },
+   "output": {
+    "Painting": 1
+   },
+   "construction": {
+    "Lumber": 1,
+    "Brick": 1
+   }
+  },
+  "MusiciansGuild": {
+   "input": {
+    "Alcohol": 2
+   },
+   "output": {
+    "Music": 1
+   },
+   "construction": {
+    "Lumber": 2,
+    "Brick": 1
+   }
+  },
+  "ActorsGuild": {
+   "input": {
+    "Music": 1,
+    "Poem": 1
+   },
+   "output": {
+    "Opera": 2
+   }
+  },
+  "Shrine": {
+   "input": {
+    "Horse": 1,
+    "Alcohol": 1
+   },
+   "output": {
+    "Faith": 1
+   },
+   "construction": {
+    "Brick": 1,
+    "Lumber": 1,
+    "Alcohol": 1
+   }
+  },
+  "Church": {
+   "input": {
+    "Music": 1,
+    "Poem": 1
+   },
+   "output": {
+    "Faith": 3
+   }
+  },
+  "Mosque": {
+   "input": {
+    "Cheese": 1,
+    "Opera": 1
+   },
+   "output": {
+    "Faith": 4
+   }
+  },
+  "Pagoda": {
+   "input": {
+    "Painting": 1,
+    "Furniture": 1
+   },
+   "output": {
+    "Faith": 3
+   }
+  },
+  "Library": {
+   "input": {
+    "Paper": 4
+   },
+   "output": {
+    "Science": 140
+   },
+   "construction": {
+    "Brick": 1
+   }
+  },
+  "School": {
+   "input": {
+    "Faith": 2,
+    "Poem": 2
+   },
+   "output": {
+    "Science": 800
+   }
+  },
+  "University": {
+   "input": {
+    "Poem": 2,
+    "Faith": 2
+   },
+   "output": {
+    "Philosophy": 1,
+    "Science": 250
+   }
+  },
+  "PublishingHouse": {
+   "input": {
+    "Philosophy": 2,
+    "Book": 10
+   },
+   "output": {
+    "Newspaper": 1,
+    "Science": 1000.0
+   }
+  },
+  "MagazinePublisher": {
+   "input": {
+    "Sports": 2,
+    "Book": 10
+   },
+   "output": {
+    "Magazine": 1,
+    "Science": 1000.0
+   }
+  },
+  "ResearchLab": {
+   "input": {
+    "Culture": 3,
+    "Philosophy": 3
+   },
+   "output": {
+    "Science": 7500
+   }
+  },
+  "ResearchFund": {
+   "input": {
+    "Banknote": 1,
+    "Bond": 1
+   },
+   "output": {
+    "Science": 25940
+   }
+  },
+  "ComputerLab": {
+   "input": {
+    "Computer": 1
+   },
+   "output": {
+    "Science": 80625
+   }
+  },
+  "Museum": {
+   "input": {
+    "Music": 2,
+    "Painting": 2
+   },
+   "output": {
+    "Culture": 1
+   }
+  },
+  "Courthouse": {
+   "input": {
+    "Philosophy": 1,
+    "Faith": 1,
+    "Culture": 1
+   },
+   "output": {
+    "Law": 1
+   }
+  },
+  "Stadium": {
+   "input": {
+    "Culture": 1,
+    "Opera": 1,
+    "Philosophy": 1
+   },
+   "output": {
+    "Sports": 1
+   }
+  },
+  "Parliament": {
+   "input": {
+    "Culture": 2,
+    "Philosophy": 2,
+    "Law": 2
+   },
+   "output": {
+    "Politics": 1
+   }
+  },
+  "MovieStudio": {
+   "input": {
+    "Sports": 5,
+    "Lens": 5,
+    "Garment": 5
+   },
+   "output": {
+    "Movie": 1
+   }
+  },
+  "RadioStation": {
+   "input": {
+    "Magazine": 5,
+    "Newspaper": 5,
+    "Culture": 5
+   },
+   "output": {
+    "Radio": 1
+   }
+  },
+  "Embassy": {
+   "input": {
+    "Law": 5,
+    "Politics": 5,
+    "Philosophy": 5
+   },
+   "output": {
+    "Diplomacy": 1
+   }
+  },
+  "TVStation": {
+   "input": {
+    "Radio": 2,
+    "Movie": 10
+   },
+   "output": {
+    "TV": 1
+   }
+  },
+  "InternetServiceProvider": {
+   "input": {
+    "Computer": 1,
+    "OpticalFiber": 5
+   },
+   "output": {
+    "Internet": 1
+   }
+  },
+  "SoftwareCompany": {
+   "input": {
+    "Computer": 1,
+    "Philosophy": 10
+   },
+   "output": {
+    "Software": 1
+   }
+  },
+  "SupercomputerLab": {
+   "input": {
+    "Software": 1,
+    "Computer": 5
+   },
+   "output": {
+    "Supercomputer": 1
+   }
+  },
+  "AILab": {
+   "input": {
+    "Internet": 2,
+    "Supercomputer": 4,
+    "Radio": 2
+   },
+   "output": {
+    "CivGPT": 2
+   }
+  },
+  "CottonPlantation": {
+   "input": {},
+   "output": {
+    "Cotton": 1
+   },
+   "construction": {
+    "Wood": 1
+   }
+  },
+  "CottonMill": {
+   "input": {
+    "Cotton": 2
+   },
+   "output": {
+    "Cloth": 1
+   },
+   "construction": {
+    "Brick": 1,
+    "Lumber": 1
+   }
+  },
+  "GarmentWorkshop": {
+   "input": {
+    "Cloth": 2
+   },
+   "output": {
+    "Garment": 1
+   }
+  },
+  "FurnitureWorkshop": {
+   "input": {
+    "Lumber": 2,
+    "Copper": 1
+   },
+   "output": {
+    "Furniture": 1
+   }
+  },
+  "PrintingHouse": {
+   "input": {
+    "Paper": 5,
+    "Poem": 1
+   },
+   "output": {
+    "Book": 1
+   }
+  },
+  "FlourMill": {
+   "input": {
+    "Wheat": 2
+   },
+   "output": {
+    "Flour": 1
+   },
+   "construction": {
+    "Brick": 1
+   }
+  },
+  "PoultryFarm": {
+   "input": {
+    "Wheat": 2
+   },
+   "output": {
+    "Meat": 2
+   },
+   "construction": {
+    "Lumber": 1
+   }
+  },
+  "DairyFarm": {
+   "input": {
+    "Wheat": 2
+   },
+   "output": {
+    "Milk": 2
+   },
+   "construction": {
+    "Brick": 1
+   }
+  },
+  "Stable": {
+   "input": {
+    "Wheat": 2
+   },
+   "output": {
+    "Horse": 1
+   },
+   "construction": {
+    "Lumber": 1
+   }
+  },
+  "Bakery": {
+   "input": {
+    "Water": 1,
+    "Flour": 1
+   },
+   "output": {
+    "Bread": 1
+   },
+   "construction": {
+    "Brick": 1,
+    "Lumber": 1,
+    "Stone": 1
+   }
+  },
+  "CheeseMaker": {
+   "input": {
+    "Milk": 2
+   },
+   "output": {
+    "Cheese": 1
+   },
+   "construction": {
+    "Brick": 1,
+    "Lumber": 1
+   }
+  },
+  "Brewery": {
+   "input": {
+    "Wheat": 1,
+    "Water": 1
+   },
+   "output": {
+    "Alcohol": 1
+   },
+   "construction": {
+    "Copper": 1
+   }
+  },
+  "PaperMaker": {
+   "input": {
+    "Wood": 1,
+    "Water": 1
+   },
+   "output": {
+    "Paper": 1
+   },
+   "construction": {
+    "Wood": 1,
+    "Stone": 1
+   }
+  },
+  "Pizzeria": {
+   "input": {
+    "Cheese": 1,
+    "Meat": 1,
+    "Flour": 2,
+    "Water": 2
+   },
+   "output": {
+    "Pizza": 1
+   }
+  },
+  "PlasticsFactory": {
+   "input": {
+    "Oil": 2
+   },
+   "output": {
+    "Plastics": 1
+   }
+  },
+  "GasPlasticsPlant": {
+   "input": {
+    "NaturalGas": 2
+   },
+   "output": {
+    "Plastics": 1
+   }
+  },
+  "LumberMill": {
+   "input": {
+    "Wood": 2
+   },
+   "output": {
+    "Lumber": 1
+   },
+   "construction": {
+    "Stone": 2
+   }
+  },
+  "Glassworks": {
+   "input": {
+    "Sand": 2
+   },
+   "output": {
+    "Glass": 1
+   },
+   "construction": {
+    "Brick": 1,
+    "Wood": 2
+   }
+  },
+  "LensWorkshop": {
+   "input": {
+    "Glass": 2
+   },
+   "output": {
+    "Lens": 1
+   }
+  },
+  "Blacksmith": {
+   "input": {
+    "Copper": 1,
+    "Wood": 1
+   },
+   "output": {
+    "Tool": 1
+   },
+   "construction": {
+    "Brick": 1
+   }
+  },
+  "IronForge": {
+   "input": {
+    "Iron": 1
+   },
+   "output": {
+    "Tool": 1
+   },
+   "construction": {
+    "Brick": 1
+   }
+  },
+  "Brickworks": {
+   "input": {
+    "Stone": 2
+   },
+   "output": {
+    "Brick": 1
+   },
+   "construction": {
+    "Wood": 2
+   }
+  },
+  "Marbleworks": {
+   "input": {
+    "Stone": 2,
+    "Tool": 1
+   },
+   "output": {
+    "Marble": 1
+   }
+  },
+  "ConcretePlant": {
+   "input": {
+    "Brick": 5,
+    "Sand": 5,
+    "Tool": 5
+   },
+   "output": {
+    "Concrete": 1
+   }
+  },
+  "RebarPlant": {
+   "input": {
+    "Steel": 5
+   },
+   "output": {
+    "Rebar": 1
+   }
+  },
+  "ReinforcedConcretePlant": {
+   "input": {
+    "Rebar": 5,
+    "Concrete": 5
+   },
+   "output": {
+    "ReinforcedConcrete": 1
+   }
+  },
+  "SteelMill": {
+   "input": {
+    "Iron": 1,
+    "Coal": 1
+   },
+   "output": {
+    "Steel": 1
+   },
+   "construction": {
+    "Brick": 1,
+    "Coal": 1
+   }
+  },
+  "SiliconSmelter": {
+   "input": {
+    "Sand": 5
+   },
+   "output": {
+    "Silicon": 1
+   },
+   "construction": {
+    "Brick": 1,
+    "Coal": 1
+   }
+  },
+  "CableFactory": {
+   "input": {
+    "Copper": 5
+   },
+   "output": {
+    "Cable": 1
+   }
+  },
+  "Steamworks": {
+   "input": {
+    "Iron": 1,
+    "Coal": 1,
+    "Tool": 1
+   },
+   "output": {
+    "Engine": 1
+   }
+  },
+  "LocomotiveFactory": {
+   "input": {
+    "Engine": 1,
+    "Steel": 10
+   },
+   "output": {
+    "Train": 1
+   }
+  },
+  "MaglevFactory": {
+   "input": {
+    "Train": 15,
+    "Airplane": 15,
+    "Car": 15
+   },
+   "output": {
+    "Maglev": 1
+   }
+  },
+  "CarFactory": {
+   "input": {
+    "Engine": 1,
+    "Steel": 1,
+    "Furniture": 1,
+    "Cable": 1,
+    "Plastics": 1,
+    "Petrol": 5
+   },
+   "output": {
+    "Car": 1
+   }
+  },
+  "RobocarFactory": {
+   "input": {
+    "Car": 5,
+    "Supercomputer": 2,
+    "Satellite": 1
+   },
+   "output": {
+    "Robocar": 1
+   }
+  },
+  "SpaceCenter": {
+   "input": {
+    "Maglev": 1,
+    "Radio": 1,
+    "Supercomputer": 1
+   },
+   "output": {
+    "PlanetaryRover": 2
+   }
+  },
+  "OilRefinery": {
+   "input": {
+    "Oil": 2
+   },
+   "output": {
+    "Petrol": 1
+   },
+   "construction": {
+    "Steel": 1
+   }
+  },
+  "SatelliteFactory": {
+   "input": {
+    "Rocket": 2
+   },
+   "output": {
+    "Satellite": 1
+   }
+  },
+  "AirplaneFactory": {
+   "input": {
+    "Biplane": 2
+   },
+   "output": {
+    "Airplane": 1
+   }
+  },
+  "SpacecraftFactory": {
+   "input": {
+    "Rocket": 2,
+    "Satellite": 2,
+    "Airplane": 2
+   },
+   "output": {
+    "Spacecraft": 1
+   }
+  },
+  "Cosmodrome": {
+   "input": {
+    "Rocket": 4,
+    "Satellite": 4,
+    "Airplane": 4
+   },
+   "output": {
+    "Spacecraft": 2
+   }
+  },
+  "SemiconductorFab": {
+   "input": {
+    "Silicon": 10,
+    "Copper": 10
+   },
+   "output": {
+    "Semiconductor": 1
+   }
+  },
+  "ComputerFactory": {
+   "input": {
+    "Semiconductor": 5,
+    "Plastics": 5,
+    "Aluminum": 5
+   },
+   "output": {
+    "Computer": 1
+   }
+  },
+  "OpticalFiberPlant": {
+   "input": {
+    "Cable": 10,
+    "Glass": 10,
+    "Plastics": 10
+   },
+   "output": {
+    "OpticalFiber": 1
+   }
+  },
+  "CoinMint": {
+   "input": {
+    "Gold": 3
+   },
+   "output": {
+    "Coin": 1
+   },
+   "construction": {
+    "Gold": 2,
+    "Lumber": 1,
+    "Copper": 1
+   }
+  },
+  "Bank": {
+   "input": {
+    "Coin": 3
+   },
+   "output": {
+    "Banknote": 1
+   }
+  },
+  "BondMarket": {
+   "input": {
+    "Banknote": 3
+   },
+   "output": {
+    "Bond": 1
+   }
+  },
+  "StockExchange": {
+   "input": {
+    "Bond": 3
+   },
+   "output": {
+    "Stock": 1
+   }
+  },
+  "ForexMarket": {
+   "input": {
+    "Banknote": 2,
+    "Bond": 2
+   },
+   "output": {
+    "Forex": 1
+   }
+  },
+  "BitcoinMiner": {
+   "input": {
+    "HedgeFund": 2,
+    "CivTok": 1
+   },
+   "output": {
+    "Bitcoin": 1
+   }
+  },
+  "Headquarter": {
+   "input": {},
+   "output": {
+    "Worker": 10
+   }
+  }
+ }
+}
