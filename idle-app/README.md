@@ -130,7 +130,7 @@ win10/11 自带 Defender 的话：设置 → 隐私和安全性 → Windows 安�
 纯合成的 sample 包（clone 后立刻能跑通界面）。
 
 图标：若 `icons/<包名>/<物品id>.png` 存在，层级视图会自动显示图标；
-`tools/extract_icons_foundry.py` 可从 FOUNDRY 资源包批量提取（需 UnityPy，图标不入库）。
+`tools/extract_icons_foundry.py` 可从 FOUNDRY 资源包批量提取（需 UnityPy；图标来源与许可边界见仓库根目录 DISCLAIMER.md）。
 
 ## 命令行也能用
 

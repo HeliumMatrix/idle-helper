@@ -2,7 +2,7 @@
 """生成游戏页签图标：优先从已安装游戏 exe 提取，缺失时生成自绘字母徽章。
 
 产物：icons/games/<pack_key>.png（128px）
-这些图标不进公开版仓库；徽章是我们自己画的，可安全分发。
+提取的官方图标版权归各游戏权利人；徽章由脚本自己绘制。随仓库/Release 提供自制徽章与来源说明，详见 DISCLAIMER.md。
 """
 import argparse
 import glob

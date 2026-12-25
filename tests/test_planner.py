@@ -11,7 +11,7 @@ sys.path.insert(0, ROOT)
 
 import planner  # noqa: E402
 
-# 真实游戏数据包不入库；公开版没有 data/，依赖本地抽取数据的三项测试自动跳过。
+# 真实游戏数据包随仓库提供；若在不含 data/ 的精简副本中运行，这三项依赖本地数据的测试自动跳过。
 REAL_DATA = (os.path.isfile(os.path.join(ROOT, 'data', 'cividle_recipes.json'))
              and os.path.isfile(os.path.join(ROOT, 'data', 'industryidle_buildings.json')))
 
@@ -168,21 +168,21 @@ class TestPlanner(unittest.TestCase):
         r = planner.plan(SMALL, SMALL_P, {'A': 1e-9})
         self.assertEqual(r.total_buildings, 0)
 
-    @unittest.skipUnless(REAL_DATA, '需要本地真实数据（data/ 不入库）')
+    @unittest.skipUnless(REAL_DATA, '需要本地真实数据（精简副本可能不含 data/）')
     def test_real_cividle_data(self):
         import cividle_advisor as C
         r = planner.plan(C.RECIPES, C.PRODUCERS, {'Tool': 5})
         self.assertGreater(r.total_buildings, 0)
         self.assertEqual(r.unproducible.get('Tool', 0), 0)
 
-    @unittest.skipUnless(REAL_DATA, '需要本地真实数据（data/ 不入库）')
+    @unittest.skipUnless(REAL_DATA, '需要本地真实数据（精简副本可能不含 data/）')
     def test_real_industry_data(self):
         import industryidle_advisor as I
         r = planner.plan(I.B, I.PROD, {'Steel': 4})
         self.assertGreater(r.total_buildings, 0)
         self.assertLessEqual(r.power, 0)  # 炼钢耗电
 
-    @unittest.skipUnless(REAL_DATA, '需要本地真实数据（data/ 不入库）')
+    @unittest.skipUnless(REAL_DATA, '需要本地真实数据（精简副本可能不含 data/）')
     def test_civ_balance_three_values(self):
         """planner.balance 返回 3 值，civ 顾问的产消打印不能再按 2 值解包。"""
         import contextlib

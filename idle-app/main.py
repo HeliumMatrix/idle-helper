@@ -25,7 +25,7 @@ for _p in (ROOT, HERE):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-# 公开版不带游戏数据：这两个模块加载失败时跳过对应页签，而不是启动即崩溃
+# 兼容不含游戏数据的精简副本：这两个模块加载失败时跳过对应页签，而不是启动即崩溃
 try:
     import cividle_advisor as CIV       # noqa: E402
 except Exception:
@@ -3074,7 +3074,7 @@ class App(object):
         root.config(menu=menubar)
 
     def _load_game_icons(self):
-        """载入页签图标：icons/games/<key>.png（本地生成，不进公开版）。"""
+        """载入页签图标：icons/games/<key>.png（随仓库/Release 提供，或由 tools 本地生成）。"""
         icons = {}
         base = os.path.join(icons_root(), 'games')
         if not os.path.isdir(base):
@@ -3177,7 +3177,7 @@ class App(object):
         self._restore_huds(saved_huds)
 
     def _sample_visible(self):
-        """示例页签：默认只在没有任何真实数据包时显示（公开版演示用）。"""
+        """示例页签：默认只在没有任何真实数据包时显示（精简演示用）。"""
         val = self.ui_conf.get('show_sample')
         if val is not None:
             return bool(val)
@@ -3512,7 +3512,7 @@ def _run_selftest_inner():
         ind.do_plan()
         assert ind.last_result is not None
         parts.append('ind 新增 %d 座' % ind.last_result.total_buildings)
-    # 任何构建都应有的通用包页签（公开版靠这个验证）
+    # 任何构建都应有的通用包页签（精简副本自检靠这个验证）
     sample = app.tabs.get('sample')
     if sample is not None and getattr(sample, 'pack_data', None):
         app.select_tab('sample')

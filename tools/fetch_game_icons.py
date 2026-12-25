@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 """从 Steam 公开 CDN 抓取游戏封面，裁成方形图标，存到 icons/games/custom/。
 
-用途仅限本地个人使用（页签图标）。游戏封面/商标版权归各自权利人所有，
-本脚本下载的图片不进公开版压缩包（公开版排除 icons/）。
+用途为页签图标。游戏封面/商标版权归各自权利人所有，仅用于非官方离线学习交流；
+仓库/Release 的素材边界与免责声明见 DISCLAIMER.md。
 
 用法:
     python tools/fetch_game_icons.py                # 抓缺失的

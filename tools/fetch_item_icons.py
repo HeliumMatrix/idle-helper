@@ -8,7 +8,7 @@
 - 其余（DSP/CivIdle/Industry Idle）：没有公开图标库，保留本地生成徽章
 
 只覆盖来源清单里标记为 badge 的图标（--force 可全部重抓）。
-图标版权归各游戏权利人，仅用于本地页签/配方书显示；公开版不含 icons/。
+图标版权归各游戏权利人，仅用于非官方离线页签/配方书显示；仓库/Release 的素材边界见 DISCLAIMER.md。
 
 用法：
     python tools/fetch_item_icons.py

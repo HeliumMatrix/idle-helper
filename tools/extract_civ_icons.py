@@ -4,7 +4,8 @@
 
 CivIdle 用 PIXI spritesheet：JS 里带每个图集的帧坐标，图集 PNG 在 asar 里。
 本脚本解析帧表，按物品 id 匹配 Building_<id> / Tile_<id> / 同名帧，裁图存
-icons/cividle/<item_id>.png。仅本地个人使用，公开版不含 icons/。
+icons/cividle/<item_id>.png。素材版权归各自权利人，仅用于非官方离线学习交流；
+仓库/Release 的素材边界与免责声明见 DISCLAIMER.md。
 
 用法:
     python tools/extract_civ_icons.py [--force]

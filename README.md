@@ -53,9 +53,9 @@
 ~~~bash
 # 1) 跑通界面（用合成示例包）
 python kernel.py sample plan 齿轮 10
-python idle-app/main.py          # 源码运行；或直接双击桌面 exe
+python idle-app/main.py          # 源码运行；或直接运行 Release 的 exe
 
-# 2) 生成真实游戏的数据包（以 FOUNDRY 为例）
+# 2) 可选：重新生成真实游戏的数据包（以 FOUNDRY 为例；仓库已内置 packs/）
 python tools/extract_foundry.py
 python tools/make_pack_foundry.py
 ~~~
@@ -103,7 +103,7 @@ tests/         113 项单元测试（110 项纯合成数据；3 项读取本地�
 
 - 内核、界面、提取脚本：开源；
 - 游戏数据、图标：随仓库与 Release 完整公开，版权归各自权利人、不适用 MIT（详见 DISCLAIMER.md 与 docs/OPEN_SOURCE.md）；
-- 不打包任何游戏美术资源。
+- 游戏数据与图标随仓库/Release 一并提供，仅用于非官方离线学习交流，版权归各自权利人；如权利人提出异议请联系移除（见 DISCLAIMER.md）。
 
 ## 测试
 
@@ -120,7 +120,7 @@ python tests/test_shapez.py      # 17
 
 ## 反馈与参与
 
-欢迎在 GitHub Issues 反馈使用问题、配方数据偏差、功能建议或文档错漏。反馈时请尽量附上：游戏名与版本、目标/数量、期望结果与实际结果、是否选中了增益；涉及数据包时请说明是自己本地提取还是公开版示例。请勿在 Issue 中上传游戏原始资源、存档或账号信息。
+欢迎在 GitHub Issues 反馈使用问题、配方数据偏差、功能建议或文档错漏。反馈时请尽量附上：游戏名与版本、目标/数量、期望结果与实际结果、是否选中了增益；涉及数据包时请说明使用的是哪个游戏包 / sample 示例以及数据来源。请勿在 Issue 中上传游戏原始资源、存档或账号信息。
 
 ## 许可与免责声明
 
@@ -138,15 +138,22 @@ python -m PyInstaller --noconfirm --onedir --windowed --name "配平计算器" ^
   --paths .. --add-data "..\data;data" --add-data "..\packs;packs" main.py
 ~~~
 
-（历史备注）不带真实数据时程序同样能启动，只保留通用计算器、合成示例与 Shapez 页签；当前仓库与 Release 统一发布完整版。
+说明：程序兼容不含真实数据的精简副本（仍可启动，只保留通用计算器、合成示例与 Shapez 页签）；但当前 GitHub 仓库与 Release 统一发布完整版。
 
-## 构建公开版
+## 可选：构建不含真实数据的精简副本
 
 ~~~bash
 python tools/make_public_release.py
 # 产物：dist-public/配平计算器-公开版/ 与同名 zip
 # 自动检查：不含真实数据包、data/、icons/
 ~~~
+
+该脚本仅用于按需裁剪出精简副本，不是当前主要 Release 的发布方式。
+
+## 后续方向（尚未实现）
+
+- **Android 版**：当前是 Python + tkinter 桌面程序，不能直接打包成 Android 应用。后续可评估用 Kotlin/Flutter 重写界面，或迁移到 Kivy/BeeWare，并保持算法与 JSON 数据包格式兼容；目前没有 Android 安装包或移动端源码。
+- 其他方向：更多游戏包与数据校正、界面体验、社区反馈的配方偏差修正。
 
 ## 免责声明
 
