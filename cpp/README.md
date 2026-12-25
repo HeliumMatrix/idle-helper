@@ -10,7 +10,7 @@
   建材自产线最多 N 层展开、`plan`、`plan_best` 局部换线贪心、`build_producers`、链式明细。
 - `tests/test_core.cpp`：27 项黄金用例，覆盖示例包 gear×10、现有建筑抵扣、库存、建材展开、
   浮点误差/NaN/负数/极小目标、多产线择优、副产物、分数产量、环依赖。
-- 已用本机 Dev-C++ 自带 MinGW g++ 4.9.2 编译并全部通过。
+- 已用 Dev-C++ 自带 MinGW g++ 4.9.2 以及新装的 GCC 13.1.0 分别编译并全部通过。
 
 ## 本地构建（当前阶段）
 
@@ -39,4 +39,5 @@ cpp\build\test_core.exe
 
 - 纯计算核心不依赖 GUI、Qt、网络或游戏进程；数据包仍用现有 JSON 格式。
 - C++ 核心是 Python 版的移植/后继，不改变既有选线、取整、抵扣规则；行为差异由对拍测试暴露后再讨论。
-- 工具链当前检测：本机有 Dev-C++ MinGW64 g++ 4.9.2；暂无 CMake、Qt、MSVC、Rust。后续装 Qt 6 开源版 + CMake 才能做 GUI 原型。
+- 工具链已准备：`D:\devtools` 下有 GCC 13.1.0（`Qt\Tools\mingw1310_64`）、Qt 6.8.3 mingw_64 Widgets/Gui/Core/Svg、CMake 4.5.1、Ninja 1.13.2、GDB 11.2；用户 PATH 与 `CMAKE_PREFIX_PATH` 已设置，详见 `D:\devtools\README.md`。核心已用新工具链经 CMake+Ninja 重编并通过 27 项测试，Qt Widgets 烟测 offscreen 退出码 0。
+- 构建：`cmake -S cpp -B cpp/build/mingw -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++ && cmake --build cpp/build/mingw`（若当前 shell 未继承新 PATH，先 `call D:\devtools\env.cmd`）。
