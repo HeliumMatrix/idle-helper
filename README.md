@@ -22,6 +22,16 @@
 没装游戏也可以先用 packs/sample.json 体验：只有示例包时软件会自动显示「示例」页签；
 一旦生成了真实游戏数据包，示例页签默认隐藏（可在 视图→显示示例页签 手动打开）。
 
+## C++ / Qt 6 原生原型（当前分支 `cpp-rewrite`）
+
+Python 版仍是完整旧版；C++/Qt 6 版是正在持续迭代的**原生桌面原型**，最终用户无需安装 Python。
+
+- 源码：`cpp/src/core.hpp`（纯标准 C++17 配平内核）+ `cpp/src/qt/`（Qt Widgets 界面、数据加载、主题、原生桑基流向图）；核心可脱离 Qt 单独构建。
+- 当前内置 10 个页签：FOUNDRY、Satisfactory、Factorio、**明日方舟：终末地**、CivIdle、Industry Idle、Mindustry·塞普罗、Mindustry·埃里克尔、DSP 戴森球计划、示例；额外 `packs/<key>.json` 可自动发现，无需重编译。
+- 已迁移功能：配方书分类/中英文搜索/真实图标与徽章、实时配平、新增建筑与建材/副产物明细、桑基流向图页签、DSP 六种可合成矩阵层级与设备档位选择、Factorio 官方 Wiki 中文译名与获取提示、Endfield 367 条常驻配方与非官方归属说明、一键复制方案摘要、恢复本页默认。
+- 体验：浅色/夜间、80%–160% 统一缩放、可拖动动画游戏页签（窄窗滚动箭头）、`Ctrl+F` 配方搜索、`Alt+1…9/0` 切游戏、页面状态跨主题重建保持、会话与窗口几何跨重启保存、数据来源弹窗。
+- Windows 构建（Qt 6.8.3 + MinGW GCC 13）：见 [cpp/README.md](cpp/README.md)。测试统一用 `ctest --test-dir cpp/build/mingw --output-on-failure`：核心测试 + Qt 离屏完整 selftest（独立测试设置命名空间）。
+- 当前定位与限制：C++ 原型尚未打包正式安装器，Windows x64 实测；其他自动化游戏/热门 Mod 的来源、许可与建模差异调研见 [docs/EXPANSION_RESEARCH.md](docs/EXPANSION_RESEARCH.md)，坚持不仓促接入会算错或来源不明的数据。
 ## 界面
 
 - 菜单栏：文件（导出报告/退出）、视图（深色主题）、帮助（提示/关于）
