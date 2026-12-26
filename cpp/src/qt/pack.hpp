@@ -30,6 +30,8 @@ struct ItemInfo {
     QString id, zh, en;
     bool hasZh = false;
     bool zhFromOfficialWiki = false;
+    QString sourceCategory;   // optional category label from upstream dataset (e.g. Endfield endfield_category)
+    bool isBaseResource = false;
     QString zhSourceTitle;
     int zhSourceRevision = 0;
     QString primary() const {
@@ -287,6 +289,8 @@ inline bool fbcLoadPack(const QString& root, const QString& key, PackData& pack,
         info.zh = o.value(QStringLiteral("zh")).toString();
         info.en = o.value(QStringLiteral("en")).toString();
         info.hasZh = !info.zh.isEmpty() && fbcContainsCjk(info.zh);
+        info.sourceCategory = o.value(QStringLiteral("endfield_category")).toString();
+        info.isBaseResource = o.value(QStringLiteral("is_base_resource")).toBool(false);
         pack.items.insert(info.id, info);
     }
     // Optional reviewed translation overrides (e.g. official wiki zh pages), kept separate from extraction data.
@@ -359,6 +363,7 @@ inline bool fbcLoadPack(const QString& root, const QString& key, PackData& pack,
         if (fbcIsStageTarget(pack.key, id)) cat = CatFinal;
         else if (pack.key == QStringLiteral("dsp") && id == QStringLiteral("5201")) cat = CatSpecial;  // Dark Fog matrix: no producer in data, special/non-craftable
         else if (pack.key == QStringLiteral("mindustry") && fbcIsMindustryNatural(id)) cat = CatNatural;
+        else if (pack.key == QStringLiteral("endfield") && (it.value().sourceCategory == QStringLiteral("natural_resource") || it.value().sourceCategory == QStringLiteral("collection_material"))) cat = CatNatural;  // upstream official category: farmed seeds/crops/liquids plus wild resources
         else if (pack.buildingIds.contains(id)) cat = CatMachine;
         else if (!hasProducer) cat = used ? CatNatural : CatNoRecipe;
         else if (used) cat = CatIntermediate;

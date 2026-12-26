@@ -146,6 +146,11 @@ cmake --build cpp/build/mingw
 - 兼容：旧存档里某 target 或设备 building 已不存在时 restore 会忽略并回退安全默认；不在 selftest/离屏截图时主动可写（只有真实关闭窗口触发持久化）。
 - 自检新增 `SESSION persistence round-trip: current=dsp target=1201 device=2303 qty=10 expand=false result=ok`，并在测试中备份/还原原有 `sessionStateV1`，不污染用户设置；部署版最小 PATH 复测 PASS，ctest通过，所有旧回归保持。
 
+### v0.15 终末地采用上游官方类别，修正自然资源/最终品误分（2026-12-26，goal round 13）
+
+- 审计数据时发现：旧版只靠「有产出+是否被消耗」启发式，把终末地可由采种/种植设施产出的种子、作物、气体等（上游 `endfield_category=natural_resource`）误归成最终产物或中间产物。新增 `ItemInfo.sourceCategory/isBaseResource`，`fbcLoadPack` 读取 `endfield_category`；`endfield` 包中官方 category 为 `natural_resource` 或 `collection_material` 的物品统一归类为 `CatNatural`（其获取提示走自然原料卡；有产出也只表示可种植/制取，并不改变其自然资源属性）。
+- 计数变化：final53→**40**、intermediate172→**157**、natural23→**51**、machine0、norecipe19；267 总数不变。原因：28 个有产出的 natural_resource 中13个不再误当最终品、15个不再误当中间品；另2个归自然使51。自检新增 `ENDFIELD categories ... countsOk=yes`；其余既有回归通过。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。

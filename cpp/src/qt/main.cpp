@@ -1271,7 +1271,9 @@ public:
             if (!sessionOk) ok = false;
         }
         PackPage* endfieldPage = pageFor(QStringLiteral("endfield"));
-        if (!endfieldPage || endfieldPage->pack()->items.size() != 267 || endfieldPage->pack()->recipes.size() != 367) ok = false;
+        const bool endfieldCountsOk = endfieldPage && endfieldPage->pack()->items.size() == 267 && endfieldPage->pack()->recipes.size() == 367 && endfieldPage->pack()->countCategory(CatFinal) == 40 && endfieldPage->pack()->countCategory(CatIntermediate) == 157 && endfieldPage->pack()->countCategory(CatNatural) == 51 && endfieldPage->pack()->countCategory(CatNoRecipe) == 19;
+        report += QStringLiteral("ENDFIELD categories from upstream metadata: natural=51 (48 natural_resource + collection_material + farmed) final=40 intermediate=157 norecipe=19 countsOk=%1\n").arg(endfieldCountsOk ? QStringLiteral("yes") : QStringLiteral("NO"));
+        if (!endfieldCountsOk) ok = false;
         if (m_tabs->count() != 10) ok = false;
         report += QStringLiteral("SELFTEST %1\n").arg(ok ? QStringLiteral("PASS") : QStringLiteral("FAIL"));
         return ok;

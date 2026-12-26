@@ -13,7 +13,7 @@
 
 ## 转换口径
 
-- 物品：全部 267 项保留；`zh` 用名称表的官方中文（267/267 有中文名），`en` 保留英文，另存 `endfield_category / tier / is_base_resource` 供后续分类。
+- 物品：全部 267 项保留；`zh` 用名称表的官方中文（267/267 有中文名），`en` 保留英文，另存 `endfield_category / tier / is_base_resource`。C++ 已读取 `endfield_category`：上游标记为 `natural_resource` 或 `collection_material` 的物品（包括可由种植/采种设施产出的种子、作物、惰气与水等）在配方书统一归入「自然资源」而非仅靠启发式；其余仍按配方投入关系划分为阶段/最终/中间/暂无配方。
 - 建筑：23 个设施中保留被常驻物品配方使用的 20 个；`building` 为设施 id，`label_zh` 为「设施中文名－主产物中文名（+副产物）」。
 - 配方：原始 400 条，跳过活动限时配方（`availability.eventId`）21 条、无物品产出的纯发电配方 12 条、无效 0 条 → 保留 **367 条常驻物品配方**。
 - 速率：`每分投入/产出 = 单次 amount × 60 / craftingTime`；若同物品多项合并求和，保留 6 位小数。
@@ -23,7 +23,7 @@
 
 ## 当前 C++ 原型验证
 
-- PACKS=10；`PACK endfield items=267 units=367 final=53 intermediate=172 natural=23 machine=0 norecipe=19 localized=267`。
+- PACKS=10；采用上游官方分类后 `PACK endfield items=267 units=367 final=40 intermediate=157 natural=51 machine=0 norecipe=19 localized=267`（51 = 48 natural_resource + 1 collection_material + 2 其他天然产物）；旧启发式结果为 final53/int172/natural23，容易把种子等误当最终产物。自检新增 `ENDFIELD categories ... countsOk=yes`。
 - 默认目标由核心自动选为 `item_Ingredient_flour_1`（面粉）：新建 1 座、电力 -5，规划正常；全部包 selftest PASS，ctest 通过。
 - 截图 `cpp/docs/prototype-endfield.png`、带图标的配方书 `cpp/docs/prototype-recipe-book-endfield.png`。
 
