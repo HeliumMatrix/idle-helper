@@ -641,6 +641,13 @@ public:
             QTimer::singleShot(1600, copySummaryBtn, [copySummaryBtn]() { copySummaryBtn->setText(QStringLiteral("复制方案摘要")); });
         });
         headRow->addWidget(copySummaryBtn);
+        auto* resetDefaultsBtn = new QPushButton(QStringLiteral("恢复本页默认"));
+        resetDefaultsBtn->setObjectName(QStringLiteral("ghostButton"));
+        resetDefaultsBtn->setCursor(Qt::PointingHandCursor);
+        resetDefaultsBtn->setToolTip(QStringLiteral("恢复本页默认目标、数量 10、关闭建材展开，并把本游戏设备档位全部恢复自动"));
+        connect(resetDefaultsBtn, &QPushButton::clicked, this, [this]() { resetPageDefaults(); });
+        headRow->addWidget(resetDefaultsBtn);
+
         auto* engineTag = new QLabel(QStringLiteral("离线计算  ·  即时刷新"));
         engineTag->setObjectName(QStringLiteral("hint"));
         headRow->addWidget(engineTag);
@@ -1003,6 +1010,16 @@ private:
         m_acqCard->show();
     }
 
+public:
+    void resetPageDefaults() {
+        for (QComboBox* combo : m_familyCombos) { QSignalBlocker blocker(combo); combo->setCurrentIndex(0); }
+        { QSignalBlocker blocker(m_expand); m_expand->setChecked(false); }
+        { QSignalBlocker blocker(m_qty); m_qty->setValue(10.0); }
+        const QString init = fbcDefaultTarget(*m_pack);
+        if (!init.isEmpty()) setTarget(init, false);
+        runPlan();
+    }
+private:
     QString summaryText() const {
         if (!m_hasPlan) return QString();
         const ItemInfo& inf = m_pack->info(m_targetId);
@@ -1422,6 +1439,14 @@ public:
             resize(original);
             report += QStringLiteral("WINDOW geometry round-trip: bytes=%1 storedMatch=%2 restoreAccepted=%3 savedSize=%4x%5 offscreenActual=%6x%7 min=%8x%9 result=%10\n").arg(savedGeo.size()).arg(storedMatch ? QStringLiteral("yes") : QStringLiteral("no")).arg(rv ? QStringLiteral("yes") : QStringLiteral("no")).arg(probe.width()).arg(probe.height()).arg(afterRestore.width()).arg(afterRestore.height()).arg(minimumWidth()).arg(minimumHeight()).arg(restored ? QStringLiteral("ok") : QStringLiteral("FAIL"));
             if (!restored) ok = false;
+        }
+        if (PackPage* dspReset = pageFor(QStringLiteral("dsp"))) {
+            dspReset->selectTargetForTest(QStringLiteral("1201"));
+            dspReset->setDevicePreference(QStringLiteral("assembler"), QStringLiteral("2303"));
+            dspReset->resetPageDefaults();
+            const bool resetOk = dspReset->targetId() == fbcDefaultTarget(*dspReset->pack()) && dspReset->deviceBuilding(QStringLiteral("assembler")).isEmpty() && std::fabs(dspReset->quantity() - 10.0) < 1e-9 && !dspReset->expandMaterials();
+            report += QStringLiteral("RESET page defaults: target=%1 deviceAuto=%2 qty=%3 expand=%4 result=%5\n").arg(dspReset->targetId(), dspReset->deviceBuilding(QStringLiteral("assembler")).isEmpty() ? QStringLiteral("yes") : QStringLiteral("NO")).arg(dspReset->quantity()).arg(dspReset->expandMaterials() ? QStringLiteral("true") : QStringLiteral("false")).arg(resetOk ? QStringLiteral("ok") : QStringLiteral("FAIL"));
+            if (!resetOk) ok = false;
         }
         PackPage* endfieldPage = pageFor(QStringLiteral("endfield"));
         const bool endfieldCountsOk = endfieldPage && endfieldPage->pack()->items.size() == 267 && endfieldPage->pack()->recipes.size() == 367 && endfieldPage->pack()->countCategory(CatFinal) == 40 && endfieldPage->pack()->countCategory(CatIntermediate) == 157 && endfieldPage->pack()->countCategory(CatNatural) == 51 && endfieldPage->pack()->countCategory(CatNoRecipe) == 19;

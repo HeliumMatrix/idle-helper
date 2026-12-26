@@ -203,6 +203,11 @@ cmake --build cpp/build/mingw
 - 优化：`PackPage` 构造函数新增可选 saved 参数（target/qty/expand/devices）。在构造末尾、首次 `runPlan()` 之前用 `QSignalBlocker` 一次性设置 DSP 设备下拉、建材展开勾选、数量并采用已保存且仍存在的目标，只做一次首次规划；`MainWindow::applyScale` 创建页面时直接把 `m_pageStates` 状态传入构造，不再构造后调用 `restoreState()`。无保存状态时仍用默认目标/数量10；`restoreState` 保留作兼容接口。
 - 验证：GCC13 编译通过；状态保持 `STATE retention ... retainedAfterScale=ok retainedAfterRestore=ok`、会话 `SESSION persistence ... ok`、窗口 `WINDOW geometry ... ok`、部署版最小PATH selftest与全部旧回归/ctest全部通过，证明单次初始化仍完整保留用户目标和 DSP Mk.I 档位。
 
+### v0.25 恢复本页默认（2026-12-26，goal round 24）
+
+- 会话状态现在会跨重启记住目标/数量/选项/设备档位，但用户想回到干净起点时没有快捷入口。结果标题行新增轻量「恢复本页默认」按钮：清空 DSP 各设备族为自动、勾选「建材也纳入扩建链」为 false、数量恢复 10、目标恢复 `fbcDefaultTarget`，然后重新规划；只影响当前游戏页签。
+- 实现 `PackPage::resetPageDefaults()`（public，QSignalBlocker 批量设置后仅 runPlan 一次）。自检新增 `RESET page defaults: target=1131 deviceAuto=yes qty=10 expand=false result=ok`（DSP 默认目标1131），部署版最小PATH、ctest及全部旧回归（状态保持/会话/窗口/摘要/游戏）通过；截图 `cpp/docs/prototype-reset-defaults.png`。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。
