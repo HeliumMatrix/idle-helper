@@ -69,3 +69,12 @@ python tools/wiki_fetch.py fetch --site factorio --titles "Iron ore" "Copper ore
 - Qt 原型已接入：`fbcLoadAcquisition(root, pack)` 读取知识文件；`PackPage::runPlan` 对 `unproducible` 中归类为 `CatNatural` 且存在可靠资料的原料不再误报「没有产出配方」，改为在右侧 KPI 上方显示「获取提示 · 需要采集 / 抽取的原料（离线资料）」卡片（亮/暗两套样式），列出物品名、获取方式、所需设施、说明、Wiki 来源 revision 与许可。
 - 自检新增：`FACTORIO iron-plate x10` 与目标 `iron-ore` 时 `acquisitionCard=shown warningHidden=yes`；示例 gear×10 结果不变。截图 `cpp/docs/prototype-acquisition-factorio.png`。
 - 目前仅 Factorio 7 项经过核对；其他游戏无数据时保持原提示，不伪造资料。下一批仍应优先补其他游戏自然资源并有清理地扩展。
+
+## 8. 官方 Wiki 中文名称首批落地（2026-12-26，goal round 5）
+
+- 探测：`wube/factorio-data` 官方仓库只有 Lua 原型，没有 locale；Official Factorio Wiki 的英文条目不提供 `langlinks`，但存在 `/zh` 中文子页面（如 `Iron ore/zh`）。
+- 对 Factorio 数据包 194 个物品逐个按英文名/id 生成候选中文页标题，经 MediaWiki `revisions` API 批量取 raw wikitext 到临时目录（未入仓库），只取首段第一个加粗术语；**只有该首术语本身是中文才收录**。首术语仍是 `{{Translation|English}}` 的未翻译页（如 steam-engine/stone-furnace/water/iron-plate 等）不收，后续表格里碰巧出现的加粗中文也不收，避免「煤炭消耗」「输出电力」「Empty barrel配方：」之类误抓。
+- 产出 `knowledge/i18n/factorio.json`（schema `fbc-i18n-v1`）：66/194 个 Factorio 物品获得 Official Factorio Wiki 中文页首术语，逐条记录 `zh,source_title,source_revision,source_timestamp,source_url,source_kind=official-wiki-zh`；CC BY-NC-SA 3.0，属 Wiki 译名而非游戏内置 locale。样例：iron-ore→铁矿(rev222231)、copper-ore→铜矿(222217)、coal→煤矿(222245)、advanced-circuit→集成电路(222294)、processing-unit→处理器(222221)、electronic-circuit→电路板(222251)、satisfactory同理未做。
+- C++ `fbcLoadPack` 在读完 packs 后异步合并 `knowledge/i18n/<pack>.json`：只填充原本没有中文的条目，写回 `ItemInfo.zh/hasZh/zhFromOfficialWiki/zhSourceTitle/zhSourceRevision`；原 packs 不被改写。UI：配方书/主界面目标元数据 tooltip 显示「中文名来源：Official Factorio Wiki 中文页面『...』（rev ...）」；搜索继续支持英文名/原文与 id 别名（按 ItemInfo.en/zh 匹配）。
+- 自检新增 `FACTORIO wiki-zh localized=66/194 iron-ore=铁矿 rev=222231 untranslated-fallback(steam-engine)=en`，PASS；其他包 localized 统计不变；示例计算等回归全过。截图 `cpp/docs/prototype-recipe-book-factorio-zh.png`。
+- 局限：仅 66/194 覆盖；未翻译/缺失页面仍显示英文并标「未汉化」；应继续补 Wiki 其他中文页并优先寻找游戏官方 zh-CN 语言包；不把机翻冒充官方。

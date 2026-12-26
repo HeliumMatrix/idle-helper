@@ -29,6 +29,9 @@ enum ItemCategory { CatFinal = 0, CatIntermediate = 1, CatNatural = 2, CatNoReci
 struct ItemInfo {
     QString id, zh, en;
     bool hasZh = false;
+    bool zhFromOfficialWiki = false;
+    QString zhSourceTitle;
+    int zhSourceRevision = 0;
     QString primary() const {
         if (hasZh) return zh;
         if (!en.isEmpty()) return en;
@@ -250,6 +253,27 @@ inline bool fbcLoadPack(const QString& root, const QString& key, PackData& pack,
         info.en = o.value(QStringLiteral("en")).toString();
         info.hasZh = !info.zh.isEmpty() && fbcContainsCjk(info.zh);
         pack.items.insert(info.id, info);
+    }
+    // Optional reviewed translation overrides (e.g. official wiki zh pages), kept separate from extraction data.
+    QFile i18nFile(QDir(root).filePath(QStringLiteral("knowledge/i18n/%1.json").arg(key)));
+    if (i18nFile.open(QIODevice::ReadOnly)) {
+        QJsonParseError ipe;
+        QJsonDocument idoc = QJsonDocument::fromJson(i18nFile.readAll(), &ipe);
+        if (ipe.error == QJsonParseError::NoError && idoc.isObject()) {
+            QJsonObject iitems = idoc.object().value(QStringLiteral("items")).toObject();
+            for (auto it = iitems.constBegin(); it != iitems.constEnd(); ++it) {
+                auto existing = pack.items.find(it.key());
+                if (existing == pack.items.end() || existing.value().hasZh) continue;
+                QJsonObject o = it.value().toObject();
+                QString zh = o.value(QStringLiteral("zh")).toString();
+                if (zh.isEmpty() || !fbcContainsCjk(zh)) continue;
+                existing.value().zh = zh;
+                existing.value().hasZh = true;
+                existing.value().zhFromOfficialWiki = true;
+                existing.value().zhSourceTitle = o.value(QStringLiteral("source_title")).toString();
+                existing.value().zhSourceRevision = o.value(QStringLiteral("source_revision")).toInt();
+            }
+        }
     }
     QJsonObject buildingsObj = rootObj.value(QStringLiteral("buildings")).toObject();
     for (auto it = buildingsObj.constBegin(); it != buildingsObj.constEnd(); ++it) pack.buildingIds.insert(it.key());

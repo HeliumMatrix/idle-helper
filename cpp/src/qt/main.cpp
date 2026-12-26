@@ -190,6 +190,8 @@ public:
                 child->setForeground(0, QColor(fbcC(QStringLiteral("#b45309"), QStringLiteral("#fbbf24"))));
                 child->setForeground(2, QColor(fbcC(QStringLiteral("#b45309"), QStringLiteral("#fbbf24"))));
                 child->setText(2, child->text(2) + QStringLiteral(" · 未汉化"));
+            } else if (it.value().zhFromOfficialWiki) {
+                child->setToolTip(0, QStringLiteral("中文名来源：Official Factorio Wiki 中文页面「%1」（rev %2）").arg(it.value().zhSourceTitle).arg(it.value().zhSourceRevision));
             }
             child->setData(0, Qt::UserRole, id);
             child->setData(0, Qt::UserRole + 1, cat);
@@ -269,7 +271,8 @@ private:
         int visible[5] = {0, 0, 0, 0, 0};
         for (auto* child : m_children) {
             int cat = child->data(0, Qt::UserRole + 1).toInt();
-            bool match = needle.isEmpty() || child->text(0).contains(needle, Qt::CaseInsensitive) || child->text(1).contains(needle, Qt::CaseInsensitive);
+            const ItemInfo& ii = m_pack->info(child->data(0, Qt::UserRole).toString());
+            bool match = needle.isEmpty() || child->text(0).contains(needle, Qt::CaseInsensitive) || child->text(1).contains(needle, Qt::CaseInsensitive) || ii.en.contains(needle, Qt::CaseInsensitive) || ii.zh.contains(needle, Qt::CaseInsensitive);
             bool show = match && (m_group == -1 || m_group == cat);
             child->setHidden(!show);
             if (show) ++visible[cat];
@@ -700,6 +703,9 @@ public:
             const bool acqShown = !m_acqCard->isHidden();
             report += QStringLiteral("FACTORIO iron-plate x10: buildings=%1 acquisitionCard=%2 warningHidden=%3\n").arg(m_last.total_buildings()).arg(acqShown ? QStringLiteral("shown") : QStringLiteral("HIDDEN")).arg(m_warning->isHidden() ? QStringLiteral("yes") : QStringLiteral("no"));
             if (!acqShown || !m_warning->isHidden()) return false;
+            const bool zhOk = m_pack->localizedCount() == 66 && m_pack->info(QStringLiteral("iron-ore")).zh == QStringLiteral("铁矿") && m_pack->info(QStringLiteral("advanced-circuit")).zh == QStringLiteral("集成电路") && m_pack->info(QStringLiteral("iron-ore")).zhFromOfficialWiki && !m_pack->info(QStringLiteral("steam-engine")).hasZh;
+            report += QStringLiteral("FACTORIO wiki-zh localized=%1/%2 iron-ore=%3 rev=%4 untranslated-fallback(steam-engine)=%5\n").arg(m_pack->localizedCount()).arg(m_pack->items.size()).arg(m_pack->info(QStringLiteral("iron-ore")).zh).arg(m_pack->info(QStringLiteral("iron-ore")).zhSourceRevision).arg(!m_pack->info(QStringLiteral("steam-engine")).hasZh ? QStringLiteral("en") : QStringLiteral("unexpected-zh"));
+            if (!zhOk) return false;
             selectTargetForTest(QStringLiteral("iron-ore"));
             runPlan();
             report += QStringLiteral("FACTORIO target iron-ore: acquisitionCard=%1 warningHidden=%2\n").arg(!m_acqCard->isHidden() ? QStringLiteral("shown") : QStringLiteral("HIDDEN"), m_warning->isHidden() ? QStringLiteral("yes") : QStringLiteral("no"));
@@ -747,7 +753,9 @@ private:
         QString display = inf.primary().isEmpty() ? id : inf.primary();
         m_targetButton->setIcon(fbcItemIcon(*m_pack, id, S(38)));
         m_targetButton->setText(QStringLiteral("  %1    ▾").arg(display));
-        m_targetMeta->setText(inf.hasZh ? QStringLiteral("%1  ·  已汉化").arg(id) : QStringLiteral("%1  ·  该数据包缺少中文译名，暂显示原文").arg(id));
+        if (!inf.hasZh) m_targetMeta->setText(QStringLiteral("%1  ·  该数据包缺少中文译名，暂显示原文").arg(id));
+        else if (inf.zhFromOfficialWiki) m_targetMeta->setText(QStringLiteral("%1  ·  中文名来自 Official Factorio Wiki（rev %2）").arg(id).arg(inf.zhSourceRevision));
+        else m_targetMeta->setText(QStringLiteral("%1  ·  已汉化").arg(id));
         if (plan) runPlan();
     }
     void openBook() {

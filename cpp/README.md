@@ -77,6 +77,13 @@ cmake --build cpp/build/mingw
 - 自检：`FACTORIO iron-plate x10` 与目标 `iron-ore` 显示卡片且 warning 隐藏；示例 gear×10 结果不变。目前只覆盖 Factorio 7 项，其余游戏待官方资料补全。
 - **UI 紧凑化（goal round 3）**：首个实现里上游多种原料时展开的说明+来源卡片实测高达 340px，占据右栏近一半高度、挤压 KPI 和表格，违背简洁目标。现改为默认一行一种原料的紧凑摘要（只显示获取方式与所需设施），标题右侧「展开详情 ▾」按需展开完整说明、来源 revision 与许可，按钮切换为「收起详情 ▴」；卡片高度降到 113px，浅色/暗色截图实测一致。自检新增 `FACTORIO acquisition compact=ok expanded=ok`（检查折叠/展开文本与许可、rev 219487 元数据），部署版最小 PATH 复测 PASS。新增暗色截图 `docs/prototype-acquisition-factorio-dark.png`。
 
+### v0.5 首批官方 Wiki 中文译名（2026-12-26，goal round 5）
+
+- 从 Official Factorio Wiki 的中文子页面（`<English title>/zh`）批量核对并提取**首段首加粗中文术语**，生成 `knowledge/i18n/factorio.json`：Factorio 194 个物品中 **66 个**获得 Wiki 中文名（iron-ore→铁矿、copper-ore→铜矿、coal→煤矿、advanced-circuit→集成电路、processing-unit→处理器、electronic-circuit→电路板等），每条带 source_title/revision/timestamp/url，CC BY-NC-SA 3.0。
+- 没把表格里的加粗字误当物品名：如 steam-engine 的 `{{Translation|Steam engine}}` 仍未翻译，就拒收而不是取后面的「输出电力」；iron-plate/water/gear wheel 等 128 项保留英文并标「未汉化」。前期宽松提取曾误收「煤炭消耗」「Empty barrel配方：」，已废弃并改为只认首段第一个加粗术语。
+- `fbcLoadPack` 合并 `knowledge/i18n/<pack>.json` 且只补缺失项；`ItemInfo` 记录 `zhFromOfficialWiki/zhSourceTitle/zhSourceRevision`。配方书/主界面目标信息 tooltip 标明译名来源与 revision；搜索仍支持英文名、中文名、id 别名。
+- 自检：`FACTORIO wiki-zh localized=66/194 iron-ore=铁矿 rev=222231 untranslated-fallback(steam-engine)=en`，PASS；其余 selftest 全过。截图 `docs/prototype-recipe-book-factorio-zh.png`。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。
