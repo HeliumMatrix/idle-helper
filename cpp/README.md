@@ -66,6 +66,7 @@ cmake --build cpp/build/mingw
 - 新增 `knowledge/acquisition/factorio.json`：Official Factorio Wiki 7 个自然资源条目的中文摘要（获取方式/所需设施/说明/来源 revision/许可）；设计见 `docs/OFFLINE_KNOWLEDGE.md`。
 - `PackPage` 在配平方案需要的上游自然资源有可靠资料时显示「获取提示 · 需要采集 / 抽取的原料（离线资料）」卡片；对这类原料不再用「没有可扩建的产出配方」误报错误。亮/暗主题均有独立柔和蓝色卡片样式，长文本自动换行、可选择复制。截图 `docs/prototype-acquisition-factorio.png`。
 - 自检：`FACTORIO iron-plate x10` 与目标 `iron-ore` 显示卡片且 warning 隐藏；示例 gear×10 结果不变。目前只覆盖 Factorio 7 项，其余游戏待官方资料补全。
+- **UI 紧凑化（goal round 3）**：首个实现里上游多种原料时展开的说明+来源卡片实测高达 340px，占据右栏近一半高度、挤压 KPI 和表格，违背简洁目标。现改为默认一行一种原料的紧凑摘要（只显示获取方式与所需设施），标题右侧「展开详情 ▾」按需展开完整说明、来源 revision 与许可，按钮切换为「收起详情 ▴」；卡片高度降到 113px，浅色/暗色截图实测一致。自检新增 `FACTORIO acquisition compact=ok expanded=ok`（检查折叠/展开文本与许可、rev 219487 元数据），部署版最小 PATH 复测 PASS。新增暗色截图 `docs/prototype-acquisition-factorio-dark.png`。
 
 ## 尚未完成 / 下一步
 

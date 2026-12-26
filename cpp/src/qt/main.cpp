@@ -450,10 +450,20 @@ public:
         m_acqCard = new QFrame;
         m_acqCard->setObjectName(QStringLiteral("acqCard"));
         auto* acl = new QVBoxLayout(m_acqCard);
-        acl->setContentsMargins(S(18), S(13), S(18), S(13));
-        acl->setSpacing(S(5));
+        acl->setContentsMargins(S(16), S(10), S(16), S(10));
+        acl->setSpacing(S(4));
+        auto* acqHead = new QHBoxLayout;
+        acqHead->setSpacing(S(8));
         m_acqTitle = new QLabel;
         m_acqTitle->setObjectName(QStringLiteral("acqTitle"));
+        m_acqToggle = new QPushButton(QStringLiteral("展开详情 ▾"));
+        m_acqToggle->setObjectName(QStringLiteral("linkButton"));
+        m_acqToggle->setCursor(Qt::PointingHandCursor);
+        connect(m_acqToggle, &QPushButton::clicked, this, [this]() { m_acqExpanded = !m_acqExpanded; refreshAcqText(); });
+        acqHead->addWidget(m_acqTitle);
+        acqHead->addStretch(1);
+        acqHead->addWidget(m_acqToggle);
+        acl->addLayout(acqHead);
         m_acqBody = new QLabel;
         m_acqBody->setObjectName(QStringLiteral("acqBody"));
         m_acqBody->setWordWrap(true);
@@ -464,7 +474,6 @@ public:
         m_acqSource->setWordWrap(true);
         m_acqSource->setTextFormat(Qt::PlainText);
         m_acqSource->setTextInteractionFlags(Qt::TextSelectableByMouse);
-        acl->addWidget(m_acqTitle);
         acl->addWidget(m_acqBody);
         acl->addWidget(m_acqSource);
         m_acqCard->hide();
@@ -695,6 +704,12 @@ public:
             runPlan();
             report += QStringLiteral("FACTORIO target iron-ore: acquisitionCard=%1 warningHidden=%2\n").arg(!m_acqCard->isHidden() ? QStringLiteral("shown") : QStringLiteral("HIDDEN"), m_warning->isHidden() ? QStringLiteral("yes") : QStringLiteral("no"));
             if (m_acqCard->isHidden()) return false;
+            const bool compactOk = !m_acqExpanded && !m_acqBody->text().contains(QStringLiteral("获取方式：")) && m_acqSource->text().contains(QStringLiteral("展开详情"));
+            m_acqExpanded = true; refreshAcqText();
+            const bool expandedOk = m_acqBody->text().contains(QStringLiteral("获取方式：")) && m_acqBody->text().contains(QStringLiteral("说明：")) && m_acqSource->text().contains(QStringLiteral("CC BY-NC-SA 3.0")) && m_acqSource->text().contains(QStringLiteral("rev 219487"));
+            m_acqExpanded = false; refreshAcqText();
+            report += QStringLiteral("FACTORIO acquisition compact=%1 expanded=%2\n").arg(compactOk ? QStringLiteral("ok") : QStringLiteral("FAIL")).arg(expandedOk ? QStringLiteral("ok") : QStringLiteral("FAIL"));
+            if (!compactOk || !expandedOk) return false;
         }
         if (m_pack->key == QStringLiteral("sample")) {
             selectTargetForTest(QStringLiteral("gear"));
@@ -740,25 +755,40 @@ private:
         if (dlg.exec() == QDialog::Accepted && !dlg.selectedId().isEmpty()) setTarget(dlg.selectedId(), true);
     }
     void setRowIcon(QTableWidgetItem* item, const QIcon& icon) { item->setIcon(icon); }
+    void refreshAcqText() {
+        if (m_acqExpanded) {
+            m_acqBody->setText(m_acqDetailLines.join(QStringLiteral("\n\n")));
+            m_acqSource->setText(m_acqSourceFull);
+            m_acqToggle->setText(QStringLiteral("收起详情 ▴"));
+        } else {
+            m_acqBody->setText(m_acqCompactLines.join(QStringLiteral("\n")));
+            m_acqSource->setText(m_acqSourceShort);
+            m_acqToggle->setText(QStringLiteral("展开详情 ▾"));
+        }
+    }
     void updateAcquisition(const QStringList& ids) {
-        if (ids.isEmpty()) { m_acqCard->hide(); return; }
-        QStringList blocks, sources;
+        m_acqExpanded = false;
+        m_acqCompactLines.clear(); m_acqDetailLines.clear();
         QSet<QString> seen;
-        QString license;
+        QStringList sources;
+        QString license, sourceName;
         for (const QString& id : ids) {
             if (seen.contains(id)) continue;
             seen.insert(id);
             auto it = m_acq.find(id);
             if (it == m_acq.end()) continue;
             const AcquisitionInfo& a = it.value();
-            blocks << QStringLiteral("【%1】获取方式：%2\n所需设施：%3\n说明：%4").arg(m_pack->itemName(id), a.method, a.facility, a.notes);
+            // compact: one item per line, enough to know how/where to acquire; long notes stay behind "展开详情"
+            m_acqCompactLines << QStringLiteral("【%1】%2  ·  %3").arg(m_pack->itemName(id), a.method, a.facility);
+            m_acqDetailLines << QStringLiteral("【%1】获取方式：%2\n所需设施：%3\n说明：%4").arg(m_pack->itemName(id), a.method, a.facility, a.notes);
             sources << QStringLiteral("%1 · %2（rev %3）").arg(a.sourceName, a.sourceTitle).arg(a.revision);
-            license = a.license;
+            license = a.license; sourceName = a.sourceName;
         }
-        if (blocks.isEmpty()) { m_acqCard->hide(); return; }
-        m_acqTitle->setText(QStringLiteral("获取提示 · 需要采集 / 抽取的原料（离线资料）"));
-        m_acqBody->setText(blocks.join(QStringLiteral("\n\n")));
-        m_acqSource->setText(QStringLiteral("资料摘要来源：%1\n许可：%2（署名·非商业·相同方式共享；详见 docs/OFFLINE_KNOWLEDGE.md）").arg(sources.join(QStringLiteral("；")), license));
+        if (m_acqCompactLines.isEmpty()) { m_acqCard->hide(); return; }
+        m_acqTitle->setText(QStringLiteral("获取提示 · 需要采集 / 抽取的原料（%1 项）· 离线资料").arg(m_acqCompactLines.size()));
+        m_acqSourceFull = QStringLiteral("资料摘要来源：%1\n许可：%2（署名·非商业·相同方式共享；详见 docs/OFFLINE_KNOWLEDGE.md）").arg(sources.join(QStringLiteral("；")), license);
+        m_acqSourceShort = QStringLiteral("离线资料摘要 · 来源与 revision 见「展开详情」· 许可：%1").arg(license);
+        refreshAcqText();
         m_acqCard->show();
     }
 
@@ -896,6 +926,10 @@ private:
     QLabel* m_acqTitle = nullptr;
     QLabel* m_acqBody = nullptr;
     QLabel* m_acqSource = nullptr;
+    QPushButton* m_acqToggle = nullptr;
+    QStringList m_acqCompactLines, m_acqDetailLines;
+    QString m_acqSourceShort, m_acqSourceFull;
+    bool m_acqExpanded = false;
     fbc::PlanResult m_last;
     bool m_hasPlan = false;
 };
