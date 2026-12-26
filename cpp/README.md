@@ -248,6 +248,15 @@ cmake --build cpp/build/mingw
 - 给 Round20/24 的两个常用动作补键盘入口：`Ctrl+Shift+C` 复制当前页方案摘要到剪贴板；`Ctrl+Shift+R` 恢复当前页默认（只影响当前游戏页签）。使用 `Qt::WidgetWithChildrenShortcut` 限定在 PackPage 内，焦点在主窗口顶部/设置按钮时不会误触发；按钮 tooltip 已同步标注快捷键。
 - 自检新增 `SHORTCUTS page actions: copy=Ctrl+Shift+C reset=Ctrl+Shift+R ok=yes`；GCC13 构建通过，CTest **2/2 passed**（core 0.01s、Qt offscreen selftest 2.94s），全部旧回归通过。
 
+### v0.33 新增实验性 Evospace 数据包（2026-12-26，goal round 34，第二个新游戏）
+
+- 用户希望继续扩展更多游戏。落地 Evospace（MIT `doubleaxe/daxfb-calculator` version19 社区解析数据）：快照 `data/_dl/evospace_data.json`、转换器 `tools/make_pack_evospace.py`、`packs/evospace.json`。原始54字典/714物品，剔除946条 Constructor/Deconstructor 建筑蓝图+93条无物品产出/资源转换，保留27字典的**301条基础生产配方、234个物料、146种机器档位**；每条配方按可用机器档位展开，共 **1786个单元**。
+- 产速严格采用上游 `calculator.ts`：每秒 = `count × UnitMul × 1.5^(machineTier - startTier) × 20 / Ticks`，每分×60；不再使用错误的 amount×60/Ticks。说明：146种机器为上游 Items 中指向这些生产字典的机器实体（含各金属档位），输出 unit id `machineId::recipeName`。
+- 诚实限制：Evospace 目前只有英文 Label，无图标，全部显示原文并标未汉化（localized=0），不做机翻；未建模电力/热/动能 ResourceInput/Output（含泵特殊倍率仅用于速度档位）、建筑造价、科技、流体 Capacity、资源采集等，定位实验性配平参考。
+- 通用化界面：`PackData.hasPowerModel/hasConstructionModel` 从 `features.power/construction` 读取（旧包缺省 true 兼容）。任何 `power=false` 的包 KPI 显示「电力 — / 该数据包暂未建模电力」，summary 同步如实说明；`construction=false` 的包显示「建材造价 — / 暂未收录建筑造价数据」。Endfield 保持耗电正值专用文案，普通包保持原样。
+- 数据包自动发现生效：无需改 C++ 列表，selftest 现在 **PACKS 11**；`PACK evospace items=234 units=1786 final=53 intermediate=161 natural=20 machine=0 norecipe=0 localized=0`；默认目标 `AluminiumBlockStaticItem` Aluminium Block → 8座。新增自检 `EVOSPACE experimental: target=AluminiumBlockStaticItem buildings=8 powerModel=no constructionModel=no KPI-dash=yes summaryHonest=yes result=ok`。
+- 验证：`check_packs.py evospace` OK（234/146/1786/214/0问题）；`audit_plans.py evospace` 40目标×4数量全部通过；CTest **2/2 passed**（Qt offscreen selftest ~3s）；截图 `cpp/docs/prototype-evospace.png`，文档 `docs/EVOSPACE_DATA.md`，根 README 支持表与 DISCLAIMER 已更新。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。

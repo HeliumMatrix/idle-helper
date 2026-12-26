@@ -16,6 +16,7 @@
 | Mindustry | 18 | 开源仓库 Blocks.java |
 | DSP 戴森球计划 | 611 | dsp-calc 开源数据集（按机器档位速度折算） |
 | 明日方舟：终末地 | 367 | rmxlinux/EndfieldData 1.7 解包数据 → OoWJZZoO/endfield-recipes 整理（非官方同人；详见 docs/ENDFIELD_DATA.md） |
+| Evospace（实验性/未汉化） | 1786 | doubleaxe/daxfb-calculator MIT 社区解析数据，按机器档位展开；详见 docs/EVOSPACE_DATA.md |
 | sample | 4 | 纯合成示例（用于测试与演示） |
 
 **本仓库已按作者决定完整公开**：`packs/`、`data/`、`icons/` 随仓库与 Release 提供（来源、许可边界与免责声明见 [DISCLAIMER.md](DISCLAIMER.md)）；也可以用仓库脚本从你本地的游戏文件重新生成；
@@ -27,7 +28,7 @@
 Python 版仍是完整旧版；C++/Qt 6 版是正在持续迭代的**原生桌面原型**，最终用户无需安装 Python。
 
 - 源码：`cpp/src/core.hpp`（纯标准 C++17 配平内核）+ `cpp/src/qt/`（Qt Widgets 界面、数据加载、主题、原生桑基流向图）；核心可脱离 Qt 单独构建。
-- 当前内置 10 个页签：FOUNDRY、Satisfactory、Factorio、**明日方舟：终末地**、CivIdle、Industry Idle、Mindustry·塞普罗、Mindustry·埃里克尔、DSP 戴森球计划、示例；额外 `packs/<key>.json` 可自动发现，无需重编译。
+- 当前内置/随仓库 11 个页签：FOUNDRY、Satisfactory、Factorio、**明日方舟：终末地**、**Evospace（实验性/未汉化）**、CivIdle、Industry Idle、Mindustry·塞普罗、Mindustry·埃里克尔、DSP 戴森球计划、示例；额外 `packs/<key>.json` 可自动发现，无需重编译。
 - 已迁移功能：配方书分类/中英文搜索/真实图标与徽章、实时配平、新增建筑与建材/副产物明细、桑基流向图页签、DSP 六种可合成矩阵层级与设备档位选择、Factorio 官方 Wiki 中文译名与获取提示、Endfield 367 条常驻配方与非官方归属说明、一键复制方案摘要、恢复本页默认。
 - 体验：浅色/夜间、80%–160% 统一缩放、可拖动动画游戏页签（窄窗滚动箭头）、`Ctrl+F` 配方搜索、`Alt+1…9/0` 切游戏、页面状态跨主题重建保持、会话与窗口几何跨重启保存、数据来源弹窗。
 - Windows 构建（Qt 6.8.3 + MinGW GCC 13）：见 [cpp/README.md](cpp/README.md)。测试统一用 `ctest --test-dir cpp/build/mingw --output-on-failure`：核心测试 + Qt 离屏完整 selftest（独立测试设置命名空间）。

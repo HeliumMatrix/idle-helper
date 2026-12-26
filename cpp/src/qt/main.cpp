@@ -678,6 +678,13 @@ public:
             // Endfield pack currently models facility consumption only (pure generators are not in the item-recipe conversion yet).
             m_cardPower->setTitle(QStringLiteral("预计设备耗电"));
             m_cardPower->setUnitHint(QStringLiteral("正值耗电 · 暂未计发电"));
+        }
+        if (!pack->hasPowerModel) {
+            m_cardPower->setTitle(QStringLiteral("电力"));
+            m_cardPower->setUnitHint(QStringLiteral("该数据包暂未建模电力"));
+            m_cardPower->setValue(QStringLiteral("—"));
+        }
+        if (!pack->hasConstructionModel) {
             m_cardMaterials->setTitle(QStringLiteral("建材造价"));
             m_cardMaterials->setUnitHint(QStringLiteral("暂未收录建筑造价数据"));
             m_cardMaterials->setValue(QStringLiteral("—"));
@@ -913,6 +920,14 @@ public:
             if (!kpiHonest || !efSumOk || !srcOk) return false;
             if (!planOk) return false;
         }
+        if (m_pack->key == QStringLiteral("evospace")) {
+            const bool evPlanOk = m_hasPlan && m_last.total_buildings() > 0;
+            const bool evFlagsOk = !m_pack->hasPowerModel && !m_pack->hasConstructionModel && m_cardPower->valueText() == QStringLiteral("—") && m_cardMaterials->valueText() == QStringLiteral("—");
+            const QString evSum = summaryText();
+            const bool evSumOk = evSum.contains(QStringLiteral("电力：该数据包暂未建模电力")) && evSum.contains(QStringLiteral("建材造价：暂未收录建筑造价数据")) && evSum.contains(QStringLiteral("游戏：Evospace"));
+            report += QStringLiteral("EVOSPACE experimental: target=%1 buildings=%2 powerModel=%3 constructionModel=%4 KPI-dash=%5 summaryHonest=%6 result=%7\n").arg(m_targetId).arg(m_last.total_buildings()).arg(m_pack->hasPowerModel ? QStringLiteral("yes") : QStringLiteral("no")).arg(m_pack->hasConstructionModel ? QStringLiteral("yes") : QStringLiteral("no")).arg(evFlagsOk ? QStringLiteral("yes") : QStringLiteral("NO")).arg(evSumOk ? QStringLiteral("yes") : QStringLiteral("NO")).arg(evPlanOk && evFlagsOk && evSumOk ? QStringLiteral("ok") : QStringLiteral("FAIL"));
+            if (!evPlanOk || !evFlagsOk || !evSumOk) return false;
+        }
         if (m_pack->key == QStringLiteral("sample")) {
             selectTargetForTest(QStringLiteral("gear"));
             m_qty->setValue(10);
@@ -1063,11 +1078,16 @@ private:
         lines << QStringLiteral("游戏：%1").arg(m_pack->title);
         lines << QStringLiteral("目标：%1 ×%2 /周期").arg(display, fbcFmtNum(m_qty->value()));
         lines << QStringLiteral("新增建筑：%1 座").arg(m_last.total_buildings());
-        if (m_pack->key == QStringLiteral("endfield")) {
+        if (!m_pack->hasPowerModel) {
+            lines << QStringLiteral("电力：该数据包暂未建模电力");
+        } else if (m_pack->key == QStringLiteral("endfield")) {
             lines << QStringLiteral("预计设备耗电：%1（仅计设施耗电，暂未计发电）").arg(fbcFmtNum(std::fabs(m_last.power)));
-            lines << QStringLiteral("建材造价：暂未收录建筑造价数据");
         } else {
             lines << QStringLiteral("净新增电力：%1%2").arg(m_last.power > 0 ? QStringLiteral("+") : QString()).arg(fbcFmtNum(m_last.power));
+        }
+        if (!m_pack->hasConstructionModel) {
+            lines << QStringLiteral("建材造价：暂未收录建筑造价数据");
+        } else {
             double matSum = 0.0; for (const auto& kv : m_last.materials) matSum += kv.second;
             lines << QStringLiteral("建材需求：%1 件（已扣库存）").arg(fbcFmtNum(matSum));
         }
@@ -1128,11 +1148,16 @@ private:
 
         // KPI cards
         m_cardBuildings->setValue(QString::number(m_last.total_buildings()));
-        if (m_pack->key == QStringLiteral("endfield")) {
+        if (!m_pack->hasPowerModel) {
+            m_cardPower->setValue(QStringLiteral("—"));
+        } else if (m_pack->key == QStringLiteral("endfield")) {
             m_cardPower->setValue(fbcFmtNum(std::fabs(m_last.power)));
-            m_cardMaterials->setValue(QStringLiteral("—"));  // construction costs are not in the upstream dataset yet; 0 would be misleading
         } else {
             m_cardPower->setValue(QStringLiteral("%1%2").arg(m_last.power > 0 ? QStringLiteral("+") : QString(), fbcFmtNum(m_last.power)));
+        }
+        if (!m_pack->hasConstructionModel) {
+            m_cardMaterials->setValue(QStringLiteral("—"));  // missing upstream construction data must not be shown as 0 demand
+        } else {
             double matSum = 0.0;
             for (const auto& kv : m_last.materials) matSum += kv.second;
             m_cardMaterials->setValue(fbcFmtNum(matSum));
