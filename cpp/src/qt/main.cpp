@@ -1179,6 +1179,10 @@ public:
         connect(settingsBtn, &QPushButton::clicked, this, [this]() { openSettings(); });
         auto* settingsShortcut = new QShortcut(QKeySequence(QStringLiteral("Ctrl+,")), this);
         connect(settingsShortcut, &QShortcut::activated, this, [this]() { openSettings(); });
+        auto* findShortcut = new QShortcut(QKeySequence(QKeySequence::Find), this);
+        findShortcut->setObjectName(QStringLiteral("shortcutFind"));
+        findShortcut->setContext(Qt::WindowShortcut);
+        connect(findShortcut, &QShortcut::activated, this, [this]() { if (auto* p = dynamic_cast<PackPage*>(m_tabs->currentWidget())) showRecipeBook(p->pack()->key, QString()); });
         lay->addWidget(hero);
 
         m_tabs = new QTabWidget;
@@ -1189,6 +1193,11 @@ public:
         m_tabs->tabBar()->setExpanding(false);
         m_tabs->tabBar()->setDrawBase(false);
         m_tabs->setFocusPolicy(Qt::NoFocus);
+        for (int i = 0; i < 10; ++i) {
+            auto* hop = new QShortcut(QKeySequence(QStringLiteral("Alt+%1").arg((i + 1) % 10)), this);
+            hop->setObjectName(QStringLiteral("shortcutTab%1").arg(i));
+            connect(hop, &QShortcut::activated, this, [this, i]() { if (i < m_tabs->count()) m_tabs->setCurrentIndex(i); });
+        }
         lay->addWidget(m_tabs, 1);
 
         auto* footer = new QLabel(QStringLiteral("配平内核：C++11/14 可编译、零第三方依赖  ·  UI：Qt 6 Widgets  ·  当前为原型：暂未实现存档导入、增益/插件、库存表格与桑基图"));
@@ -1226,6 +1235,12 @@ public:
     bool runSelftest(QString& report) {
         report += QStringLiteral("ROOT %1\nPACKS %2\nSCALE %3\n").arg(m_root).arg(m_tabs->count()).arg(m_scale);
         bool ok = true;
+        bool shortcutsOk = false;
+        if (auto* fs = findChild<QShortcut*>(QStringLiteral("shortcutFind"))) shortcutsOk = fs->key() == QKeySequence(QKeySequence::Find);
+        int hopsOk = 0;
+        for (int i = 0; i < 10; ++i) if (auto* hop = findChild<QShortcut*>(QStringLiteral("shortcutTab%1").arg(i))) if (hop->key() == QKeySequence(QStringLiteral("Alt+%1").arg((i + 1) % 10))) ++hopsOk;
+        report += QStringLiteral("SHORTCUTS find=%1 tabHops=%2/10\n").arg(shortcutsOk ? QStringLiteral("Ctrl+F") : QStringLiteral("FAIL")).arg(hopsOk);
+        if (!shortcutsOk || hopsOk != 10) ok = false;
         for (int i = 0; i < m_tabs->count(); ++i) {
             auto* p = dynamic_cast<PackPage*>(m_tabs->widget(i));
             if (!p) continue;

@@ -157,6 +157,11 @@ cmake --build cpp/build/mingw
 - `StatCard` 增加 `setTitle/setUnitHint/valueText`。Endfield 页面专用展示：第二张卡改为「预计设备耗电」+「正值耗电 · 暂未计发电」，显示绝对值 `5`；第三张卡改为「建材造价」+「暂未收录建筑造价数据」，值显示 `—`；其它游戏卡片标题/口径不变。
 - 自检新增 `ENDFIELD KPI semantics: consumptionShownPositive=5 constructionUnavailableDash=— ok=yes`（仍保留核心 `power=-5` 检查），部署版最小PATH复测、ctest及所有旧回归通过；重新渲染 `cpp/docs/prototype-endfield.png`。
 
+### v0.17 键盘快捷键（2026-12-26，goal round 15）
+
+- 之前主窗口只有 `Ctrl+,` 打开设置；现新增 `Ctrl+F` 直接打开当前游戏页签的配方书搜索（调用现有 `showRecipeBook`），以及 `Alt+1`…`Alt+9`、`Alt+0` 直接跳到第 1…10 个游戏页签（顺序按当前标签栏，可拖动排序）。
+- 自检新增 `SHORTCUTS find=Ctrl+F tabHops=10/10`；部署版最小PATH、ctest及全部旧回归通过。`python -m unittest discover -s tests -q` 113 tests OK（新 Endfield 包未破坏 Python 版旧测试）。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。
