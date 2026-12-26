@@ -2,11 +2,15 @@
 #pragma once
 #include <QApplication>
 #include <QFont>
+#include <QHash>
 #include <QRegularExpression>
 #include <QString>
 #include <cmath>
 
-inline QString fbcThemeCss(double scale) {
+inline bool& fbcDarkRef() { static bool dark = false; return dark; }
+inline QString fbcC(const QString& light, const QString& dark) { return fbcDarkRef() ? dark : light; }
+
+inline QString fbcThemeCss(double scale, bool dark = false) {
     static const char* tpl = R"QSS(
 QWidget { color: #1e293b; font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif; }
 QMainWindow, QDialog { background: #f1f5f9; }
@@ -91,13 +95,40 @@ QLabel#statusWarn { background: #fffbeb; color: #b45309; border: 1px solid #fde6
         last = m.capturedEnd();
     }
     out += css.mid(last);
+    // ---- dark palette: remap the light palette tokens in one pass ----
+    if (dark) {
+        css = out;
+        css.replace(QStringLiteral("background: #ffffff;"), QStringLiteral("background: __SURFACE1__;"));
+        css.replace(QStringLiteral("background: #f8fafc;"), QStringLiteral("background: __SURFACE2__;"));
+        css.replace(QStringLiteral("background: #0f172a;"), QStringLiteral("background: __TOOLTIP__;"));
+        static const QHash<QString, QString> remap = {
+            {"#1e293b", "#e2e8f0"}, {"#0f172a", "#f1f5f9"}, {"#f1f5f9", "#0b1220"},
+            {"#e2e8f0", "#334155"}, {"#64748b", "#94a3b8"}, {"#475569", "#cbd5e1"}, {"#94a3b8", "#8296b0"},
+            {"#cbd5e1", "#475569"}, {"#eef2ff", "#1e1b4b"}, {"#e0e7ff", "#312e81"}, {"#4338ca", "#a5b4fc"},
+            {"#c7d2fe", "#4f46e5"}, {"#3730a3", "#c7d2fe"}, {"#ecfdf5", "#052e2b"}, {"#047857", "#34d399"},
+            {"#a7f3d0", "#065f46"}, {"#fffbeb", "#3b1d06"}, {"#b45309", "#fbbf24"}, {"#fde68a", "#92400e"},
+            {"#f1f5f9", "#0b1220"}, {"#111827", "#111827"},
+        };
+        QRegularExpression hex(QStringLiteral("#[0-9a-fA-F]{6}"));
+        QString mapped; int lastPos = 0; auto hit = hex.globalMatch(css);
+        while (hit.hasNext()) { auto m = hit.next(); mapped += css.mid(lastPos, m.capturedStart() - lastPos);
+            QString v = m.captured(); mapped += remap.value(v.toLower(), v); lastPos = m.capturedEnd(); }
+        mapped += css.mid(lastPos);
+        mapped.replace(QStringLiteral("__SURFACE1__"), QStringLiteral("#111827"));
+        mapped.replace(QStringLiteral("__SURFACE2__"), QStringLiteral("#0f172a"));
+        mapped.replace(QStringLiteral("__TOOLTIP__"), QStringLiteral("#e2e8f0"));
+        // QToolTip color should be dark after remap of #f8fafc? it stays light; force readable pair
+        mapped.replace(QStringLiteral("QToolTip { background: #e2e8f0; color: #f8fafc;"), QStringLiteral("QToolTip { background: #e2e8f0; color: #0f172a;"));
+        return mapped;
+    }
     return out;
 }
 
-inline void fbcApplyTheme(double scale) {
+inline void fbcApplyTheme(double scale, bool dark = false) {
+    fbcDarkRef() = dark;
     QFont font(QStringLiteral("Microsoft YaHei UI"));
     font.setPointSizeF(9.6 * scale);
     font.setStyleStrategy(QFont::PreferAntialias);
     qApp->setFont(font);
-    qApp->setStyleSheet(fbcThemeCss(scale));
+    qApp->setStyleSheet(fbcThemeCss(scale, dark));
 }

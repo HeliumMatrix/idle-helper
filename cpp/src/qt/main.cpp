@@ -98,7 +98,7 @@ public:
         lay->setSpacing(S(12));
 
         auto* title = new QLabel(QStringLiteral("配方书"));
-        title->setStyleSheet(QStringLiteral("color:#0f172a;font-size:%1px;font-weight:800;").arg(S(23)));
+        title->setStyleSheet(QStringLiteral("color:%1;font-size:%2px;font-weight:800;").arg(fbcC(QStringLiteral("#0f172a"), QStringLiteral("#f1f5f9"))).arg(S(23)));
         lay->addWidget(title);
         int loc = pack->localizedCount();
         int total = pack->items.size();
@@ -116,8 +116,8 @@ public:
         m_search->setClearButtonEnabled(true);
         searchRow->addWidget(m_search, 1);
 
-        auto* countInfo = new QLabel(QStringLiteral("成品 %1  ·  中间产物 %2  ·  原材料/暂无配方 %3")
-                                         .arg(pack->countCategory(CatFinal)).arg(pack->countCategory(CatIntermediate)).arg(pack->countCategory(CatRaw)));
+        auto* countInfo = new QLabel(QStringLiteral("最终产物 %1  ·  中间产物 %2  ·  自然资源 %3  ·  建筑与机器 %4  ·  暂无配方 %5")
+                                         .arg(pack->countCategory(CatFinal)).arg(pack->countCategory(CatIntermediate)).arg(pack->countCategory(CatNatural)).arg(pack->countCategory(CatMachine)).arg(pack->countCategory(CatNoRecipe)));
         countInfo->setObjectName(QStringLiteral("hint"));
         searchRow->addWidget(countInfo);
         lay->addLayout(searchRow);
@@ -126,14 +126,16 @@ public:
         filterRow->setSpacing(S(8));
         auto* group = new QButtonGroup(this);
         group->setExclusive(true);
-        const QString labels[4] = {
+        const QString labels[6] = {
             QStringLiteral("全部"),
-            QStringLiteral("成品 %1").arg(pack->countCategory(CatFinal)),
+            QStringLiteral("最终产物 %1").arg(pack->countCategory(CatFinal)),
             QStringLiteral("中间产物 %1").arg(pack->countCategory(CatIntermediate)),
-            QStringLiteral("原材料 / 暂无配方 %1").arg(pack->countCategory(CatRaw))
+            QStringLiteral("自然资源 %1").arg(pack->countCategory(CatNatural)),
+            QStringLiteral("建筑与机器 %1").arg(pack->countCategory(CatMachine)),
+            QStringLiteral("暂无配方 %1").arg(pack->countCategory(CatNoRecipe))
         };
-        const int ids[4] = {-1, CatFinal, CatIntermediate, CatRaw};
-        for (int i = 0; i < 4; ++i) {
+        const int ids[6] = {-1, CatFinal, CatIntermediate, CatNatural, CatMachine, CatNoRecipe};
+        for (int i = 0; i < 6; ++i) {
             auto* b = new QPushButton(labels[i]);
             b->setObjectName(QStringLiteral("ghostButton"));
             b->setCheckable(true);
@@ -162,7 +164,7 @@ public:
         m_tree->setColumnWidth(2, S(175));
         lay->addWidget(m_tree, 1);
 
-        for (int c = 0; c < 3; ++c) {
+        for (int c = 0; c < 5; ++c) {
             m_parent[c] = new QTreeWidgetItem(m_tree);
             m_parent[c]->setFlags(Qt::ItemIsEnabled);
             QFont f = m_parent[c]->font(0);
@@ -170,24 +172,23 @@ public:
             f.setPointSizeF(f.pointSizeF() * 1.05);
             for (int col = 0; col < 3; ++col) {
                 m_parent[c]->setFont(col, f);
-                m_parent[c]->setForeground(col, QColor(QStringLiteral("#475569")));
+                m_parent[c]->setForeground(col, QColor(fbcC(QStringLiteral("#475569"), QStringLiteral("#cbd5e1"))));
             }
         }
 
-        QVector<QTreeWidgetItem*> order[3];
+        QVector<QTreeWidgetItem*> order[5];
         for (auto it = pack->items.constBegin(); it != pack->items.constEnd(); ++it) {
             const QString& id = it.key();
-            int cat = pack->category.value(id, CatRaw);
+            int cat = pack->category.value(id, CatNoRecipe);
             auto* child = new QTreeWidgetItem(m_parent[cat]);
             child->setText(0, it.value().primary());
             child->setText(1, id);
             bool isInput = pack->usedAsInput.contains(id);
-            bool rawNoRecipe = cat == CatRaw && !isInput;
-            child->setText(2, rawNoRecipe ? QStringLiteral("暂无配方") : fbcCategoryTitle(cat, isInput));
+            child->setText(2, fbcCategoryTitle(cat, isInput));
             if (!it.value().hasZh) {
                 child->setToolTip(0, QStringLiteral("该数据包缺少中文译名，暂显示原文：%1").arg(it.value().primary()));
-                child->setForeground(0, QColor(QStringLiteral("#b45309")));
-                child->setForeground(2, QColor(QStringLiteral("#b45309")));
+                child->setForeground(0, QColor(fbcC(QStringLiteral("#b45309"), QStringLiteral("#fbbf24"))));
+                child->setForeground(2, QColor(fbcC(QStringLiteral("#b45309"), QStringLiteral("#fbbf24"))));
                 child->setText(2, child->text(2) + QStringLiteral(" · 未汉化"));
             }
             child->setData(0, Qt::UserRole, id);
@@ -196,14 +197,13 @@ public:
             child->setSizeHint(0, QSize(0, S(46)));
             order[cat].push_back(child);
         }
-        const QString titles[3] = {QStringLiteral("成品"), QStringLiteral("中间产物"), QStringLiteral("原材料 / 暂无配方")};
-        for (int c = 0; c < 3; ++c) {
+        for (int c = 0; c < 5; ++c) {
             std::sort(order[c].begin(), order[c].end(), [&](QTreeWidgetItem* a, QTreeWidgetItem* b) {
                 int byName = QString::localeAwareCompare(a->text(0), b->text(0));
                 return byName != 0 ? byName < 0 : a->text(1) < b->text(1);
             });
             m_parent[c]->setData(0, Qt::UserRole + 1, c);
-            m_parent[c]->setToolTip(0, c == CatRaw ? QStringLiteral("原材料或数据包暂未收录产出配方的条目，单独归为一大类") : QString());
+            m_parent[c]->setToolTip(0, c == CatNatural ? QStringLiteral("自然资源 / 自然方块：不被任何配方产出，但作为原料被消耗；Mindustry 中按星球自然资源清单强制归类") : (c == CatMachine ? QStringLiteral("建筑与机器：游戏数据 buildings 表中的可放置设施/机器/装饰，不再与消耗品成品混在一起") : (c == CatIntermediate ? QStringLiteral("中间产物：会作为其他配方投入，或已知处于未建模冶炼链中的混合物（如 FOUNDRY 异铁石-伊格尼姆矿石混合物）") : (c == CatFinal ? QStringLiteral("最终产物 / 阶段目标：不被其他配方消耗，或显式列出的游戏阶段目标（如 DSP 七种矩阵）") : QString()))));
             m_children += order[c];
         }
 
@@ -266,7 +266,7 @@ private:
     }
     void applyFilter() {
         QString needle = m_search->text().trimmed();
-        int visible[3] = {0, 0, 0};
+        int visible[5] = {0, 0, 0, 0, 0};
         for (auto* child : m_children) {
             int cat = child->data(0, Qt::UserRole + 1).toInt();
             bool match = needle.isEmpty() || child->text(0).contains(needle, Qt::CaseInsensitive) || child->text(1).contains(needle, Qt::CaseInsensitive);
@@ -274,18 +274,18 @@ private:
             child->setHidden(!show);
             if (show) ++visible[cat];
         }
-        const QString titles[3] = {QStringLiteral("成品"), QStringLiteral("中间产物"), QStringLiteral("原材料 / 暂无配方")};
-        for (int c = 0; c < 3; ++c) {
+        const QString titles[5] = {QStringLiteral("最终产物 / 阶段目标"), QStringLiteral("中间产物"), QStringLiteral("自然资源（自然方块）"), QStringLiteral("建筑与机器"), QStringLiteral("暂无配方")};
+        for (int c = 0; c < 5; ++c) {
             m_parent[c]->setHidden(visible[c] == 0);
             m_parent[c]->setText(0, QStringLiteral("%1（%2）").arg(titles[c]).arg(visible[c]));
             if (!needle.isEmpty() || m_group != -1) m_parent[c]->setExpanded(true);
-            else m_parent[c]->setExpanded(c != CatRaw);
+            else m_parent[c]->setExpanded(c == CatFinal || c == CatIntermediate);
         }
     }
     const PackData* m_pack;
     QLineEdit* m_search = nullptr;
     QTreeWidget* m_tree = nullptr;
-    QTreeWidgetItem* m_parent[3] = {nullptr, nullptr, nullptr};
+    QTreeWidgetItem* m_parent[5] = {nullptr, nullptr, nullptr, nullptr, nullptr};
     QVector<QTreeWidgetItem*> m_children;
     QLabel* m_selectedInfo = nullptr;
     QPushButton* m_ok = nullptr;
@@ -296,25 +296,57 @@ private:
 // ---------------------------------------------------------------- Settings
 class SettingsDialog : public QDialog {
 public:
-    SettingsDialog(double initialScale, QWidget* parent = nullptr) : QDialog(parent) {
-        setWindowTitle(QStringLiteral("界面设置"));
+    SettingsDialog(double initialScale, bool initialDark, QWidget* parent = nullptr) : QDialog(parent), m_dark(initialDark) {
+        setWindowTitle(QStringLiteral("设置"));
         setModal(true);
         setFixedWidth(S(560));
         auto* lay = new QVBoxLayout(this);
         lay->setContentsMargins(S(26), S(24), S(26), S(22));
         lay->setSpacing(S(12));
-        auto* title = new QLabel(QStringLiteral("界面缩放"));
-        title->setStyleSheet(QStringLiteral("color:#0f172a;font-size:%1px;font-weight:800;").arg(S(22)));
+        auto* title = new QLabel(QStringLiteral("设置"));
+        title->setStyleSheet(QStringLiteral("color:%1;font-size:%2px;font-weight:800;").arg(fbcC(QStringLiteral("#0f172a"), QStringLiteral("#f1f5f9"))).arg(S(24)));
         lay->addWidget(title);
-        auto* desc = new QLabel(QStringLiteral("在设置中统一调整字体、图标、间距与控件尺寸，不会在滚动时误触发缩放。修改后立即重建界面并记住设置。"));
+        // ---- unified settings: appearance section ----
+        auto* appearanceCard = new QFrame;
+        appearanceCard->setObjectName(QStringLiteral("card"));
+        auto* ac = new QVBoxLayout(appearanceCard);
+        ac->setContentsMargins(S(18), S(14), S(18), S(16));
+        ac->setSpacing(S(8));
+        ac->addWidget(sectionTitle(QStringLiteral("外观主题")));
+        auto* themeDesc = new QLabel(QStringLiteral("浅色适合白天；夜间模式会同步调整界面、表格、图标底色与标题栏，应用后立即生效并记住。"));
+        themeDesc->setObjectName(QStringLiteral("hint"));
+        themeDesc->setWordWrap(true);
+        ac->addWidget(themeDesc);
+        auto* themeRow = new QHBoxLayout;
+        themeRow->setSpacing(S(8));
+        m_themeLight = new QPushButton(QStringLiteral("浅色模式"));
+        m_themeDark = new QPushButton(QStringLiteral("夜间模式"));
+        for (auto* b : {m_themeLight, m_themeDark}) { b->setObjectName(QStringLiteral("ghostButton")); b->setCheckable(true); b->setCursor(Qt::PointingHandCursor); }
+        m_themeLight->setChecked(!initialDark);
+        m_themeDark->setChecked(initialDark);
+        themeRow->addWidget(m_themeLight);
+        themeRow->addWidget(m_themeDark);
+        themeRow->addStretch(1);
+        ac->addLayout(themeRow);
+        lay->addWidget(appearanceCard);
+
+        // ---- unified settings: scale section ----
+        auto* scaleCard = new QFrame;
+        scaleCard->setObjectName(QStringLiteral("card"));
+        auto* sc = new QVBoxLayout(scaleCard);
+        sc->setContentsMargins(S(18), S(14), S(18), S(16));
+        sc->setSpacing(S(8));
+        sc->addWidget(sectionTitle(QStringLiteral("界面缩放")));
+        auto* desc = new QLabel(QStringLiteral("统一调整字体、图标、间距与控件尺寸；只在设置中手动调整，不启用 Ctrl+滚轮缩放。"));
         desc->setObjectName(QStringLiteral("hint"));
         desc->setWordWrap(true);
-        lay->addWidget(desc);
+        sc->addWidget(desc);
 
         auto* valRow = new QHBoxLayout;
+
         auto* lbl = fieldLabel(QStringLiteral("缩放比例"));
         m_valueLabel = new QLabel(QStringLiteral("%1%").arg(qRound(initialScale * 100)));
-        m_valueLabel->setStyleSheet(QStringLiteral("color:#4338ca;font-size:%1px;font-weight:800;").arg(S(18)));
+        m_valueLabel->setStyleSheet(QStringLiteral("color:%1;font-size:%2px;font-weight:800;").arg(fbcC(QStringLiteral("#4338ca"), QStringLiteral("#a5b4fc"))).arg(S(18)));
         valRow->addWidget(lbl);
         valRow->addStretch(1);
         valRow->addWidget(m_valueLabel);
@@ -342,22 +374,23 @@ public:
         scaleRow->addStretch(1);
         lay->addLayout(scaleRow);
 
-        auto* previewBox = new QFrame;
-        previewBox->setObjectName(QStringLiteral("previewBox"));
-        auto* pv = new QVBoxLayout(previewBox);
+        m_previewBox = new QFrame;
+        m_previewBox->setObjectName(QStringLiteral("previewBox"));
+        auto* pv = new QVBoxLayout(m_previewBox);
         pv->setContentsMargins(S(16), S(14), S(16), S(14));
         m_preview = new QLabel(QStringLiteral("配平结果预览 · 新增 6 座建筑 · 建材 70\n齿轮 ×10  →  装配机 ×2、熔炉 ×2、矿机 ×2"));
         m_preview->setWordWrap(true);
         pv->addWidget(m_preview);
-        lay->addWidget(previewBox);
+        sc->addWidget(m_previewBox);
+        lay->addWidget(scaleCard);
 
-        auto* note = new QLabel(QStringLiteral("提示：只提供设置项缩放，不启用 Ctrl+滚轮；外层面板与内层内容共用同一倍率，避免双重缩放。"));
+        auto* note = new QLabel(QStringLiteral("所有偏好保存在本机 QSettings（FactoryBalancingCalculator），下次启动自动恢复。以后新增的语言、默认游戏包等选项也统一放在此设置窗口。"));
         note->setObjectName(QStringLiteral("hint"));
         note->setWordWrap(true);
         lay->addWidget(note);
 
         auto* btnRow = new QHBoxLayout;
-        auto* reset = new QPushButton(QStringLiteral("恢复默认 100%"));
+        auto* reset = new QPushButton(QStringLiteral("恢复默认"));
         reset->setObjectName(QStringLiteral("dialogButton"));
         reset->setCursor(Qt::PointingHandCursor);
         auto* cancel = new QPushButton(QStringLiteral("取消"));
@@ -372,23 +405,40 @@ public:
         btnRow->addWidget(ok);
         lay->addLayout(btnRow);
 
+        m_themeGroup = new QButtonGroup(this);
+        m_themeGroup->setExclusive(true);
+        m_themeGroup->addButton(m_themeLight, 0);
+        m_themeGroup->addButton(m_themeDark, 1);
+        connect(m_themeGroup, &QButtonGroup::idClicked, this, [this](int id) { m_dark = (id == 1); updatePreview(m_slider->value()); });
         connect(m_slider, &QSlider::valueChanged, this, [this](int v) { updatePreview(v); });
-        connect(reset, &QPushButton::clicked, this, [this]() { m_slider->setValue(100); });
+        connect(reset, &QPushButton::clicked, this, [this]() { m_slider->setValue(100); m_themeLight->setChecked(true); m_dark = false; updatePreview(m_slider->value()); });
         connect(cancel, &QPushButton::clicked, this, &QDialog::reject);
         connect(ok, &QPushButton::clicked, this, &QDialog::accept);
         updatePreview(m_slider->value());
     }
     double scale() const { return m_slider->value() / 100.0; }
+    bool darkTheme() const { return m_dark; }
 
 private:
     void updatePreview(int percent) {
         m_valueLabel->setText(QStringLiteral("%1%").arg(percent));
         int base = qRound(16.0 * percent / 100.0); // preview uses the chosen ratio, not current global gScale
-        m_preview->setStyleSheet(QStringLiteral("color:#0f172a;font-size:%1px;font-weight:600;line-height:140%;").arg(base));
+        if (m_dark) {
+            m_previewBox->setStyleSheet(QStringLiteral("QFrame#previewBox{background:#0f172a;border:1px dashed #475569;border-radius:%1px;}").arg(S(12)));
+            m_preview->setStyleSheet(QStringLiteral("color:#f1f5f9;font-size:%1px;font-weight:600;line-height:140%;").arg(base));
+        } else {
+            m_previewBox->setStyleSheet(QString());
+            m_preview->setStyleSheet(QStringLiteral("color:#0f172a;font-size:%1px;font-weight:600;line-height:140%;").arg(base));
+        }
     }
     QSlider* m_slider = nullptr;
     QLabel* m_valueLabel = nullptr;
     QLabel* m_preview = nullptr;
+    QFrame* m_previewBox = nullptr;
+    QPushButton* m_themeLight = nullptr;
+    QPushButton* m_themeDark = nullptr;
+    QButtonGroup* m_themeGroup = nullptr;
+    bool m_dark = false;
 };
 
 // ---------------------------------------------------------------- Pack page
@@ -509,10 +559,10 @@ public:
 
         auto* kpiRow = new QHBoxLayout;
         kpiRow->setSpacing(S(12));
-        m_cardBuildings = new StatCard(QStringLiteral("新增建筑"), QStringLiteral("#4f46e5"), QStringLiteral("座（含建材自产线）"), this);
-        m_cardPower = new StatCard(QStringLiteral("净新增电力"), QStringLiteral("#0f766e"), QStringLiteral("正值发电 / 负值耗电"), this);
-        m_cardMaterials = new StatCard(QStringLiteral("建材需求"), QStringLiteral("#d97706"), QStringLiteral("件（已扣库存）"), this);
-        m_cardByproducts = new StatCard(QStringLiteral("副产物"), QStringLiteral("#0891b2"), QStringLiteral("仅提示，不计入供给"), this);
+        m_cardBuildings = new StatCard(QStringLiteral("新增建筑"), fbcC(QStringLiteral("#4f46e5"), QStringLiteral("#818cf8")), QStringLiteral("座（含建材自产线）"), this);
+        m_cardPower = new StatCard(QStringLiteral("净新增电力"), fbcC(QStringLiteral("#0f766e"), QStringLiteral("#2dd4bf")), QStringLiteral("正值发电 / 负值耗电"), this);
+        m_cardMaterials = new StatCard(QStringLiteral("建材需求"), fbcC(QStringLiteral("#d97706"), QStringLiteral("#fbbf24")), QStringLiteral("件（已扣库存）"), this);
+        m_cardByproducts = new StatCard(QStringLiteral("副产物"), fbcC(QStringLiteral("#0891b2"), QStringLiteral("#22d3ee")), QStringLiteral("仅提示，不计入供给"), this);
         kpiRow->addWidget(m_cardBuildings, 1);
         kpiRow->addWidget(m_cardPower, 1);
         kpiRow->addWidget(m_cardMaterials, 1);
@@ -595,9 +645,9 @@ public:
     void selectTargetForTest(const QString& id) { setTarget(id, false); runPlan(); }
 
     bool selftest(QString& report) {
-        report += QStringLiteral("PACK %1 items=%2 units=%3 final=%4 intermediate=%5 raw=%6 localized=%7\n")
+        report += QStringLiteral("PACK %1 items=%2 units=%3 final=%4 intermediate=%5 natural=%6 machine=%7 norecipe=%8 localized=%9\n")
                       .arg(m_pack->key).arg(m_pack->items.size()).arg(m_pack->recipes.size())
-                      .arg(m_pack->countCategory(CatFinal)).arg(m_pack->countCategory(CatIntermediate)).arg(m_pack->countCategory(CatRaw))
+                      .arg(m_pack->countCategory(CatFinal)).arg(m_pack->countCategory(CatIntermediate)).arg(m_pack->countCategory(CatNatural)).arg(m_pack->countCategory(CatMachine)).arg(m_pack->countCategory(CatNoRecipe))
                       .arg(m_pack->localizedCount());
         if (m_pack->key == QStringLiteral("sample")) {
             selectTargetForTest(QStringLiteral("gear"));
@@ -700,7 +750,7 @@ private:
             QFont cf = cnt->font();
             cf.setBold(true);
             cnt->setFont(cf);
-            cnt->setForeground(QColor(QStringLiteral("#4338ca")));
+            cnt->setForeground(QColor(fbcC(QStringLiteral("#4338ca"), QStringLiteral("#a5b4fc"))));
             if (m_last.extra_builds.count(rows[r].first) && !m_last.builds.count(rows[r].first)) cnt->setToolTip(QStringLiteral("为生产建材而新增的产线"));
             m_buildTable->setItem(r, 3, cnt);
         }
@@ -725,7 +775,7 @@ private:
             QFont af = amt->font();
             af.setBold(true);
             amt->setFont(af);
-            amt->setForeground(QColor(QStringLiteral("#b45309")));
+            amt->setForeground(QColor(fbcC(QStringLiteral("#b45309"), QStringLiteral("#fbbf24"))));
             m_materialTable->setItem(r, 1, amt);
         }
 
@@ -766,9 +816,11 @@ private:
 // ---------------------------------------------------------------- Main window
 class MainWindow : public QMainWindow {
 public:
-    MainWindow(const QString& root, const QVector<PackData>& packs, double scale, QWidget* parent = nullptr)
-        : QMainWindow(parent), m_root(root), m_packs(packs), m_scale(scale) {
+    MainWindow(const QString& root, const QVector<PackData>& packs, double scale, bool dark, QWidget* parent = nullptr)
+        : QMainWindow(parent), m_root(root), m_packs(packs), m_scale(scale), m_dark(dark) {
         setWindowTitle(QStringLiteral("配平计算器 · Factory Balancing Calculator"));
+        QIcon appIcon(QDir(root).filePath(QStringLiteral("cpp/assets/app.png")));
+        if (!appIcon.isNull()) setWindowIcon(appIcon);
         auto* central = new QWidget;
         auto* lay = new QVBoxLayout(central);
         lay->setContentsMargins(S(22), S(20), S(22), S(18));
@@ -794,7 +846,7 @@ public:
         auto* badge = new QLabel(QStringLiteral("C++ / Qt 6 原型 0.1"));
         badge->setObjectName(QStringLiteral("versionBadge"));
         hl->addWidget(badge, 0, Qt::AlignVCenter);
-        auto* settingsBtn = new QPushButton(QStringLiteral("界面与缩放设置"));
+        auto* settingsBtn = new QPushButton(QStringLiteral("设置"));
         settingsBtn->setObjectName(QStringLiteral("heroButton"));
         settingsBtn->setCursor(Qt::PointingHandCursor);
         hl->addWidget(settingsBtn, 0, Qt::AlignVCenter);
@@ -854,8 +906,14 @@ public:
         PackPage* foundryPage = pageFor(QStringLiteral("foundry"));
         PackPage* samplePage = pageFor(QStringLiteral("sample"));
         if (!foundryPage || foundryPage->pack()->recipes.size() != 887 || foundryPage->pack()->items.size() != 541) ok = false;
-        if (!foundryPage || foundryPage->pack()->countCategory(CatRaw) <= 0) ok = false;
-        if (!samplePage || samplePage->pack()->countCategory(CatFinal) != 2 || samplePage->pack()->countCategory(CatIntermediate) != 2 || samplePage->pack()->countCategory(CatRaw) != 0) ok = false;
+        if (!foundryPage || foundryPage->pack()->countCategory(CatNatural) <= 0 || foundryPage->pack()->countCategory(CatMachine) <= 0 || foundryPage->pack()->countCategory(CatNoRecipe) <= 0) ok = false;
+        if (foundryPage && (foundryPage->pack()->category.value(QStringLiteral("_base_steel_mixture")) != CatIntermediate || foundryPage->pack()->category.value(QStringLiteral("_base_advanced_steel_mixture")) != CatIntermediate)) ok = false;
+        if (!samplePage || samplePage->pack()->countCategory(CatFinal) != 2 || samplePage->pack()->countCategory(CatIntermediate) != 2 || samplePage->pack()->countCategory(CatNatural) != 0 || samplePage->pack()->countCategory(CatMachine) != 0 || samplePage->pack()->countCategory(CatNoRecipe) != 0) ok = false;
+        PackPage* dspPage = pageFor(QStringLiteral("dsp"));
+        if (!dspPage || dspPage->pack()->category.value(QStringLiteral("6001")) != CatFinal || dspPage->pack()->category.value(QStringLiteral("6006")) != CatFinal || dspPage->pack()->category.value(QStringLiteral("5201")) != CatFinal) ok = false;
+        PackPage* mdtPage = pageFor(QStringLiteral("mindustry"));
+        if (!mdtPage || mdtPage->pack()->category.value(QStringLiteral("copper")) != CatNatural || mdtPage->pack()->category.value(QStringLiteral("sand")) != CatNatural) ok = false;
+        report += QStringLiteral("CHECK foundry steel_mixture=%1 advanced=%2 ; dsp 6001=%3 5201=%4 ; mdt copper=%5 sand=%6\n").arg(foundryPage ? fbcCategoryTitle(foundryPage->pack()->category.value(QStringLiteral("_base_steel_mixture")), true) : QStringLiteral("?")).arg(foundryPage ? fbcCategoryTitle(foundryPage->pack()->category.value(QStringLiteral("_base_advanced_steel_mixture")), true) : QStringLiteral("?")).arg(dspPage ? fbcCategoryTitle(dspPage->pack()->category.value(QStringLiteral("6001")), true) : QStringLiteral("?")).arg(dspPage ? fbcCategoryTitle(dspPage->pack()->category.value(QStringLiteral("5201")), true) : QStringLiteral("?")).arg(mdtPage ? fbcCategoryTitle(mdtPage->pack()->category.value(QStringLiteral("copper")), true) : QStringLiteral("?")).arg(mdtPage ? fbcCategoryTitle(mdtPage->pack()->category.value(QStringLiteral("sand")), true) : QStringLiteral("?"));
         if (m_tabs->count() != 8) ok = false;
         report += QStringLiteral("SELFTEST %1\n").arg(ok ? QStringLiteral("PASS") : QStringLiteral("FAIL"));
         return ok;
@@ -863,19 +921,22 @@ public:
 
 private:
     void openSettings() {
-        SettingsDialog dlg(m_scale, this);
+        SettingsDialog dlg(m_scale, m_dark, this);
         if (dlg.exec() == QDialog::Accepted) {
             double ns = dlg.scale();
+            bool nd = dlg.darkTheme();
             QSettings st;
             st.setValue(QStringLiteral("uiScale"), ns);
+            st.setValue(QStringLiteral("theme"), nd ? QStringLiteral("dark") : QStringLiteral("light"));
             int idx = m_tabs->currentIndex();
+            m_dark = nd;
             applyScale(ns, idx);
         }
     }
     void applyScale(double scale, int keepIndex) {
         m_scale = qBound(0.8, scale, 1.6);
         gScale = m_scale;
-        fbcApplyTheme(m_scale);
+        fbcApplyTheme(m_scale, m_dark);
         m_tabs->clear();
         m_tabs->setIconSize(QSize(S(24), S(24)));
         for (const PackData& p : m_packs) {
@@ -890,6 +951,7 @@ private:
     QString m_root;
     QVector<PackData> m_packs;
     double m_scale = 1.0;
+    bool m_dark = false;
     QTabWidget* m_tabs = nullptr;
 };
 
@@ -912,6 +974,7 @@ int main(int argc, char** argv) {
 
     QString explicitRoot, screenshotPath, dialogScreenshotPath, reportPath, packKey;
     double forcedScale = -1.0;
+    int forcedDark = -1;
     bool selftest = false;
     QStringList args = app.arguments();
     for (int i = 1; i < args.size(); ++i) {
@@ -920,6 +983,7 @@ int main(int argc, char** argv) {
         else if (args[i] == QStringLiteral("--screenshot") && i + 1 < args.size()) screenshotPath = args[++i];
         else if (args[i] == QStringLiteral("--dialog-screenshot") && i + 1 < args.size()) dialogScreenshotPath = args[++i];
         else if (args[i] == QStringLiteral("--scale") && i + 1 < args.size()) forcedScale = args[++i].toDouble() / 100.0;
+        else if (args[i] == QStringLiteral("--theme") && i + 1 < args.size()) forcedDark = (args[++i].toLower() == QStringLiteral("dark")) ? 1 : 0;
         else if (args[i] == QStringLiteral("--pack") && i + 1 < args.size()) packKey = args[++i];
         else if (args[i] == QStringLiteral("--report") && i + 1 < args.size()) reportPath = args[++i];
     }
@@ -940,14 +1004,19 @@ int main(int argc, char** argv) {
         packs.push_back(p);
     }
     double scale = 1.0;
+    bool dark = false;
     if (forcedScale >= 0.8 && forcedScale <= 1.6) {
         scale = forcedScale;
     } else if (!selftest) {
         QSettings st;
         scale = st.value(QStringLiteral("uiScale"), 1.0).toDouble();
         if (scale < 0.8 || scale > 1.6) scale = 1.0;
+        dark = st.value(QStringLiteral("theme"), QStringLiteral("light")).toString() == QStringLiteral("dark");
     }
-    MainWindow win(root, packs, scale);
+    if (forcedDark >= 0) dark = (forcedDark == 1);
+    QIcon appIcon(QDir(root).filePath(QStringLiteral("cpp/assets/app.png")));
+    if (!appIcon.isNull()) app.setWindowIcon(appIcon);
+    MainWindow win(root, packs, scale, dark);
     if (!packKey.isEmpty()) win.selectPack(packKey);
     if (selftest) {
         QString report;

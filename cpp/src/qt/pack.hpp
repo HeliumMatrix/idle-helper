@@ -7,6 +7,7 @@
 #include <QFont>
 #include <QHash>
 #include <QIcon>
+#include <QImage>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -20,7 +21,10 @@
 #include <QVector>
 #include <cmath>
 
-enum ItemCategory { CatFinal = 0, CatIntermediate = 1, CatRaw = 2 };
+// Categories are a guidance heuristic, not official game data:
+// Final = stage targets (explicit list) or outputs not consumed as an input; Intermediate = consumed or known unfinished-chain intermediates;
+// Natural = raw resources/natural blocks; Machine = placeable buildings/machines; NoRecipe = neither produced nor consumed.
+enum ItemCategory { CatFinal = 0, CatIntermediate = 1, CatNatural = 2, CatNoRecipe = 3, CatMachine = 4 };
 
 struct ItemInfo {
     QString id, zh, en;
@@ -52,6 +56,7 @@ struct PackData {
     QMap<QString, UnitInfo> units;
     QMap<QString, int> category;
     QSet<QString> usedAsInput;
+    QSet<QString> buildingIds;
     fbc::Recipes recipes;
     fbc::Producers producers;
     QString root;
@@ -93,9 +98,25 @@ inline QString fbcFmtNum(double v) {
 }
 
 inline QString fbcCategoryTitle(int cat, bool rawIsInput) {
-    if (cat == CatFinal) return QStringLiteral("成品");
+    Q_UNUSED(rawIsInput);
+    if (cat == CatFinal) return QStringLiteral("最终产物 / 阶段目标");
     if (cat == CatIntermediate) return QStringLiteral("中间产物");
-    return rawIsInput ? QStringLiteral("原材料") : QStringLiteral("暂无配方");
+    if (cat == CatNatural) return QStringLiteral("自然资源（自然方块）");
+    if (cat == CatMachine) return QStringLiteral("建筑与机器");
+    return QStringLiteral("暂无配方");
+}
+
+inline bool fbcIsStageTarget(const QString& packKey, const QString& id) {
+    // DSP: six research matrices + Dark Fog matrix (the seventh matrix) are game-stage goals.
+    if (packKey == QStringLiteral("dsp")) {
+        return id == QStringLiteral("6001") || id == QStringLiteral("6002") || id == QStringLiteral("6003") || id == QStringLiteral("6004") || id == QStringLiteral("6005") || id == QStringLiteral("6006") || id == QStringLiteral("5201");
+    }
+    return false;
+}
+
+inline bool fbcIsMindustryNatural(const QString& id) {
+    static const QSet<QString> natural = {"coal", "copper", "lead", "liquid-water", "titanium", "sand", "thorium", "beryllium", "tungsten", "liquid-oil"};
+    return natural.contains(id);
 }
 
 inline QPixmap fbcMakeBadge(const QString& seedText, const QString& glyphText, int size) {
@@ -126,9 +147,51 @@ inline QString fbcIconFile(const PackData& pack, const QString& itemId) {
     return itemId;
 }
 
+inline QPixmap fbcComposeDspTile(const QString& seed, const QImage& glyph, int size) {
+    // DSP's extracted sprites are pure-white line art on transparent background.
+    // Real in-game item buttons put such glyphs on a colored rounded tile; compose that tile at runtime.
+    const int big = qMax(size * 4, 128);
+    QPixmap tile(big, big);
+    tile.fill(Qt::transparent);
+    QPainter p(&tile);
+    p.setRenderHint(QPainter::Antialiasing, true);
+    int hue = int(qHash(QStringLiteral("dsp:%1").arg(seed)) % 360);
+    // keep tiles in a vivid blue/teal/violet family with per-item hue variation
+    int h1 = 205 + (hue % 95);
+    if (h1 > 359) h1 -= 360;
+    QLinearGradient g(0, 0, big, big);
+    g.setColorAt(0.0, QColor::fromHsv(h1, 170, 242));
+    g.setColorAt(1.0, QColor::fromHsv((h1 + 24) % 360, 205, 168));
+    QPainterPath path;
+    path.addRoundedRect(QRectF(0, 0, big, big), big * 0.23, big * 0.23);
+    p.fillPath(path, g);
+    // soft top highlight
+    QLinearGradient hl(0, 0, 0, big);
+    hl.setColorAt(0.0, QColor(255, 255, 255, 70));
+    hl.setColorAt(0.45, QColor(255, 255, 255, 0));
+    p.fillPath(path, hl);
+    int glyphSide = int(big * 0.70);
+    QImage scaled = glyph.scaled(glyphSide, glyphSide, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+    int gx = (big - scaled.width()) / 2;
+    int gy = (big - scaled.height()) / 2;
+    p.drawImage(gx, gy, scaled);
+    p.end();
+    return tile.scaled(size, size, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+}
+
 inline QIcon fbcItemIcon(const PackData& pack, const QString& itemId, int size) {
-    QString file = fbcIconFile(pack, itemId);
-    QString path = QDir(pack.root).filePath(QStringLiteral("icons/%1/%2.png").arg(pack.key, file));
+    QString path = QDir(pack.root).filePath(QStringLiteral("icons/%1/%2.png").arg(pack.key, fbcIconFile(pack, itemId)));
+    if (pack.key == QStringLiteral("dsp")) {
+        QImage img(path);
+        if (!img.isNull()) {
+            double graySum = 0.0; int opaque = 0;
+            for (int y = 0; y < img.height(); y += 2) for (int x = 0; x < img.width(); x += 2) {
+                QRgb c = img.pixel(x, y);
+                if (qAlpha(c) > 100) { graySum += qGray(c); ++opaque; }
+            }
+            if (opaque > 0 && graySum / opaque > 235.0) return QIcon(fbcComposeDspTile(itemId, img, size));
+        }
+    }
     QPixmap src(path);
     if (!src.isNull()) {
         QPixmap scaled = src.scaled(size, size, Qt::KeepAspectRatio, Qt::SmoothTransformation);
@@ -136,6 +199,7 @@ inline QIcon fbcItemIcon(const PackData& pack, const QString& itemId, int size) 
     }
     return QIcon(fbcMakeBadge(itemId, pack.itemName(itemId), size));
 }
+
 
 inline QIcon fbcGameIcon(const QString& root, const QString& key, int size) {
     QString path = QDir(root).filePath(QStringLiteral("icons/games/%1.png").arg(key));
@@ -183,6 +247,8 @@ inline bool fbcLoadPack(const QString& root, const QString& key, PackData& pack,
         info.hasZh = !info.zh.isEmpty() && fbcContainsCjk(info.zh);
         pack.items.insert(info.id, info);
     }
+    QJsonObject buildingsObj = rootObj.value(QStringLiteral("buildings")).toObject();
+    for (auto it = buildingsObj.constBegin(); it != buildingsObj.constEnd(); ++it) pack.buildingIds.insert(it.key());
     QJsonArray unitsArr = rootObj.value(QStringLiteral("units")).toArray();
     for (const QJsonValue& uv : unitsArr) {
         QJsonObject o = uv.toObject();
@@ -212,7 +278,15 @@ inline bool fbcLoadPack(const QString& root, const QString& key, PackData& pack,
         auto p = pack.producers.find(sid);
         bool hasProducer = p != pack.producers.end() && !p->second.empty();
         bool used = pack.usedAsInput.contains(id);
-        int cat = !hasProducer ? CatRaw : (used ? CatIntermediate : CatFinal);
+        int cat;
+        const QString display = it.value().primary();
+        if (fbcIsStageTarget(pack.key, id)) cat = CatFinal;
+        else if (pack.key == QStringLiteral("mindustry") && fbcIsMindustryNatural(id)) cat = CatNatural;
+        else if (pack.buildingIds.contains(id)) cat = CatMachine;
+        else if (!hasProducer) cat = used ? CatNatural : CatNoRecipe;
+        else if (used) cat = CatIntermediate;
+        else if (pack.key == QStringLiteral("foundry") && (display.contains(QStringLiteral("混合物")) || it.value().en.contains(QStringLiteral("Blend"), Qt::CaseInsensitive) || it.value().en.contains(QStringLiteral("Mixture"), Qt::CaseInsensitive))) cat = CatIntermediate;
+        else cat = CatFinal;
         pack.category.insert(id, cat);
     }
     return true;
@@ -226,7 +300,8 @@ inline QString fbcDefaultTarget(const PackData& pack) {
         if (pack.category.value(it.key()) == CatFinal) return it.key();
     }
     for (auto it = pack.items.constBegin(); it != pack.items.constEnd(); ++it) {
-        if (pack.category.value(it.key()) != CatRaw) return it.key();
+        int c = pack.category.value(it.key());
+        if (c != CatNatural && c != CatNoRecipe) return it.key();
     }
     return pack.items.isEmpty() ? QString() : pack.items.firstKey();
 }
