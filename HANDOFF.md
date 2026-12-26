@@ -1,6 +1,8 @@
 # 交接文档 · Factory Balancing Calculator（C++/Qt 原生原型）
 
-> **2026-12-26 续作更新（v0.39，高于下方旧快照）**：本地分支 `cpp-rewrite` 已提交 `530562a`（v0.39 反馈批量落地），**尚未 push、未打包新 Release**；下方第 1 节及后文关于 HEAD/v0.36/v0.38 的描述为历史快照，以本节与实际 `git log -1` 为准。
+> **2026-12-26 第二轮续作（v0.40 UI 打磨，接在 v0.39 之后）**：新增 `tools/ui_smoke.py` 16 项离屏冒烟矩阵全部 PASS；PackHost 页面纵向滚动兜底、StatCard 长数值自动缩字、窄宽度 KPI 2×2、左配置卡宽度夹紧；配方书分类胶囊 FlowLayout 自动换行与选中同步/Enter 确认；设置宽度钳制与 QKeySequenceEdit 样式；夜间选中文字对比度修正；页签拖动顺序 `tabOrderV1` 持久化；CLI 新增 `--settings-screenshot/--settings-tab`。CTest 2/2 passed（Qt selftest 约13s）、旧 Python 113 tests OK。仍未做真实桌面人工审美验收/控件矩形重叠自动报告，详见 cpp/README.md v0.40。
+>
+> **2026-12-26 第一轮续作（v0.39，高于下方旧快照）**：本地分支 `cpp-rewrite` 已提交 `530562a`（v0.39 反馈批量落地），**尚未 push、未打包新 Release**；下方第 1 节及后文关于 HEAD/v0.36/v0.38 的描述为历史快照，以本节与实际 `git log -1` 为准。
 >
 > - 本轮已落地：FOUNDRY 标题补“厂”；示例页签隐藏（仅作 selftest 夹具）；DSP 全部真实彩色物品/建筑图标；DSP 电力建模与 Speed/耗电纠正（白糖=宇宙矩阵 6006×100：424 座、-1,369,200 kW、净副产物 0、造价上游缺失仍显示 —）；DSP 下拉标注速度倍率+kW；FOUNDRY 装配机三档；自定义 FbcTabBar 短拖滑动/长按 1s 环形蓄力后拖动重排、去掉箭头；Mindustry 双星球默认合并到一个页签+内部切换器，设置 splitPacks 拆分为可选；设置重构为 外观与缩放 / 快捷键与操作 / 关于 三页，快捷键可编辑或清空禁用；滚轮防误触 WheelGuard；配方书列表/图标网格切换；明细视图按上下游层级排序并缩进；按游戏分类标题与可选 category 覆盖；移除无说明横线。详见 cpp/README.md v0.39 与 docs/DSP_DATA.md。
 > - 验证：`ctest --test-dir cpp/build/mingw` 2/2 passed（Qt selftest 约 11s，含 PACK_GROUPS/TABS/WHEEL/SETTINGS/BOOK/DETAIL/DSP plan 等新断言）；`python tools/check_packs.py dsp` OK；旧版 Python 113 tests OK。新增 `--book-view grid` 可截图标网格；示例已不是游戏页签，`--pack sample` 不再用于截图。

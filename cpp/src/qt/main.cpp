@@ -26,12 +26,14 @@
 #include <QHBoxLayout>
 #include <QVBoxLayout>
 #include <QLabel>
+#include <QLayout>
 #include <QLineEdit>
 #include <QMainWindow>
 #include <QMouseEvent>
 #include <QSignalBlocker>
 #include <QMessageBox>
 #include <QPushButton>
+#include <QResizeEvent>
 #include <QSettings>
 #include <QScrollArea>
 #include <QScreen>
@@ -72,6 +74,42 @@ protected:
 };
 static void fbcBlockWheel(QWidget* w) { if (w) w->installEventFilter(new WheelGuard(w)); }
 
+// Minimal wrapping layout for filter chips / compact button rows (adapted from the Qt FlowLayout example, no external deps).
+class FlowLayout : public QLayout {
+public:
+    FlowLayout(QWidget* parent, int hSpacing, int vSpacing) : QLayout(parent), m_h(hSpacing), m_v(vSpacing) {}
+    ~FlowLayout() override { while (QLayoutItem* it = takeAt(0)) delete it; }
+    void addItem(QLayoutItem* item) override { m_items.append(item); }
+    int count() const override { return m_items.size(); }
+    QLayoutItem* itemAt(int i) const override { return m_items.value(i); }
+    QLayoutItem* takeAt(int i) override { return (i >= 0 && i < m_items.size()) ? m_items.takeAt(i) : nullptr; }
+    Qt::Orientations expandingDirections() const override { return {}; }
+    bool hasHeightForWidth() const override { return true; }
+    int heightForWidth(int w) const override { return doLayout(QRect(0, 0, w, 0), true); }
+    void setGeometry(const QRect& r) override { QLayout::setGeometry(r); doLayout(r, false); }
+    QSize sizeHint() const override { return minimumSize(); }
+    QSize minimumSize() const override {
+        QSize s(0, 0);
+        for (QLayoutItem* it : m_items) s = s.expandedTo(it->sizeHint());
+        return s;
+    }
+private:
+    int doLayout(const QRect& rect, bool testOnly) const {
+        int x = rect.x(), y = rect.y(), lineH = 0;
+        for (QLayoutItem* it : m_items) {
+            const QSize sz = it->sizeHint();
+            if (x + sz.width() > rect.right() + 1 && lineH > 0) { x = rect.x(); y += lineH + m_v; lineH = 0; }
+            if (!testOnly) it->setGeometry(QRect(QPoint(x, y), sz));
+            x += sz.width() + m_h;
+            lineH = qMax(lineH, sz.height());
+        }
+        return y + lineH - rect.y();
+    }
+    QList<QLayoutItem*> m_items;
+    int m_h, m_v;
+};
+
+
 static QString joinAmounts(const PackData& pack, const fbc::Amounts& m) {
     QStringList parts;
     for (const auto& kv : m) parts << QStringLiteral("%1 ×%2").arg(pack.itemName(QString::fromStdString(kv.first)), fbcFmtNum(kv.second));
@@ -93,7 +131,7 @@ static QLabel* fieldLabel(const QString& text) {
 class StatCard : public QFrame {
 public:
     StatCard(const QString& title, const QString& accent, const QString& unitHint, QWidget* parent = nullptr)
-        : QFrame(parent) {
+        : QFrame(parent), m_accent(accent), m_basePx(S(27)) {
         setObjectName(QStringLiteral("kpi"));
         auto* lay = new QHBoxLayout(this);
         lay->setContentsMargins(S(16), S(14), S(16), S(14));
@@ -108,7 +146,7 @@ public:
         m_title = t;
         t->setObjectName(QStringLiteral("kpiTitle"));
         m_value = new QLabel(QStringLiteral("—"));
-        m_value->setStyleSheet(QStringLiteral("color:%1;font-size:%2px;font-weight:800;").arg(accent).arg(S(27)));
+        m_value->setStyleSheet(QStringLiteral("color:%1;font-size:%2px;font-weight:800;").arg(accent).arg(m_basePx));
         auto* u = new QLabel(unitHint);
         m_unit = u;
         u->setObjectName(QStringLiteral("kpiUnit"));
@@ -118,14 +156,33 @@ public:
         lay->addLayout(col, 1);
         setMinimumHeight(S(106));
     }
-    void setValue(const QString& v) { m_value->setText(v); }
+    void setValue(const QString& v) { m_text = v; m_value->setText(v); refit(); }
     void setTitle(const QString& v) { m_title->setText(v); }
     void setUnitHint(const QString& v) { m_unit->setText(v); }
     QString valueText() const { return m_value->text(); }
+protected:
+    void resizeEvent(QResizeEvent* e) override { QFrame::resizeEvent(e); refit(); }
 private:
-    QLabel* m_value;
-    QLabel* m_title;
-    QLabel* m_unit;
+    void refit() {
+        // Long values such as DSP's -1369200 kW must never be clipped: shrink only the value font as far as needed.
+        if (!m_value) return;
+        int px = m_basePx;
+        const int avail = qMax(S(28), m_value->contentsRect().width());
+        while (px > S(13)) {
+            QFont f = m_value->font();
+            f.setPixelSize(px);
+            f.setBold(true);
+            if (QFontMetrics(f).horizontalAdvance(m_text) <= avail) break;
+            --px;
+        }
+        m_value->setStyleSheet(QStringLiteral("color:%1;font-size:%2px;font-weight:800;").arg(m_accent).arg(px));
+    }
+    QString m_accent = QStringLiteral("#4f46e5");
+    int m_basePx = 27;
+    QString m_text;
+    QLabel* m_value = nullptr;
+    QLabel* m_title = nullptr;
+    QLabel* m_unit = nullptr;
 };
 
 // ---------------------------------------------------------------- Recipe book
@@ -135,7 +192,9 @@ public:
         : QDialog(parent), m_pack(pack) {
         setWindowTitle(QStringLiteral("配方书 · 选择目标物品"));
         setModal(true);
-        resize(S(900), S(700));
+        QSize dlgSize(S(900), S(700));
+        if (QScreen* scr = QGuiApplication::primaryScreen()) { const QRect a = scr->availableGeometry(); if (a.width() >= 1024 && a.height() >= 700) { dlgSize.setWidth(qMin(dlgSize.width(), a.width() - S(24))); dlgSize.setHeight(qMin(dlgSize.height(), a.height() - S(24))); } }
+        resize(dlgSize);
         auto* lay = new QVBoxLayout(this);
         lay->setContentsMargins(S(24), S(22), S(24), S(20));
         lay->setSpacing(S(12));
@@ -173,8 +232,7 @@ public:
         }
         lay->addLayout(searchRow);
 
-        auto* filterRow = new QHBoxLayout;
-        filterRow->setSpacing(S(8));
+        auto* filterRow = new FlowLayout(nullptr, S(8), S(6));
         auto* group = new QButtonGroup(this);
         group->setExclusive(true);
         const QString labels[7] = {
@@ -197,7 +255,6 @@ public:
             filterRow->addWidget(b);
             if (i == 0) b->setChecked(true);
         }
-        filterRow->addStretch(1);
         lay->addLayout(filterRow);
 
         m_tree = new QTreeWidget;
@@ -316,11 +373,19 @@ public:
             if (item && !item->data(0, Qt::UserRole).toString().isEmpty()) acceptSelection();
         });
         connect(m_tree, &QTreeWidget::itemSelectionChanged, this, [this]() {
+            if (m_view != 0) return;   // the hidden view must never overwrite the active view's selection
             auto* item = m_tree->currentItem();
             previewSelection(item ? item->data(0, Qt::UserRole).toString() : QString());
         });
+        connect(m_tree, &QTreeWidget::itemActivated, this, [this](QTreeWidgetItem* item, int) {
+            if (m_view == 0 && item && !item->data(0, Qt::UserRole).toString().isEmpty()) acceptSelection();
+        });
         connect(m_grid, &QListWidget::currentItemChanged, this, [this](QListWidgetItem* cur, QListWidgetItem*) {
+            if (m_view != 1) return;
             previewSelection(cur ? cur->data(Qt::UserRole).toString() : QString());
+        });
+        connect(m_grid, &QListWidget::itemActivated, this, [this](QListWidgetItem* gi) {
+            if (m_view == 1 && gi && !gi->data(Qt::UserRole).toString().isEmpty()) acceptSelection();
         });
         connect(m_grid, &QListWidget::itemDoubleClicked, this, [this](QListWidgetItem* gi) {
             if (gi && !gi->data(Qt::UserRole).toString().isEmpty()) acceptSelection();
@@ -369,7 +434,6 @@ public:
 
 private:
     void previewSelection(const QString& id) {
-        if (id.isEmpty() && !m_currentId.isEmpty()) return;   // clearing the now-hidden view must not drop the active selection
         m_currentId = id;
         m_ok->setEnabled(!id.isEmpty());
         if (!id.isEmpty()) {
@@ -603,7 +667,9 @@ public:
         : QDialog(parent), m_dark(initialDark), m_shortcuts(shortcuts) {
         setWindowTitle(QStringLiteral("设置"));
         setModal(true);
-        setFixedWidth(S(700));
+        int prefW = S(700);
+        if (QScreen* scr = QGuiApplication::primaryScreen()) { const QRect a = scr->availableGeometry(); if (a.width() >= 1024) prefW = qMin(prefW, a.width() - S(48)); }
+        setFixedWidth(qMax(S(560), prefW));
         auto* root = new QVBoxLayout(this);
         root->setContentsMargins(S(24), S(22), S(24), S(20));
         root->setSpacing(S(12));
@@ -918,6 +984,7 @@ public:
         auto* left = new QFrame;
         left->setObjectName(QStringLiteral("card"));
         left->setFixedWidth(S(360));
+        m_leftCard = left;
         auto* ll = new QVBoxLayout(left);
         ll->setContentsMargins(S(22), S(20), S(22), S(22));
         ll->setSpacing(S(10));
@@ -1073,8 +1140,9 @@ public:
         right->addWidget(m_warning);
         right->addWidget(m_acqCard);
 
-        auto* kpiRow = new QHBoxLayout;
-        kpiRow->setSpacing(S(12));
+        m_kpiGrid = new QGridLayout;
+        m_kpiGrid->setHorizontalSpacing(S(12));
+        m_kpiGrid->setVerticalSpacing(S(12));
         m_cardBuildings = new StatCard(QStringLiteral("新增建筑"), fbcC(QStringLiteral("#4f46e5"), QStringLiteral("#818cf8")), QStringLiteral("座（含建材自产线）"), this);
         m_cardPower = new StatCard(QStringLiteral("净新增电力"), fbcC(QStringLiteral("#0f766e"), QStringLiteral("#2dd4bf")), QStringLiteral("正值发电 / 负值耗电"), this);
         m_cardMaterials = new StatCard(QStringLiteral("建材需求"), fbcC(QStringLiteral("#d97706"), QStringLiteral("#fbbf24")), QStringLiteral("件（已扣库存）"), this);
@@ -1094,11 +1162,8 @@ public:
             m_cardMaterials->setUnitHint(QStringLiteral("暂未收录建筑造价数据"));
             m_cardMaterials->setValue(QStringLiteral("—"));
         }
-        kpiRow->addWidget(m_cardBuildings, 1);
-        kpiRow->addWidget(m_cardPower, 1);
-        kpiRow->addWidget(m_cardMaterials, 1);
-        kpiRow->addWidget(m_cardByproducts, 1);
-        right->addLayout(kpiRow);
+        relayoutKpis(false);
+        right->addLayout(m_kpiGrid);
 
         auto* split = new QSplitter(Qt::Horizontal);
         split->setChildrenCollapsible(false);
@@ -1385,7 +1450,20 @@ public:
         return true;
     }
 
+protected:
+    void resizeEvent(QResizeEvent* e) override {
+        QWidget::resizeEvent(e);
+        relayoutKpis(width() < S(1240));   // narrow windows/screens: KPI cards wrap to a readable 2×2 grid
+        if (m_leftCard) m_leftCard->setFixedWidth(qMin(S(360), qMax(S(280), int(width() * 0.34))));
+    }
 private:
+    void relayoutKpis(bool narrow) {
+        if (!m_kpiGrid || (m_kpiNarrow == narrow && m_kpiGrid->count() > 0)) return;
+        m_kpiNarrow = narrow;
+        QVector<StatCard*> cards = {m_cardBuildings, m_cardPower, m_cardMaterials, m_cardByproducts};
+        for (StatCard* c : cards) if (c) m_kpiGrid->removeWidget(c);
+        for (int i = 0; i < cards.size(); ++i) if (cards[i]) m_kpiGrid->addWidget(cards[i], narrow ? i / 2 : 0, narrow ? i % 2 : i);
+    }
     // Depth of each built unit from the requested product: 0 = directly produces the target, 1 = supplies an input of layer 0, ...
     // Extra self-supplied building-material lines are placed below the main lines. Used only for presentation ordering.
     QHash<QString, int> unitDepths() const {
@@ -1746,6 +1824,9 @@ private:
     QLabel* m_materialEmpty = nullptr;
     QLabel* m_byproductLabel = nullptr;
     QTabWidget* m_viewTabs = nullptr;
+    QGridLayout* m_kpiGrid = nullptr;
+    QFrame* m_leftCard = nullptr;
+    bool m_kpiNarrow = false;
     SankeyWidget* m_sankey = nullptr;
     AcquisitionMap m_acq;
     QVector<DeviceFamily> m_families;
@@ -1910,7 +1991,14 @@ public:
     void addPage(PackPage* page, const QString& label) {
         m_pages.push_back(page);
         m_labels << label;
-        m_stack->addWidget(page);
+        // Vertical safety net: short windows / large UI scales scroll instead of clipping the plan button or result tables.
+        auto* scroll = new QScrollArea;
+        scroll->setWidgetResizable(true);
+        scroll->setFrameShape(QFrame::NoFrame);
+        scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        scroll->setStyleSheet(QStringLiteral("QScrollArea{background:transparent;border:none;} QScrollArea > QWidget > QWidget{background:transparent;}"));
+        scroll->setWidget(page);
+        m_stack->addWidget(scroll);
     }
     int count() const { return m_pages.size(); }
     PackPage* page(int i) const { return (i >= 0 && i < m_pages.size()) ? m_pages[i] : nullptr; }
@@ -1933,7 +2021,7 @@ public:
     MainWindow(const QString& root, const QVector<PackData>& packs, double scale, bool dark, bool restoreUiState = false, QWidget* parent = nullptr)
         : QMainWindow(parent), m_root(root), m_packs(packs), m_scale(scale), m_dark(dark), m_restoreUiState(restoreUiState) {
         m_shortcuts = fbcLoadShortcutMap();
-        { QSettings st; m_splitPacks = st.value(QStringLiteral("splitPacks"), false).toBool(); }
+        { QSettings st; m_splitPacks = st.value(QStringLiteral("splitPacks"), false).toBool(); m_tabOrder = st.value(QStringLiteral("tabOrderV1")).toStringList(); }
         setWindowTitle(QStringLiteral("配平计算器 · Factory Balancing Calculator"));
         QIcon appIcon(QDir(root).filePath(QStringLiteral("cpp/assets/app.png")));
         if (!appIcon.isNull()) setWindowIcon(appIcon);
@@ -2094,7 +2182,7 @@ public:
         m_groupHint->setText(QStringLiteral("当前游戏包含 %1 个配方书；切换只改变正在查看的配方书，各自的目标、数量与设备偏好独立保存。").arg(h->count()));
         m_groupBar->show();
     }
-    void reorderHost(int from, int to) {
+    void reorderHost(int from, int to, bool saveOrder = true) {
         if (from == to || from < 0 || to < 0 || from >= m_tabs->count() || to >= m_tabs->count()) return;
         QWidget* w = m_tabs->widget(from);
         const QIcon ic = m_tabs->tabIcon(from);
@@ -2108,6 +2196,11 @@ public:
           if (wasCurrent) m_tabs->setCurrentIndex(to);
         }
         syncGroupBar();
+        if (saveOrder) {
+            m_tabOrder.clear();
+            for (int i = 0; i < m_tabs->count(); ++i) if (PackHost* h = hostAt(i)) { if (PackPage* p = h->page(0)) m_tabOrder << p->pack()->group; }
+            QSettings().setValue(QStringLiteral("tabOrderV1"), m_tabOrder);
+        }
     }
     void rebuildShortcuts() {
         if (m_shortcuts.isEmpty()) m_shortcuts = fbcLoadShortcutMap();
@@ -2145,6 +2238,7 @@ public:
         if (id.startsWith(QStringLiteral("tab."))) { const int i = id.mid(4).toInt(); if (i >= 0 && i < m_tabs->count()) m_tabs->setCurrentIndex(i); }
     }
     QString heroTitleText() const { return windowTitle(); }
+    QWidget* preferencesForPreview() { return new PreferencesDialog(m_scale, m_dark, m_splitPacks, m_shortcuts, this); }
     bool runSelftest(QString& report) {
         report += QStringLiteral("ROOT %1\nPACKS %2\nSCALE %3\n").arg(m_root).arg(m_tabs->count()).arg(m_scale);
         bool ok = true;
@@ -2488,6 +2582,14 @@ private:
             if (!groups.contains(p.group)) groupOrder << p.group;
             groups[p.group].push_back(&p);
         }
+        // Restore the user's drag order; unknown/new groups keep their built-in relative position at the end.
+        std::stable_sort(groupOrder.begin(), groupOrder.end(), [this](const QString& a, const QString& b) {
+            const int ia = m_tabOrder.indexOf(a), ib = m_tabOrder.indexOf(b);
+            if (ia < 0 && ib < 0) return false;
+            if (ia < 0) return false;
+            if (ib < 0) return true;
+            return ia < ib;
+        });
         int wantHost = -1, wantSub = 0;
         auto makePage = [&](const PackData* p) -> PackPage* {
             auto saved = m_pageStates.constFind(p->variant);
@@ -2559,6 +2661,7 @@ private:
     QWidget* m_groupBar = nullptr;
     QComboBox* m_groupCombo = nullptr;
     QLabel* m_groupHint = nullptr;
+    QStringList m_tabOrder;
 };
 
 static QStringList fbcPackOrder(const QString& root) {
@@ -2599,7 +2702,8 @@ int main(int argc, char** argv) {
     QCoreApplication::setOrganizationName(QStringLiteral("FactoryBalancingCalculator"));
     QCoreApplication::setApplicationName(QStringLiteral("FactoryBalancingCalculatorQtPrototype"));
 
-    QString explicitRoot, screenshotPath, dialogScreenshotPath, reportPath, packKey, viewName, bookViewName;
+    QString explicitRoot, screenshotPath, dialogScreenshotPath, reportPath, packKey, viewName, bookViewName, settingsScreenshotPath;
+    int settingsTab = 0;
     double forcedScale = -1.0;
     int forcedDark = -1;
     bool selftest = false;
@@ -2613,6 +2717,8 @@ int main(int argc, char** argv) {
         else if (args[i] == QStringLiteral("--theme") && i + 1 < args.size()) forcedDark = (args[++i].toLower() == QStringLiteral("dark")) ? 1 : 0;
         else if (args[i] == QStringLiteral("--view") && i + 1 < args.size()) viewName = args[++i].toLower();
         else if (args[i] == QStringLiteral("--book-view") && i + 1 < args.size()) bookViewName = args[++i].toLower();
+        else if (args[i] == QStringLiteral("--settings-screenshot") && i + 1 < args.size()) settingsScreenshotPath = args[++i];
+        else if (args[i] == QStringLiteral("--settings-tab") && i + 1 < args.size()) settingsTab = args[++i].toInt();
         else if (args[i] == QStringLiteral("--pack") && i + 1 < args.size()) packKey = args[++i];
         else if (args[i] == QStringLiteral("--report") && i + 1 < args.size()) reportPath = args[++i];
     }
@@ -2690,7 +2796,14 @@ int main(int argc, char** argv) {
         return ok ? 0 : 1;
     }
     win.show();
-    if (!dialogScreenshotPath.isEmpty()) {
+    if (!settingsScreenshotPath.isEmpty()) {
+        QTimer::singleShot(900, &win, [&]() {
+            auto* dlg = win.preferencesForPreview();
+            if (auto* tabs = dlg->findChild<QTabWidget*>(QStringLiteral("prefsTabs"))) tabs->setCurrentIndex(qBound(0, settingsTab, tabs->count() - 1));
+            dlg->show();
+            QTimer::singleShot(900, dlg, [dlg, &app, settingsScreenshotPath]() { dlg->grab().save(settingsScreenshotPath); app.quit(); });
+        });
+    } else if (!dialogScreenshotPath.isEmpty()) {
         QTimer::singleShot(900, &win, [&]() {
             PackPage* page = win.pageFor(packKey.isEmpty() ? QStringLiteral("foundry") : packKey);
             if (!page) { app.quit(); return; }

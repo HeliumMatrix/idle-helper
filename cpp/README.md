@@ -302,6 +302,17 @@ cmake --build cpp/build/mingw
 - **验证**：GCC13/Qt6.8.3 构建通过；CTest **2/2 passed**（core、offscreen Qt selftest 全部旧断言 + 上述新断言 PASS，约 11s）；`python tools/check_packs.py dsp` OK；旧版 `python -m unittest discover -s tests -q` **113 tests OK**；离屏渲染 DSP 主界面、DSP 图标网格配方书、Mindustry 合并页签、DSP 桑基图均成功。
 - **尚未完成（用户反馈的后续项）**：更多游戏的汉化与社区汉化包核对；更多游戏获取提示/本地安装游戏语言资料挖掘；FOUNDRY/CivIdle/IndustryIdle/Factorio 的剩余徽章图标；更细的每游戏独立分类数据（本轮仅设施+标题+显式覆盖，未逐物品审计）；DSP 建筑造价上游缺失；Evospace/Endfield 等更多设备族的档位选择；未打包/推送/发布。
 
+### v0.40 UI 可读性/响应式打磨与离屏冒烟矩阵（2026-12-26）
+
+- **溢出防护**：`PackHost::addPage` 用无边框 QScrollArea 包裹每个 PackPage（widgetResizable、隐藏水平滚动条），小窗口/高缩放不再把左下主按钮或结果区挤出屏幕；常规 1480×920 无额外滚动条（冒烟尺寸正常）。
+- **KPI 自适应**：`StatCard` 记录基线与当前文本，在 `setValue`/resize 时按 QFontMetrics 逐步缩小数值字号（最低约 S(13)px），DSP 的 `-1369200` 等长数值不裁切；PackPage 在宽度 < S(1240) 时把四张 KPI 由 1×4 切为 2×2；左侧配置卡宽度夹在 S(280) 与 34% 页面宽之间（最大 S(360)），为右栏让出空间。
+- **配方书**：新增无外部依赖的 `FlowLayout`，7 个分类胶囊在窄宽/高缩放下自动换行；对话框尺寸在真实可用屏幕 ≥1024×700 时钳制到屏幕内；列表/网格切换的选中同步改为“隐藏视图信号忽略”，点击父分类或空白可清空选择；列表与网格增加 Enter/激活确认。
+- **设置**：`PreferencesDialog` 宽度钳制到可用屏幕（最小 S(560)），QKeySequenceEdit 增加与输入框一致的主题样式；夜间配色映射补上选中文字 #1e1b4b→#e0e7ff，修正表格/树/网格选中项深色对比度。
+- **页签顺序持久化**：QSettings `tabOrderV1` 记录拖动后的游戏分组顺序，启动、切换主题/缩放、开关拆分后按保存顺序重建；新出现/未知分组排到末尾。长按重排后同步保存，恢复到原顺序。
+- **自动冒烟**：新增 `tools/ui_smoke.py`（Pillow 图像可读性/尺寸/颜色数检查；默认输出临时目录），并给 CLI 增加 `--settings-screenshot <png>`、`--settings-tab 0|1|2` 以便离屏渲染设置三页。16 项矩阵（DSP/FOUNDRY/Mindustry 合并、流向图、列表/网格配方书、设置三页；100/125/160%，浅/深）全部 PASS。
+- **验证**：GCC13/Qt6.8.3 构建通过；CTest 2/2 passed（约 13s，旧断言全部保持）；旧 Python 113 tests OK；`python tools/ui_smoke.py` **UI_SMOKE PASS cases=16**（尺寸示例：DSP 100% 1480×920、125% 1850×1150、160% 2368×1472；设置 100% 700×612、125% 875×758）。
+- **说明/未完成**：本轮完成的是自动化可读性与渲染冒烟 + 代码级响应式修补，未进行真实桌面人工逐像素审美验收，也没有接截图 OCR/控件矩形重叠报告；旧未调用的 `SettingsDialog` 仍保留作历史代码；快捷键冲突目前仍按“先到先得”提示，未做行内冲突高亮；网格名称两行省略委托未单独实现（已有 tooltip 与完整名称列在列表视图）。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。
