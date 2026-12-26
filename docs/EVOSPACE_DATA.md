@@ -6,7 +6,7 @@
 
 - 上游仓库：`https://github.com/doubleaxe/daxfb-calculator`（MIT LICENSE）；数据文件 `data/evospace/parsed/data.json`，抓取/解析目录 version19。
 - 本仓库快照：`data/_dl/evospace_data.json`（约1.0MB），转换脚本 `tools/make_pack_evospace.py`，生成 `packs/evospace.json`（约1.2MB）。
-- Evospace 是商业游戏；其名称/配方数值/美术版权归权利人。本包仅再分发社区整理的数值标签，不包含游戏图标或美术，使用英文原文并明确标「未汉化」。
+- Evospace 是商业游戏；其名称/配方数值/美术版权归权利人。本包再分发社区整理的数值标签与从 MIT 仓库 parsed 图集提取的小图标（原始游戏美术权利仍归权利人）；使用英文原文并明确标「未汉化」。上游 LICENSE 副本：`docs/third_party/daxfb-calculator-LICENSE`。
 
 ## 清洗与建模口径
 
@@ -27,10 +27,10 @@
 - `tools/check_packs.py evospace`：234物品/146建筑/1786单元/214产出/0纯发电/0问题 OK。
 - `tools/audit_plans.py evospace`：检查40个目标×4种数量，全部通过。
 - C++ `PACK evospace items=234 units=1786 final=53 intermediate=161 natural=20 machine=0 norecipe=0 localized=0`；默认目标 `AluminiumBlockStaticItem`（Aluminium Block）新建8座。
-- 自检 `EVOSPACE experimental: target=AluminiumBlockStaticItem buildings=8 powerModel=no constructionModel=no KPI-dash=yes summaryHonest=yes result=ok`；CTest 2/2 passed（Qt selftest PACKS 11）。截图 `cpp/docs/prototype-evospace.png`。
+- 自检 `EVOSPACE experimental: target=AluminiumBlockStaticItem buildings=8 powerModel=no constructionModel=no KPI-dash=yes summaryHonest=yes result=ok`；CTest 2/2 passed（Qt selftest PACKS 11）。截图 `cpp/docs/prototype-evospace.png`（真实图标）、`cpp/docs/prototype-recipe-book-evospace.png`。
 
 ## 局限
 
-- 全部英文、无图标（徽章用英文首字母），属于**实验性/未汉化**包；配方书会标黄提示未汉化，不把机翻当官方。
+- 全部英文，属于**实验性/未汉化**包；配方书会标黄提示未汉化，不把机翻当官方。已通过 `tools/import_evospace_icons.py` 从上游 `images.png`(320×2304, 32px格)+`images.json` 提取图标：`icons/evospace/` 共 **380 个 PNG（234物品 + 146机器，全匹配无缺失）**，页签 `icons/games/evospace.png` 使用 Copper Macerator 图块；没有图标的额外美术不伪造。
 - 只支持离散物品配方；仅资源转换的蒸汽/发电/热交换等不在包内；配方产出中的资源输出被忽略。
 - 仅用于规划参考，不应视为 Evospace 完整游戏模拟；若上游数据/公式更新，重新运行转换脚本并审计。
