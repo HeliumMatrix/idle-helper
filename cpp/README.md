@@ -179,6 +179,12 @@ cmake --build cpp/build/mingw
 - 兼容/健壮性：内置包加载失败仍是启动错误；**额外 drop-in 包 JSON 损坏/加载失败只输出 stderr 警告并跳过，不影响内置包正常启动**。自检页签数断言从 `==10` 改为 `>=10`，为未来插件包留空间。现有 packs JSON 格式、QSettings 旧字段与 sessionStateV1 回退策略均不变。
 - 验证：GCC13 构建、ctest、部署版最小PATH selftest 全过（PACKS10）。另用 `ops_write_file` 生成临时 `packs/zz_smoke_dropin.json`（复制 sample 改 key），离屏 selftest 自动发现为 **PACKS 11，SELFTEST PASS**；测试后已用 `ops_remove` 清理，无临时文件残留。
 
+### v0.21 一键复制方案摘要（2026-12-26，goal round 20）
+
+- 用户配平完往往要贴给朋友/群聊或记笔记，之前只能截图或手抄。结果标题行新增轻量「复制方案摘要」按钮：一键把纯文本摘要写入剪贴板，按钮短暂显示「已复制 ✓」后恢复。不增加弹窗或主流程负担。
+- 摘要内容：游戏标题；目标名 ×数量/每周期；新增建筑座数；净新增电力（正值发电/负值耗电）或 Endfield 专用「预计设备耗电（仅计耗电，暂未计发电）」；建材需求件数（已扣库存）或 Endfield 专用「建材造价：暂未收录」；副产物（不计入供给）；按座数排序的建筑清单（机器名 ×N 座：产物输出 ← 投入 /周期）；末尾注明离线计算仅供规划参考。中英文/中文名称走 pack 本地化与 fallback，和界面一致。
+- 新增 `PackPage::summaryText()`，自检：`SUMMARY sample plain-text: chars=198 checks=ok`（目标/6座/-70/建材70/建筑清单/×2座）；`ENDFIELD summary-text semantics honest=yes`（耗电正绝对值、造价注明暂未收录）。重新截图 `cpp/docs/prototype-plan-summary-button.png`。构建、ctest、部署版最小PATH selftest全部通过。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。

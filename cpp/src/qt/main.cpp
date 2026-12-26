@@ -9,6 +9,7 @@
 #include <QApplication>
 #include <QButtonGroup>
 #include <QCheckBox>
+#include <QClipboard>
 #include <QComboBox>
 #include <QCloseEvent>
 #include <QDialog>
@@ -627,6 +628,16 @@ public:
         m_resultTitle->setObjectName(QStringLiteral("resultTitle"));
         headRow->addWidget(m_resultTitle);
         headRow->addStretch(1);
+        auto* copySummaryBtn = new QPushButton(QStringLiteral("复制方案摘要"));
+        copySummaryBtn->setObjectName(QStringLiteral("ghostButton"));
+        copySummaryBtn->setCursor(Qt::PointingHandCursor);
+        copySummaryBtn->setToolTip(QStringLiteral("复制目标、建筑清单、电力/耗电、建材与副产物为纯文本，方便发到聊天或记笔记"));
+        connect(copySummaryBtn, &QPushButton::clicked, this, [this, copySummaryBtn]() {
+            QApplication::clipboard()->setText(summaryText());
+            copySummaryBtn->setText(QStringLiteral("已复制 ✓"));
+            QTimer::singleShot(1600, copySummaryBtn, [copySummaryBtn]() { copySummaryBtn->setText(QStringLiteral("复制方案摘要")); });
+        });
+        headRow->addWidget(copySummaryBtn);
         auto* engineTag = new QLabel(QStringLiteral("离线计算  ·  即时刷新"));
         engineTag->setObjectName(QStringLiteral("hint"));
         headRow->addWidget(engineTag);
@@ -866,7 +877,10 @@ public:
             const bool kpiHonest = m_cardPower->valueText() == QStringLiteral("5") && m_cardMaterials->valueText() == QStringLiteral("—");
             report += QStringLiteral("ENDFIELD default-plan target=%1 buildings=%2 power=%3 status=%4\n").arg(m_targetId).arg(m_last.total_buildings()).arg(fbcFmtNum(m_last.power)).arg(planOk ? QStringLiteral("ok") : QStringLiteral("FAIL"));
             report += QStringLiteral("ENDFIELD KPI semantics: consumptionShownPositive=%1 constructionUnavailableDash=%2 ok=%3\n").arg(m_cardPower->valueText(), m_cardMaterials->valueText()).arg(kpiHonest ? QStringLiteral("yes") : QStringLiteral("NO"));
-            if (!kpiHonest) return false;
+            const QString efSummary = summaryText();
+            const bool efSumOk = efSummary.contains(QStringLiteral("游戏：终末地 Endfield")) && efSummary.contains(QStringLiteral("预计设备耗电：5（仅计设施耗电，暂未计发电）")) && efSummary.contains(QStringLiteral("建材造价：暂未收录建筑造价数据")) && efSummary.contains(QStringLiteral("建筑清单："));
+            report += QStringLiteral("ENDFIELD summary-text semantics honest=%1\n").arg(efSumOk ? QStringLiteral("yes") : QStringLiteral("NO"));
+            if (!kpiHonest || !efSumOk) return false;
             if (!planOk) return false;
         }
         if (m_pack->key == QStringLiteral("sample")) {
@@ -887,6 +901,10 @@ public:
             const int se = m_sankey ? m_sankey->edgeCount() : -1;
             report += QStringLiteral("SANKEY sample nodes=%1 edges=%2\n").arg(sn).arg(se);
             if (sn != 6 || se != 5) return false;
+            const QString sum = summaryText();
+            const bool sumOk = sum.contains(QStringLiteral("【配平计算器 · 方案摘要】")) && sum.contains(QStringLiteral("目标：齿轮 ×10 /周期")) && sum.contains(QStringLiteral("新增建筑：6 座")) && sum.contains(QStringLiteral("净新增电力：-70")) && sum.contains(QStringLiteral("建材需求：70 件")) && sum.contains(QStringLiteral("建筑清单：")) && sum.contains(QStringLiteral("×2 座"));
+            report += QStringLiteral("SUMMARY sample plain-text: chars=%1 checks=%2\n").arg(sum.size()).arg(sumOk ? QStringLiteral("ok") : QStringLiteral("FAIL"));
+            if (!sumOk) return false;
         }
         return true;
     }
@@ -971,6 +989,52 @@ private:
         }
         refreshAcqText();
         m_acqCard->show();
+    }
+
+    QString summaryText() const {
+        if (!m_hasPlan) return QString();
+        const ItemInfo& inf = m_pack->info(m_targetId);
+        QString display = inf.primary().isEmpty() ? m_targetId : inf.primary();
+        if (!inf.hasZh) display += QStringLiteral("（未汉化）");
+        QStringList lines;
+        lines << QStringLiteral("【配平计算器 · 方案摘要】");
+        lines << QStringLiteral("游戏：%1").arg(m_pack->title);
+        lines << QStringLiteral("目标：%1 ×%2 /周期").arg(display, fbcFmtNum(m_qty->value()));
+        lines << QStringLiteral("新增建筑：%1 座").arg(m_last.total_buildings());
+        if (m_pack->key == QStringLiteral("endfield")) {
+            lines << QStringLiteral("预计设备耗电：%1（仅计设施耗电，暂未计发电）").arg(fbcFmtNum(std::fabs(m_last.power)));
+            lines << QStringLiteral("建材造价：暂未收录建筑造价数据");
+        } else {
+            lines << QStringLiteral("净新增电力：%1%2").arg(m_last.power > 0 ? QStringLiteral("+") : QString()).arg(fbcFmtNum(m_last.power));
+            double matSum = 0.0; for (const auto& kv : m_last.materials) matSum += kv.second;
+            lines << QStringLiteral("建材需求：%1 件（已扣库存）").arg(fbcFmtNum(matSum));
+        }
+        if (!m_last.byproducts.empty()) {
+            QStringList parts;
+            for (const auto& kv : m_last.byproducts) parts << QStringLiteral("%1 ×%2").arg(m_pack->itemName(QString::fromStdString(kv.first)), fbcFmtNum(kv.second));
+            lines << QStringLiteral("副产物（不计入供给）：") + parts.join(QStringLiteral("，"));
+        }
+        lines << QStringLiteral("建筑清单：");
+        const fbc::Recipes& recipes = m_pack->recipes;
+        fbc::Counts all = m_last.all_builds();
+        std::vector<std::pair<std::string, int>> rows;
+        for (const auto& kv : all) if (kv.second > 0) rows.push_back(kv);
+        std::sort(rows.begin(), rows.end(), [](const auto& a, const auto& b) {
+            if (a.second != b.second) return a.second > b.second;
+            return a.first < b.first;
+        });
+        for (const auto& row : rows) {
+            const std::string& uid = row.first;
+            const fbc::Recipe& rec = recipes.at(uid);
+            QString out, in;
+            for (const auto& kv : rec.output) out += (out.isEmpty() ? QString() : QStringLiteral(" + ")) + m_pack->itemName(QString::fromStdString(kv.first)) + QStringLiteral(" ×") + fbcFmtNum(kv.second);
+            for (const auto& kv : rec.input) in += (in.isEmpty() ? QString() : QStringLiteral(" + ")) + m_pack->itemName(QString::fromStdString(kv.first))+ QStringLiteral(" ×") + fbcFmtNum(kv.second);
+            QString line = QStringLiteral("- %1 ×%2 座：%3").arg(m_pack->unitName(QString::fromStdString(uid))).arg(row.second).arg(out);
+            if (!in.isEmpty()) line += QStringLiteral("  ← 投入 %1 /周期").arg(in);
+            lines << line;
+        }
+        lines << QStringLiteral("—— 离线计算，仅供规划参考");
+        return lines.join(QLatin1Char('\n'));
     }
 
     void runPlan() {
