@@ -114,6 +114,12 @@ cmake --build cpp/build/mingw
 - 自检新增：Mindustry Serpulo 目标 `copper` 时 `MIND natural-resource pending hint: card=shown title=…待补全 toggleHidden=yes warningHidden=yes` PASS；Factorio 已知资料 compact/expanded、DSP 设备偏好、Sankey、示例计算、Mindustry 双星、ctest 与部署版最小 PATH 复测全部通过。
 - 已重新渲染 DSP 截图 `docs/prototype-dsp-device-tiers.png`（含设备选择器与待补全自然原料提示卡）。
 
+### v0.10 切换主题/缩放不再丢失用户输入（2026-12-26，goal round 9）
+
+- 发现并修复交互回归：`applyScale` 切换浅色/夜间或界面缩放时会清空重建所有 `PackPage`，导致已选目标、目标数量、勾选的「建材也纳入扩建链」以及 DSP 各设备族档位全部恢复默认，设置一次主题就白填一遍。
+- `PackPage` 新增 `PageState{target,qty,expandMaterials,deviceBuildings}` 捕获/恢复接口；`MainWindow::applyScale` 在清理旧页签前保存每页状态到 `m_pageStates`（按 pack variant 索引，Mindustry 两星球与其它包各自独立），新页面创建后调用 `restoreState` 恢复目标、数量、选项、全部 DSP 设备下拉并重算。启动首次构建仍用默认值。只在本次进程内保留；跨进程启动的偏好仍只有 QSettings 中的 `uiScale/theme`。
+- 自检新增 `STATE retention across UI rebuild: target=1201 device=2303 retainedAfterScale=ok retainedAfterRestore=ok`：在 DSP 页选齿轮 1201、制造台 Mk.I（2303），先重建到 110% 再还原，目标/设备/数量 10/选项均保持；其余全部旧检查与 ctest、部署版最小 PATH 复测通过。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。

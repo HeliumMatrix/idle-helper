@@ -746,6 +746,43 @@ public:
         runPlan();
     }
 
+    struct PageState {
+        QString target;
+        double qty = 10.0;
+        bool expandMaterials = false;
+        QStringList deviceBuildings;
+    };
+    void captureState(PageState& st) const {
+        st.target = m_targetId; st.qty = m_qty->value(); st.expandMaterials = m_expand->isChecked(); st.deviceBuildings.clear();
+        for (QComboBox* c : m_familyCombos) st.deviceBuildings << c->currentData().toString();
+    }
+    void restoreState(const PageState& st) {
+        m_expand->setChecked(st.expandMaterials);
+        for (int i = 0; i < m_familyCombos.size(); ++i) {
+            const QString want = i < st.deviceBuildings.size() ? st.deviceBuildings[i] : QString();
+            const int idx = m_familyCombos[i]->findData(want);
+            m_familyCombos[i]->setCurrentIndex(idx >= 0 ? idx : 0);
+        }
+        if (st.qty > 0.0) m_qty->setValue(st.qty);
+        if (!st.target.isEmpty() && m_pack->items.contains(st.target)) setTarget(st.target, false);
+        runPlan();
+    }
+    QString targetId() const { return m_targetId; }
+    double quantity() const { return m_qty->value(); }
+    bool expandMaterials() const { return m_expand->isChecked(); }
+    QString deviceBuilding(const QString& familyKey) const {
+        for (int i = 0; i < m_familyCombos.size() && i < m_families.size(); ++i) if (m_families[i].key == familyKey) return m_familyCombos[i]->currentData().toString();
+        return QString();
+    }
+    bool setDevicePreference(const QString& familyKey, const QString& building) {
+        for (int i = 0; i < m_familyCombos.size() && i < m_families.size(); ++i) if (m_families[i].key == familyKey) {
+            const int idx = m_familyCombos[i]->findData(building);
+            if (idx < 0) return false;
+            m_familyCombos[i]->setCurrentIndex(idx);
+            return true;
+        }
+        return false;
+    }
     const PackData* pack() const { return m_pack; }
     const fbc::PlanResult& lastResult() const { return m_last; }
     void showFlow() { if (m_viewTabs) m_viewTabs->setCurrentIndex(1); }
@@ -1196,6 +1233,20 @@ public:
             report += QStringLiteral("CHECK dsp stages 6001..6006=Lv1..Lv6 ok=%1 ; final=%2 special=%3 (5201 Dark Fog non-craftable excluded from stage targets)\n").arg(stagesOk ? QStringLiteral("yes") : QStringLiteral("NO")).arg(dspPage->pack()->countCategory(CatFinal)).arg(dspPage->pack()->countCategory(CatSpecial));
             if (!stagesOk) ok = false;
         }
+        if (dspPage) {
+            // Theme/scale rebuilds must not throw away user's target/quantity/options/device-tier preferences.
+            dspPage->selectTargetForTest(QStringLiteral("1201"));
+            dspPage->setDevicePreference(QStringLiteral("assembler"), QStringLiteral("2303"));
+            const double keepScale = m_scale; const int keepIdx = m_tabs->currentIndex();
+            applyScale(1.1, keepIdx);
+            PackPage* rebuilt = pageFor(QStringLiteral("dsp"));
+            const bool retained = rebuilt && rebuilt->targetId() == QStringLiteral("1201") && rebuilt->deviceBuilding(QStringLiteral("assembler")) == QStringLiteral("2303") && std::fabs(rebuilt->quantity() - 10.0) < 1e-9 && !rebuilt->expandMaterials();
+            applyScale(keepScale, keepIdx);
+            PackPage* again = pageFor(QStringLiteral("dsp"));
+            const bool retainedAgain = again && again->targetId() == QStringLiteral("1201") && again->deviceBuilding(QStringLiteral("assembler")) == QStringLiteral("2303");
+            report += QStringLiteral("STATE retention across UI rebuild: target=%1 device=%2 retainedAfterScale=%3 retainedAfterRestore=%4\n").arg(again ? again->targetId() : QStringLiteral("?")).arg(again ? again->deviceBuilding(QStringLiteral("assembler")) : QStringLiteral("?")).arg(retained ? QStringLiteral("ok") : QStringLiteral("FAIL")).arg(retainedAgain ? QStringLiteral("ok") : QStringLiteral("FAIL"));
+            if (!retained || !retainedAgain) ok = false;
+        }
         if (m_tabs->count() != 9) ok = false;
         report += QStringLiteral("SELFTEST %1\n").arg(ok ? QStringLiteral("PASS") : QStringLiteral("FAIL"));
         return ok;
@@ -1218,6 +1269,14 @@ private:
     void applyScale(double scale, int keepIndex) {
         double oldScale = gScale;
         bool firstBuild = (m_tabs->count() == 0);
+        if (!firstBuild) {
+            // Switching theme or UI scale rebuilds pages; keep target, quantity, options and device-tier preferences.
+            for (int i = 0; i < m_tabs->count(); ++i) {
+                auto* oldPage = dynamic_cast<PackPage*>(m_tabs->widget(i));
+                if (!oldPage) continue;
+                PackPage::PageState st; oldPage->captureState(st); m_pageStates.insert(oldPage->pack()->variant, st);
+            }
+        }
         m_scale = qBound(0.8, scale, 1.6);
         gScale = m_scale;
         fbcApplyTheme(m_scale, m_dark);
@@ -1225,6 +1284,8 @@ private:
         m_tabs->setIconSize(QSize(S(24), S(24)));
         for (const PackData& p : m_packs) {
             auto* page = new PackPage(m_root, &p, this);
+            auto saved = m_pageStates.constFind(p.variant);
+            if (saved != m_pageStates.constEnd()) page->restoreState(saved.value());
             int idx = m_tabs->addTab(page, fbcGameIcon(m_root, p.key, S(26)), p.tabTitle);
             m_tabs->setTabToolTip(idx, p.title);
         }
@@ -1251,6 +1312,7 @@ private:
     QVector<PackData> m_packs;
     double m_scale = 1.0;
     bool m_dark = false;
+    QHash<QString, PackPage::PageState> m_pageStates;
     QTabWidget* m_tabs = nullptr;
 };
 
