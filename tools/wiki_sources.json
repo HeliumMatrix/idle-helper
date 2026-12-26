@@ -1,0 +1,72 @@
+{
+  "_comment": "Offline wiki snapshot sources. Licenses/URLs were read from each MediaWiki API rightsinfo on 2026-12-26; keep this file with any exported knowledge data.",
+  "user_agent": "FactoryBalancingCalculator/0.2 offline-wiki-snapshot (personal, non-commercial; see project GitHub)",
+  "sites": {
+    "factorio": {
+      "api": "https://wiki.factorio.com/api.php",
+      "base": "https://wiki.factorio.com/",
+      "sitename": "Official Factorio Wiki",
+      "official": true,
+      "license": "CC BY-NC-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+      "commercial_use": false,
+      "share_alike": true,
+      "api_checked": "ok",
+      "plaintext_extract_available": false,
+      "note": "MediaWiki TextExtracts returned empty; use raw wikitext via revisions API."
+    },
+    "satisfactory": {
+      "api": "https://satisfactory.wiki.gg/api.php",
+      "base": "https://satisfactory.wiki.gg/",
+      "sitename": "Satisfactory Wiki",
+      "official": "wiki.gg hosted (verify with publisher)",
+      "license": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "commercial_use": false,
+      "share_alike": true,
+      "api_checked": "ok",
+      "note": "Non-commercial; attribution required."
+    },
+    "foundry": {
+      "api": "https://foundry.wiki.gg/api.php",
+      "base": "https://foundry.wiki.gg/",
+      "sitename": "FOUNDRY Wiki",
+      "official": "wiki.gg hosted (verify with publisher)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commercial_use": true,
+      "share_alike": true,
+      "api_checked": "ok"
+    },
+    "dsp": {
+      "api": "https://dsp-wiki.com/api.php",
+      "base": "https://dsp-wiki.com/",
+      "sitename": "DSP Wiki",
+      "official": false,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commercial_use": true,
+      "share_alike": true,
+      "api_checked": "ok",
+      "note": "Community wiki; not confirmed official. Do not label it official."
+    },
+    "mindustry": {
+      "api": "https://mindustry.wiki.gg/api.php",
+      "base": "https://mindustry.wiki.gg/",
+      "sitename": "Mindustry Wiki (wiki.gg)",
+      "official": "unknown",
+      "license": "unknown",
+      "api_checked": "http_401_not_authorized",
+      "note": "API returned 401; do not bypass. Need official dumps/permission or use official GitHub locale/wiki."
+    },
+    "cividle": {
+      "api": "https://cividle.wiki.gg/api.php",
+      "base": "https://cividle.wiki.gg/",
+      "sitename": "CivIdle Wiki (wiki.gg)",
+      "official": "unknown",
+      "license": "unknown",
+      "api_checked": "http_401_not_authorized",
+      "note": "API returned 401; do not bypass."
+    }
+  }
+}
