@@ -268,6 +268,11 @@ cmake --build cpp/build/mingw
 - 通用图标解析（Round10）生效：物料显示自身图标，结果表/桑基建筑优先显示机器实体的32px图标（缺失才回退产物/徽章）。离屏截图验证：主界面1480×920、配方书900×700均成功渲染，更新 `cpp/docs/prototype-evospace.png`、新增 `cpp/docs/prototype-recipe-book-evospace.png`。
 - 本轮仅资源/脚本/文档；上一轮编译与 CTest 2/2、selftest PACKS11、check_packs10 packs、audit_plans evospace 全通过状态保持；本轮无需重编核心。
 
+### v0.36 Evospace 像素图标高清化（2026-12-26，goal round 37，高效/兼容高DPI）
+
+- Evospace 原始解析图集只有32px单元格，之前直接保存32px，Qt在125%/160%下放大图标会虚化。`tools/import_evospace_icons.py` 改为用 Pillow `Image.Resampling.NEAREST` 整数最近邻放大到128×128再保存，保持像素风硬边；icons/evospace全部380个重新生成，总大小约541KB，页签 evospace.png 也128px。
+- 验证：380文件全部128×128；重新以 `--pack evospace --scale 125 --screenshot` 离屏渲染成功（46KB PNG），保存 `cpp/docs/prototype-evospace-125.png`；资源变更不改代码，上一轮完整 CTest2/2/selftest PACKS11仍有效。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。

@@ -31,6 +31,6 @@
 
 ## 局限
 
-- 全部英文，属于**实验性/未汉化**包；配方书会标黄提示未汉化，不把机翻当官方。已通过 `tools/import_evospace_icons.py` 从上游 `images.png`(320×2304, 32px格)+`images.json` 提取图标：`icons/evospace/` 共 **380 个 PNG（234物品 + 146机器，全匹配无缺失）**，页签 `icons/games/evospace.png` 使用 Copper Macerator 图块；没有图标的额外美术不伪造。
+- 全部英文，属于**实验性/未汉化**包；配方书会标黄提示未汉化，不把机翻当官方。已通过 `tools/import_evospace_icons.py` 从上游 `images.png`(320×2304, 32px格)+`images.json` 提取图标：`icons/evospace/` 共 **380 个 PNG（234物品 + 146机器，全匹配无缺失）**，均从32px源用最近邻整数放大到128px保留像素风锐利边缘，供高 DPI 使用；页签 `icons/games/evospace.png` 同样128px，使用 Copper Macerator 图块；没有图标的额外美术不伪造。
 - 只支持离散物品配方；仅资源转换的蒸汽/发电/热交换等不在包内；配方产出中的资源输出被忽略。
 - 仅用于规划参考，不应视为 Evospace 完整游戏模拟；若上游数据/公式更新，重新运行转换脚本并审计。

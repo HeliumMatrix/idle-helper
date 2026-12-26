@@ -24,14 +24,15 @@ def main():
         if key not in mapping: missing.append(iid); continue
         col, row = mapping[key]
         tile = im.crop((col * cellw, row * cellh, (col + 1) * cellw, (row + 1) * cellh))
-        tile.save(os.path.join(out, iid + '.png')); count += 1
+        # Pixel-art source is 32px; integer nearest-neighbor upscale keeps crisp edges before Qt scales to logical sizes / HiDPI.
+        tile.resize((128, 128), Image.Resampling.NEAREST).save(os.path.join(out, iid + '.png')); count += 1
     # Tab artwork: a representative assembler machine icon from the same atlas.
     game_key = 'T_Assembler'
     if game_key not in mapping:
         cand = (raw_items.get(next(iter(pack['buildings']))) or {}).get('Image'); game_key = cand
     if game_key in mapping:
         col, row = mapping[game_key]; tile = im.crop((col * cellw, row * cellh, (col + 1) * cellw, (row + 1) * cellh))
-        os.makedirs(os.path.join(ROOT, 'icons', 'games'), exist_ok=True); tile.save(os.path.join(ROOT, 'icons', 'games', 'evospace.png'))
+        os.makedirs(os.path.join(ROOT, 'icons', 'games'), exist_ok=True); tile.resize((128, 128), Image.Resampling.NEAREST).save(os.path.join(ROOT, 'icons', 'games', 'evospace.png'))
     print('atlas', im.size, 'cell', cellw, 'icons written', count, '/', len(ids), 'missing', missing[:5], 'game key', game_key)
     print('sample machine keys', [(k, raw_items[k].get('Label'), raw_items[k].get('Image')) for k in list(pack['buildings'])[:6]])
 
