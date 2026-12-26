@@ -634,7 +634,7 @@ public:
         auto* copySummaryBtn = new QPushButton(QStringLiteral("复制方案摘要"));
         copySummaryBtn->setObjectName(QStringLiteral("ghostButton"));
         copySummaryBtn->setCursor(Qt::PointingHandCursor);
-        copySummaryBtn->setToolTip(QStringLiteral("复制目标、建筑清单、电力/耗电、建材与副产物为纯文本，方便发到聊天或记笔记"));
+        copySummaryBtn->setToolTip(QStringLiteral("复制目标、建筑清单、电力/耗电、建材与副产物为纯文本（Ctrl+Shift+C），方便发到聊天或记笔记"));
         connect(copySummaryBtn, &QPushButton::clicked, this, [this, copySummaryBtn]() {
             QApplication::clipboard()->setText(summaryText());
             copySummaryBtn->setText(QStringLiteral("已复制 ✓"));
@@ -644,8 +644,16 @@ public:
         auto* resetDefaultsBtn = new QPushButton(QStringLiteral("恢复本页默认"));
         resetDefaultsBtn->setObjectName(QStringLiteral("ghostButton"));
         resetDefaultsBtn->setCursor(Qt::PointingHandCursor);
-        resetDefaultsBtn->setToolTip(QStringLiteral("恢复本页默认目标、数量 10、关闭建材展开，并把本游戏设备档位全部恢复自动"));
+        resetDefaultsBtn->setToolTip(QStringLiteral("恢复本页默认目标、数量 10、关闭建材展开，并把本游戏设备档位全部恢复自动（Ctrl+Shift+R）"));
         connect(resetDefaultsBtn, &QPushButton::clicked, this, [this]() { resetPageDefaults(); });
+        auto* copySc = new QShortcut(QKeySequence(QStringLiteral("Ctrl+Shift+C")), this);
+        copySc->setObjectName(QStringLiteral("shortcutCopySummary"));
+        copySc->setContext(Qt::WidgetWithChildrenShortcut);
+        connect(copySc, &QShortcut::activated, this, [this]() { QApplication::clipboard()->setText(summaryText()); });
+        auto* resetSc = new QShortcut(QKeySequence(QStringLiteral("Ctrl+Shift+R")), this);
+        resetSc->setObjectName(QStringLiteral("shortcutResetDefaults"));
+        resetSc->setContext(Qt::WidgetWithChildrenShortcut);
+        connect(resetSc, &QShortcut::activated, this, [this]() { resetPageDefaults(); });
         headRow->addWidget(resetDefaultsBtn);
 
         auto* engineTag = new QLabel(QStringLiteral("离线计算  ·  即时刷新"));
@@ -927,6 +935,10 @@ public:
             const bool sumOk = sum.contains(QStringLiteral("【配平计算器 · 方案摘要】")) && sum.contains(QStringLiteral("目标：齿轮 ×10 /周期")) && sum.contains(QStringLiteral("新增建筑：6 座")) && sum.contains(QStringLiteral("净新增电力：-70")) && sum.contains(QStringLiteral("建材需求：70 件")) && sum.contains(QStringLiteral("建筑清单：")) && sum.contains(QStringLiteral("×2 座"));
             report += QStringLiteral("SUMMARY sample plain-text: chars=%1 checks=%2\n").arg(sum.size()).arg(sumOk ? QStringLiteral("ok") : QStringLiteral("FAIL"));
             if (!sumOk) return false;
+            auto* cs = findChild<QShortcut*>(QStringLiteral("shortcutCopySummary"));
+            auto* rs = findChild<QShortcut*>(QStringLiteral("shortcutResetDefaults"));
+            const bool actionScOk = cs && cs->key() == QKeySequence(QStringLiteral("Ctrl+Shift+C")) && rs && rs->key() == QKeySequence(QStringLiteral("Ctrl+Shift+R"));
+            if (m_pack->variant == QStringLiteral("sample")) { report += QStringLiteral("SHORTCUTS page actions: copy=Ctrl+Shift+C reset=Ctrl+Shift+R ok=%1\n").arg(actionScOk ? QStringLiteral("yes") : QStringLiteral("NO")); if (!actionScOk) return false; }
         }
         return true;
     }

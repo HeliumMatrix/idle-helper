@@ -243,6 +243,11 @@ cmake --build cpp/build/mingw
 - 同时从 selftest 输出确认十个内置页签统计：FOUNDRY541/887、Satisfactory152/211、Factorio194/188、Endfield267/367、CivIdle243/131、IndustryIdle87/104、Mindustry Serpulo17/11、Erekir12/7、DSP172/611、sample4/4；所有既有断言通过。
 - 本轮只补验证与文档，不改运行时逻辑；GCC13 构建与 ctest 2/2 通过状态保持。
 
+### v0.32 页面内效率快捷键：复制摘要 / 恢复默认（2026-12-26，goal round 33）
+
+- 给 Round20/24 的两个常用动作补键盘入口：`Ctrl+Shift+C` 复制当前页方案摘要到剪贴板；`Ctrl+Shift+R` 恢复当前页默认（只影响当前游戏页签）。使用 `Qt::WidgetWithChildrenShortcut` 限定在 PackPage 内，焦点在主窗口顶部/设置按钮时不会误触发；按钮 tooltip 已同步标注快捷键。
+- 自检新增 `SHORTCUTS page actions: copy=Ctrl+Shift+C reset=Ctrl+Shift+R ok=yes`；GCC13 构建通过，CTest **2/2 passed**（core 0.01s、Qt offscreen selftest 2.94s），全部旧回归通过。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。
