@@ -278,6 +278,13 @@ cmake --build cpp/build/mingw
 - 用户确认 `cpp-rewrite` 已 push 并要求像之前一样发布下载包。新增 `tools/make_cpp_release.py --version v0.36.0`：从 Release 构建的 `cpp/build/mingw/fbc_qt.exe` 复制为中文 `配平计算器.exe`，打包 `packs/ icons/ knowledge/ docs/ cpp/docs cpp/assets README DISCLAIMER LICENSE CHANGELOG 运行说明.txt`；调用 Qt `windeployqt --release --compiler-runtime --no-opengl-sw --no-system-d3d-compiler` 自包含部署 Qt，显式补 `qoffscreen.dll/qminimal.dll` 与 MinGW `libgcc_s_seh-1/libstdc++-6/libwinpthread-1`；zip level9 与 SHA256SUMS.txt。输出默认在 `../_local/factory-balancing-calculator/release-cpp/` 不污染仓库。
 - 本机产物：`factory-balancing-calculator-v0.36.0-cpp-prototype-win64.zip` 约28.33MB，1642文件、解压49.2MB，zip 的校验值以发布附件 `SHA256SUMS.txt` 为准（避免把 zip 自身 hash 写进包内文档造成自引用漂移）；部署版在剥离 Qt/Python 的最小 Windows PATH 下运行 `配平计算器.exe --selftest` 退出0、`PACKS 11`、所有关键 Assertions/SELFTEST PASS，并且 `--pack evospace --scale100 --screenshot` 成功。
 
+### v0.38 传统艺能：Release 增加自解压 SFX（2026-12-26，用户发布请求）
+
+- 用户要求保持传统：Release 除了便携 zip，再提供自解压单文件 exe。新增自有 MIT 启动桩 `tools/sfx_launcher/LauncherCpp.cs`（.NET Framework WinForms 零第三方依赖），沿用旧 Python 版思路但使用独立标记 `<<<FBC-CPP-ZIP-V1>>>` 与新缓存目录 `%LOCALAPPDATA%/Programs/FactoryBalancingCalculator/cpp-portable-<sha12>`，不干扰旧 `IdleHelper` 缓存。
+- `tools/make_cpp_release.py` 扩展：调用 Windows 自带 .NET Framework csc（`/target:winexe /optimize+ /win32icon:cpp/assets/app.ico`）编译 stub，随后追加 marker + 将 `stage` 内容置于根的内层 zip 压缩载荷，生成 `factory-balancing-calculator-v0.36.0-cpp-prototype-win64-sfx.exe`；SHA256SUMS.txt 同时列出 zip 与 sfx。
+- SFX 行为：首次运行校验载荷 SHA256、解压到带哈希的独立缓存目录并写 `.ready`，之后直接复用；支持 `--extract-only`（仅解压不启动，便于验证）、`--where`，其余参数透传原样给 `配平计算器.exe`；防目录穿越检查沿用旧版。
+- 实测：本机 SFX `--extract-only` 退出0，缓存 `cpp-portable-1cb913c5baa6` 共1643文件含 Qt qwindows/qoffscreen DLL与主 exe；以仅 Windows 系统 PATH、无 Qt/Python 启动缓存内 exe `--selftest`：退出0、PACKS11、SELFTEST PASS。最终 zip/sfx 的 SHA256 以 Release 附件 SHA256SUMS.txt 为准（避免包内文档自引用漂移）。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。

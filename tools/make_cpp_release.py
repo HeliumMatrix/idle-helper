@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Build a self-contained Windows x64 portable release of the C++/Qt prototype."""
-import argparse, hashlib, os, shutil, subprocess, zipfile
+import argparse, hashlib, io, os, shutil, subprocess, zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QT_BIN = r'D:\devtools\Qt\6.8.3\mingw_64\bin'
 QT_PLUGINS = r'D:\devtools\Qt\6.8.3\mingw_64\plugins'
 MINGW_BIN = r'D:\devtools\Qt\Tools\mingw1310_64\bin'
 BUILD_EXE = os.path.join(ROOT, 'cpp', 'build', 'mingw', 'fbc_qt.exe')
+CSC = r'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+SFX_MARKER = b'<<<FBC-CPP-ZIP-V1>>>'
 
 def copy_dir(src, dst):
     shutil.copytree(src, dst, ignore=shutil.ignore_patterns('__pycache__', '*.pyc', '_*', '.git*'))
@@ -65,11 +67,30 @@ def build(version, out_root):
                 full = os.path.join(base, name); rel = os.path.relpath(full, out_root)
                 z.write(full, rel.replace(os.sep, '/'))
     sha = hashlib.sha256(open(zip_path, 'rb').read()).hexdigest()
+    # Traditional self-extracting portable exe: compile own C# stub, append marker + inner zip (contents at archive root).
+    sfx_path = os.path.join(out_root, pkg + '-sfx.exe')
+    if not os.path.isfile(CSC): raise SystemExit('missing .NET Framework csc.exe: ' + CSC)
+    launcher_src = os.path.join(ROOT, 'tools', 'sfx_launcher', 'LauncherCpp.cs')
+    stub = os.path.join(out_root, 'fbc_sfx_stub.tmp.exe')
+    csc_cmd = [CSC, '/nologo', '/optimize+', '/target:winexe', '/win32icon:' + os.path.join(ROOT, 'cpp', 'assets', 'app.ico'), '/reference:System.Windows.Forms.dll', '/reference:System.IO.Compression.dll', '/reference:System.IO.Compression.FileSystem.dll', '/out:' + stub, launcher_src]
+    print('compiling SFX stub...'); subprocess.run(csc_cmd, check=True)
+    payload = io.BytesIO()
+    with zipfile.ZipFile(payload, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for base, dirs, files in os.walk(stage):
+            dirs.sort(); files.sort()
+            for name in files:
+                full = os.path.join(base, name); rel = os.path.relpath(full, stage)
+                z.write(full, rel.replace(os.sep, '/'))
+    with open(sfx_path, 'wb') as fh:
+        fh.write(open(stub, 'rb').read()); fh.write(SFX_MARKER); fh.write(payload.getvalue())
+    os.remove(stub)
+    sha_sfx = hashlib.sha256(open(sfx_path, 'rb').read()).hexdigest()
     sums = os.path.join(out_root, 'SHA256SUMS.txt')
-    with open(sums, 'w', encoding='utf-8', newline='\n') as fh: fh.write(sha + '  ' + pkg + '.zip\n')
+    with open(sums, 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write(sha + '  ' + pkg + '.zip\n'); fh.write(sha_sfx + '  ' + pkg + '-sfx.exe\n')
     total_files = sum(len(fs) for _, _, fs in os.walk(stage))
     total_bytes = sum(os.path.getsize(os.path.join(b, f)) for b, _, fs in os.walk(stage) for f in fs)
-    print('stage:', stage); print('files:', total_files, 'uncompressed MB:', round(total_bytes/1048576, 1)); print('zip:', zip_path, 'MB:', round(os.path.getsize(zip_path)/1048576, 2)); print('sha256:', sha); print('sums:', sums)
+    print('stage:', stage); print('files:', total_files, 'uncompressed MB:', round(total_bytes/1048576, 1)); print('zip:', zip_path, 'MB:', round(os.path.getsize(zip_path)/1048576, 2)); print('sha256:', sha); print('sfx:', sfx_path, 'MB:', round(os.path.getsize(sfx_path)/1048576, 2)); print('sfx sha256:', sha_sfx); print('sums:', sums)
     return stage, zip_path, sums
 
 if __name__ == '__main__':
