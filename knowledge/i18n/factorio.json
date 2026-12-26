@@ -1,0 +1,606 @@
+{
+ "schema": "fbc-i18n-v1",
+ "pack": "factorio",
+ "source_name": "Official Factorio Wiki (Chinese pages /zh)",
+ "source_site": "factorio",
+ "license": "CC BY-NC-SA 3.0",
+ "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+ "retrieved_at": "2026-12-26",
+ "note": "zh 名称取自 Official Factorio Wiki 中文子页面的首句加粗术语，仅收录首句已有中文译名的条目；未翻译/仍用 {{Translation|English}} 的页面不收，保留原文兜底。",
+ "items": {
+  "advanced-circuit": {
+   "zh": "集成电路",
+   "source_title": "Advanced circuit/zh",
+   "source_revision": 222294,
+   "source_timestamp": "2026-12-19T07:08:08Z",
+   "source_url": "https://wiki.factorio.com/Advanced_circuit/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "electronic-circuit": {
+   "zh": "电路板",
+   "source_title": "Electronic circuit/zh",
+   "source_revision": 222251,
+   "source_timestamp": "2026-12-19T05:23:06Z",
+   "source_url": "https://wiki.factorio.com/Electronic_circuit/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "speed-module": {
+   "zh": "速度插件",
+   "source_title": "Speed module/zh",
+   "source_revision": 222246,
+   "source_timestamp": "2026-12-19T05:22:12Z",
+   "source_url": "https://wiki.factorio.com/Speed_module/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "processing-unit": {
+   "zh": "处理器",
+   "source_title": "Processing unit/zh",
+   "source_revision": 222221,
+   "source_timestamp": "2026-12-18T13:29:14Z",
+   "source_url": "https://wiki.factorio.com/Processing_unit/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "speed-module-2": {
+   "zh": "速度插件 2",
+   "source_title": "Speed module 2/zh",
+   "source_revision": 222253,
+   "source_timestamp": "2026-12-19T05:23:26Z",
+   "source_url": "https://wiki.factorio.com/Speed_module_2/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "speed-module-3": {
+   "zh": "速度插件 3",
+   "source_title": "Speed module 3/zh",
+   "source_revision": 222248,
+   "source_timestamp": "2026-12-19T05:22:33Z",
+   "source_url": "https://wiki.factorio.com/Speed_module_3/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "productivity-module": {
+   "zh": "产能插件",
+   "source_title": "Productivity module/zh",
+   "source_revision": 222262,
+   "source_timestamp": "2026-12-19T06:28:00Z",
+   "source_url": "https://wiki.factorio.com/Productivity_module/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "productivity-module-2": {
+   "zh": "产能插件 2",
+   "source_title": "Productivity module 2/zh",
+   "source_revision": 222261,
+   "source_timestamp": "2026-12-19T06:27:50Z",
+   "source_url": "https://wiki.factorio.com/Productivity_module_2/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "productivity-module-3": {
+   "zh": "产能插件 3",
+   "source_title": "Productivity module 3/zh",
+   "source_revision": 222256,
+   "source_timestamp": "2026-12-19T05:23:58Z",
+   "source_url": "https://wiki.factorio.com/Productivity_module_3/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "efficiency-module-2": {
+   "zh": "节能插件 2",
+   "source_title": "Efficiency module 2/zh",
+   "source_revision": 222295,
+   "source_timestamp": "2026-12-19T07:08:20Z",
+   "source_url": "https://wiki.factorio.com/Efficiency_module_2/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "efficiency-module-3": {
+   "zh": "节能插件 3",
+   "source_title": "Efficiency module 3/zh",
+   "source_revision": 222276,
+   "source_timestamp": "2026-12-19T06:30:38Z",
+   "source_url": "https://wiki.factorio.com/Efficiency_module_3/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "crude-oil": {
+   "zh": "原油",
+   "source_title": "Crude oil/zh",
+   "source_revision": 222252,
+   "source_timestamp": "2026-12-19T05:23:16Z",
+   "source_url": "https://wiki.factorio.com/Crude_oil/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "heavy-oil": {
+   "zh": "重油",
+   "source_title": "Heavy oil/zh",
+   "source_revision": 222285,
+   "source_timestamp": "2026-12-19T07:06:21Z",
+   "source_url": "https://wiki.factorio.com/Heavy_oil/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "light-oil": {
+   "zh": "轻油",
+   "source_title": "Light oil/zh",
+   "source_revision": 186724,
+   "source_timestamp": "2021-08-06T17:37:02Z",
+   "source_url": "https://wiki.factorio.com/Light_oil/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "coal": {
+   "zh": "煤矿",
+   "source_title": "Coal/zh",
+   "source_revision": 222245,
+   "source_timestamp": "2026-12-19T05:22:00Z",
+   "source_url": "https://wiki.factorio.com/Coal/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "sulfur": {
+   "zh": "硫磺",
+   "source_title": "Sulfur/zh",
+   "source_revision": 222266,
+   "source_timestamp": "2026-12-19T06:28:48Z",
+   "source_url": "https://wiki.factorio.com/Sulfur/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "sulfuric-acid": {
+   "zh": "硫酸",
+   "source_title": "Sulfuric acid/zh",
+   "source_revision": 222260,
+   "source_timestamp": "2026-12-19T05:24:45Z",
+   "source_url": "https://wiki.factorio.com/Sulfuric_acid/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "plastic-bar": {
+   "zh": "塑料",
+   "source_title": "Plastic bar/zh",
+   "source_revision": 222269,
+   "source_timestamp": "2026-12-19T06:29:20Z",
+   "source_url": "https://wiki.factorio.com/Plastic_bar/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "solid-fuel": {
+   "zh": "固体燃料",
+   "source_title": "Solid fuel/zh",
+   "source_revision": 222241,
+   "source_timestamp": "2026-12-19T05:21:14Z",
+   "source_url": "https://wiki.factorio.com/Solid_fuel/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "lubricant": {
+   "zh": "润滑油",
+   "source_title": "Lubricant/zh",
+   "source_revision": 222282,
+   "source_timestamp": "2026-12-19T07:05:49Z",
+   "source_url": "https://wiki.factorio.com/Lubricant/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "belt-immunity-equipment": {
+   "zh": "锚定模块",
+   "source_title": "Belt immunity equipment/zh",
+   "source_revision": 187067,
+   "source_timestamp": "2021-10-01T17:29:49Z",
+   "source_url": "https://wiki.factorio.com/Belt_immunity_equipment/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "battery": {
+   "zh": "电池",
+   "source_title": "Battery/zh",
+   "source_revision": 222242,
+   "source_timestamp": "2026-12-19T05:21:25Z",
+   "source_url": "https://wiki.factorio.com/Battery/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "electric-engine-unit": {
+   "zh": "电动机",
+   "source_title": "Electric engine unit/zh",
+   "source_revision": 222292,
+   "source_timestamp": "2026-12-19T07:07:40Z",
+   "source_url": "https://wiki.factorio.com/Electric_engine_unit/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "engine-unit": {
+   "zh": "内燃机",
+   "source_title": "Engine unit/zh",
+   "source_revision": 222289,
+   "source_timestamp": "2026-12-19T07:07:06Z",
+   "source_url": "https://wiki.factorio.com/Engine_unit/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "stone": {
+   "zh": "石矿",
+   "source_title": "Stone/zh",
+   "source_revision": 222228,
+   "source_timestamp": "2026-12-18T14:26:24Z",
+   "source_url": "https://wiki.factorio.com/Stone/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "boiler": {
+   "zh": "锅炉",
+   "source_title": "Boiler/zh",
+   "source_revision": 222267,
+   "source_timestamp": "2026-12-19T06:28:59Z",
+   "source_url": "https://wiki.factorio.com/Boiler/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "submachine-gun": {
+   "zh": "冲锋枪",
+   "source_title": "Submachine gun/zh",
+   "source_revision": 222270,
+   "source_timestamp": "2026-12-19T06:29:34Z",
+   "source_url": "https://wiki.factorio.com/Submachine_gun/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "light-armor": {
+   "zh": "轻型护甲",
+   "source_title": "Light armor/zh",
+   "source_revision": 222305,
+   "source_timestamp": "2026-12-19T08:35:00Z",
+   "source_url": "https://wiki.factorio.com/Light_armor/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "repair-pack": {
+   "zh": "修理包",
+   "source_title": "Repair pack/zh",
+   "source_revision": 222301,
+   "source_timestamp": "2026-12-19T08:34:20Z",
+   "source_url": "https://wiki.factorio.com/Repair_pack/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "automation-science-pack": {
+   "zh": "机自科技包",
+   "source_title": "Automation science pack/zh",
+   "source_revision": 222255,
+   "source_timestamp": "2026-12-19T05:23:46Z",
+   "source_url": "https://wiki.factorio.com/Automation_science_pack/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "logistic-science-pack": {
+   "zh": "物流科技包",
+   "source_title": "Logistic science pack/zh",
+   "source_revision": 222243,
+   "source_timestamp": "2026-12-19T05:21:36Z",
+   "source_url": "https://wiki.factorio.com/Logistic_science_pack/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "car": {
+   "zh": "汽车",
+   "source_title": "Car/zh",
+   "source_revision": 222219,
+   "source_timestamp": "2026-12-18T13:28:48Z",
+   "source_url": "https://wiki.factorio.com/Car/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "grenade": {
+   "zh": "手雷",
+   "source_title": "Grenade/zh",
+   "source_revision": 222280,
+   "source_timestamp": "2026-12-19T06:31:20Z",
+   "source_url": "https://wiki.factorio.com/Grenade/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "gate": {
+   "zh": "闸门",
+   "source_title": "Gate/zh",
+   "source_revision": 222265,
+   "source_timestamp": "2026-12-19T06:28:36Z",
+   "source_url": "https://wiki.factorio.com/Gate/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "heavy-armor": {
+   "zh": "重型护甲",
+   "source_title": "Heavy armor/zh",
+   "source_revision": 222303,
+   "source_timestamp": "2026-12-19T08:34:41Z",
+   "source_url": "https://wiki.factorio.com/Heavy_armor/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "iron-ore": {
+   "zh": "铁矿",
+   "source_title": "Iron ore/zh",
+   "source_revision": 222231,
+   "source_timestamp": "2026-12-18T14:27:06Z",
+   "source_url": "https://wiki.factorio.com/Iron_ore/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "locomotive": {
+   "zh": "内燃机车",
+   "source_title": "Locomotive/zh",
+   "source_revision": 222202,
+   "source_timestamp": "2026-12-18T12:06:38Z",
+   "source_url": "https://wiki.factorio.com/Locomotive/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "copper-ore": {
+   "zh": "铜矿",
+   "source_title": "Copper ore/zh",
+   "source_revision": 222217,
+   "source_timestamp": "2026-12-18T13:28:26Z",
+   "source_url": "https://wiki.factorio.com/Copper_ore/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "arithmetic-combinator": {
+   "zh": "算术运算器",
+   "source_title": "Arithmetic combinator/zh",
+   "source_revision": 222309,
+   "source_timestamp": "2026-12-19T08:35:49Z",
+   "source_url": "https://wiki.factorio.com/Arithmetic_combinator/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "decider-combinator": {
+   "zh": "判断运算器",
+   "source_title": "Decider combinator/zh",
+   "source_revision": 222250,
+   "source_timestamp": "2026-12-19T05:22:55Z",
+   "source_url": "https://wiki.factorio.com/Decider_combinator/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "constant-combinator": {
+   "zh": "常量运算器",
+   "source_title": "Constant combinator/zh",
+   "source_revision": 222257,
+   "source_timestamp": "2026-12-19T05:24:10Z",
+   "source_url": "https://wiki.factorio.com/Constant_combinator/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "selector-combinator": {
+   "zh": "选择运算器",
+   "source_title": "Selector combinator/zh",
+   "source_revision": 222300,
+   "source_timestamp": "2026-12-19T08:34:07Z",
+   "source_url": "https://wiki.factorio.com/Selector_combinator/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "slowdown-capsule": {
+   "zh": "减速胶囊",
+   "source_title": "Slowdown capsule/zh",
+   "source_revision": 222283,
+   "source_timestamp": "2026-12-19T07:05:59Z",
+   "source_url": "https://wiki.factorio.com/Slowdown_capsule/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "cluster-grenade": {
+   "zh": "集束手雷",
+   "source_title": "Cluster grenade/zh",
+   "source_revision": 222308,
+   "source_timestamp": "2026-12-19T08:35:36Z",
+   "source_url": "https://wiki.factorio.com/Cluster_grenade/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "rocket": {
+   "zh": "火箭弹",
+   "source_title": "Rocket/zh",
+   "source_revision": 222284,
+   "source_timestamp": "2026-12-19T07:06:11Z",
+   "source_url": "https://wiki.factorio.com/Rocket/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "explosive-rocket": {
+   "zh": "爆破火箭弹",
+   "source_title": "Explosive rocket/zh",
+   "source_revision": 222273,
+   "source_timestamp": "2026-12-19T06:30:07Z",
+   "source_url": "https://wiki.factorio.com/Explosive_rocket/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "atomic-bomb": {
+   "zh": "原子弹",
+   "source_title": "Atomic bomb/zh",
+   "source_revision": 222244,
+   "source_timestamp": "2026-12-19T05:21:47Z",
+   "source_url": "https://wiki.factorio.com/Atomic_bomb/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "tank": {
+   "zh": "坦克",
+   "source_title": "Tank/zh",
+   "source_revision": 222204,
+   "source_timestamp": "2026-12-18T12:07:04Z",
+   "source_url": "https://wiki.factorio.com/Tank/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "spidertron": {
+   "zh": "蜘蛛机甲",
+   "source_title": "Spidertron/zh",
+   "source_revision": 186904,
+   "source_timestamp": "2021-09-11T15:06:48Z",
+   "source_url": "https://wiki.factorio.com/Spidertron/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "modular-armor": {
+   "zh": "模块装甲",
+   "source_title": "Modular armor/zh",
+   "source_revision": 222275,
+   "source_timestamp": "2026-12-19T06:30:28Z",
+   "source_url": "https://wiki.factorio.com/Modular_armor/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "power-armor": {
+   "zh": "能量装甲",
+   "source_title": "Power armor/zh",
+   "source_revision": 222264,
+   "source_timestamp": "2026-12-19T06:28:24Z",
+   "source_url": "https://wiki.factorio.com/Power_armor/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "flamethrower": {
+   "zh": "火焰喷射器",
+   "source_title": "Flamethrower/zh",
+   "source_revision": 222272,
+   "source_timestamp": "2026-12-19T06:29:53Z",
+   "source_url": "https://wiki.factorio.com/Flamethrower/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "land-mine": {
+   "zh": "地雷",
+   "source_title": "Land mine/zh",
+   "source_revision": 222216,
+   "source_timestamp": "2026-12-18T13:28:16Z",
+   "source_url": "https://wiki.factorio.com/Land_mine/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "chemical-science-pack": {
+   "zh": "化工科技包",
+   "source_title": "Chemical science pack/zh",
+   "source_revision": 222220,
+   "source_timestamp": "2026-12-18T13:29:01Z",
+   "source_url": "https://wiki.factorio.com/Chemical_science_pack/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "production-science-pack": {
+   "zh": "生产科技包",
+   "source_title": "Production science pack/zh",
+   "source_revision": 222298,
+   "source_timestamp": "2026-12-19T07:08:53Z",
+   "source_url": "https://wiki.factorio.com/Production_science_pack/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "flying-robot-frame": {
+   "zh": "机器人构架",
+   "source_title": "Flying robot frame/zh",
+   "source_revision": 222293,
+   "source_timestamp": "2026-12-19T07:07:53Z",
+   "source_url": "https://wiki.factorio.com/Flying_robot_frame/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "utility-science-pack": {
+   "zh": "效能科技包",
+   "source_title": "Utility science pack/zh",
+   "source_revision": 222286,
+   "source_timestamp": "2026-12-19T07:06:33Z",
+   "source_url": "https://wiki.factorio.com/Utility_science_pack/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "construction-robot": {
+   "zh": "建设机器人",
+   "source_title": "Construction robot/zh",
+   "source_revision": 222230,
+   "source_timestamp": "2026-12-18T14:26:55Z",
+   "source_url": "https://wiki.factorio.com/Construction_robot/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "active-provider-chest": {
+   "zh": "主动供货箱",
+   "source_title": "Active provider chest/zh",
+   "source_revision": 222259,
+   "source_timestamp": "2026-12-19T05:24:33Z",
+   "source_url": "https://wiki.factorio.com/Active_provider_chest/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "storage-chest": {
+   "zh": "被动存货箱",
+   "source_title": "Storage chest/zh",
+   "source_revision": 222247,
+   "source_timestamp": "2026-12-19T05:22:23Z",
+   "source_url": "https://wiki.factorio.com/Storage_chest/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "buffer-chest": {
+   "zh": "主动存货箱",
+   "source_title": "Buffer chest/zh",
+   "source_revision": 222307,
+   "source_timestamp": "2026-12-19T08:35:25Z",
+   "source_url": "https://wiki.factorio.com/Buffer_chest/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "requester-chest": {
+   "zh": "优先集货箱",
+   "source_title": "Requester chest/zh",
+   "source_revision": 222249,
+   "source_timestamp": "2026-12-19T05:22:43Z",
+   "source_url": "https://wiki.factorio.com/Requester_chest/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "rocket-silo": {
+   "zh": "火箭发射井",
+   "source_title": "Rocket silo/zh",
+   "source_revision": 222215,
+   "source_timestamp": "2026-12-18T13:28:03Z",
+   "source_url": "https://wiki.factorio.com/Rocket_silo/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "beacon": {
+   "zh": "插件效果分享塔",
+   "source_title": "Beacon/zh",
+   "source_revision": 222384,
+   "source_timestamp": "2026-12-23T12:05:58Z",
+   "source_url": "https://wiki.factorio.com/Beacon/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "rocket-fuel": {
+   "zh": "火箭燃料",
+   "source_title": "Rocket fuel/zh",
+   "source_revision": 222234,
+   "source_timestamp": "2026-12-18T14:27:45Z",
+   "source_url": "https://wiki.factorio.com/Rocket_fuel/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  },
+  "heat-pipe": {
+   "zh": "热管",
+   "source_title": "Heat pipe/zh",
+   "source_revision": 222222,
+   "source_timestamp": "2026-12-18T13:29:29Z",
+   "source_url": "https://wiki.factorio.com/Heat_pipe/zh",
+   "source_kind": "official-wiki-zh",
+   "official_wiki_verified_translation": true
+  }
+ }
+}

@@ -1,0 +1,7743 @@
+{
+ "key": "endfield",
+ "title": "终末地 Endfield",
+ "title_en": "Arknights: Endfield",
+ "features": {
+  "construction": false,
+  "power": true,
+  "map": false,
+  "rate_unit": "每分"
+ },
+ "data_version": "1.7",
+ "notes": [
+  "非官方同人配平数据：源 rmxlinux/EndfieldData 的 1.7 版本 TableCfg 解包，经 OoWJZZoO/endfield-recipes 整理（快照 2026-11-27T00:00:00.000Z，data/_dl/endfield_recipes.json sha256 90ed9157…）",
+  "原始 400 条配方中保留 367 条常驻物品配方；跳过活动限时 21 条、无物品产出的纯发电配方 12 条、无效 0 条",
+  "速率 = 单次投入/产出 × 60 / craftingTime（每分钟）；建筑耗电取设施的 powerConsumption 并记为负值；未建模的建筑造价、科技解锁、气体环境与副产物供给抵扣暂未加入",
+  "配方与物品名称版权归鹰角网络/GRYPHLINE 等权利人，仅用于非官方离线同人工具；来源与许可详见 DISCLAIMER.md 与 docs/ENDfield_DATA.md"
+ ],
+ "items": {
+  "item_Ingredient_flour_1": {
+   "zh": "面粉",
+   "en": "Flour",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_Ingredient_oil_1": {
+   "zh": "菜籽油",
+   "en": "Seed Oil",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_Ingredient_paprika_1": {
+   "zh": "辣椒粉",
+   "en": "Ground Pepper",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_Ingredient_starch_1": {
+   "zh": "淀粉",
+   "en": "Starch",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_Ingredient_sugar_1": {
+   "zh": "砂糖",
+   "en": "Sugar",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_activity_copper_poly": {
+   "zh": "实验息壤铜锭",
+   "en": "Proto Xiran-Cuprium",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_activity_copper_poly_cmpt": {
+   "zh": "实验息壤铜零件",
+   "en": "Proto Xiran-Cuprium Part",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_activity_copper_poly_gas": {
+   "zh": "实验息壤铜气",
+   "en": "Proto Xiran-Cuprium Gas",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_activity_copper_poly_tool": {
+   "zh": "实验息壤铜骨骼",
+   "en": "Proto Xiran-Cuprium Frame",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_activity_copper_xiranite_tool": {
+   "zh": "实验铜骨骼",
+   "en": "Proto Cuprium Frame",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_activity_xiranite_bottle": {
+   "zh": "实验息壤瓶",
+   "en": "Experimental Xiranite Bottle",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_activity_xiranite_box": {
+   "zh": "实验龙泡泡外壳",
+   "en": "Proto Chubby Lung Shell",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_activity_xiranite_cmpt": {
+   "zh": "实验息壤零件",
+   "en": "Experimental Xiranite Part",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_activity_xiranite_enr_bottle": {
+   "zh": "实验重息壤瓶",
+   "en": "Experimental Heavy Xiranite Bottle",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_activity_xiranite_enr_box": {
+   "zh": "实验龙泡泡重壳",
+   "en": "Proto Chubby Lung Heavy Shell",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_activity_xiranite_enr_cmpt": {
+   "zh": "实验重息壤零件",
+   "en": "Experimental Heavy Xiranite Part",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_activity_xiranite_enr_hulu": {
+   "zh": "息壤玉葫芦",
+   "en": "Xiranite Jade Gourd",
+   "endfield_category": "industrial_product",
+   "tier": 5,
+   "is_base_resource": false
+  },
+  "item_activity_xiranite_enr_lung": {
+   "zh": "重息壤龙泡泡",
+   "en": "Heavy Xiranite Chubby Lung",
+   "endfield_category": "industrial_product",
+   "tier": 5,
+   "is_base_resource": false
+  },
+  "item_activity_xiranite_enr_nugget": {
+   "zh": "实验重息壤块",
+   "en": "Proto Heavy Xiranite",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_activity_xiranite_enr_tool": {
+   "zh": "实验玉铜发散器",
+   "en": "Experimental Xiran-Hue Atomizer",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_activity_xiranite_hulu": {
+   "zh": "息壤葫芦",
+   "en": "Xiranite Gourd",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_activity_xiranite_lung": {
+   "zh": "息壤龙泡泡",
+   "en": "Xiranite Chubby Lung",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_activity_xiranite_nugget": {
+   "zh": "实验息壤块",
+   "en": "Proto Xiranite",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_bottled_food_1": {
+   "zh": "柑实罐头",
+   "en": "Canned Citrome [C]",
+   "endfield_category": "consumable_item",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_bottled_food_2": {
+   "zh": "优质柑实罐头",
+   "en": "Canned Citrome [B]",
+   "endfield_category": "consumable_item",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_bottled_food_3": {
+   "zh": "精选柑实罐头",
+   "en": "Canned Citrome [A]",
+   "endfield_category": "consumable_item",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_bottled_food_4": {
+   "zh": "锦草软饮",
+   "en": "Jincao Drink",
+   "endfield_category": "consumable_item",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_bottled_food_5": {
+   "zh": "优质锦草软饮",
+   "en": "Jincao Tea",
+   "endfield_category": "consumable_item",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_bottled_rec_hp_1": {
+   "zh": "荞愈胶囊",
+   "en": "Buck Capsule [C]",
+   "endfield_category": "consumable_item",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_bottled_rec_hp_2": {
+   "zh": "优质荞愈胶囊",
+   "en": "Buck Capsule [B]",
+   "endfield_category": "consumable_item",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_bottled_rec_hp_3": {
+   "zh": "精选荞愈胶囊",
+   "en": "Buck Capsule [A]",
+   "endfield_category": "consumable_item",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_bottled_rec_hp_4": {
+   "zh": "芽针针剂",
+   "en": "Yazhen Syringe [C]",
+   "endfield_category": "consumable_item",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_bottled_rec_hp_5": {
+   "zh": "优质芽针针剂",
+   "en": "Yazhen Syringe [A]",
+   "endfield_category": "consumable_item",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_byproduct_bean_1": {
+   "zh": "球豆壳",
+   "en": "Ballpea Pod",
+   "endfield_category": "natural_resource",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_byproduct_bean_moss_1": {
+   "zh": "球豆壳粉末",
+   "en": "Ballpea Pod Powder",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_byproduct_potato_1": {
+   "zh": "平薯叶",
+   "en": "Pingtuber Leaf",
+   "endfield_category": "natural_resource",
+   "tier": 1,
+   "is_base_resource": false
+  },
+  "item_byproduct_potato_moss_1": {
+   "zh": "平薯叶粉末",
+   "en": "Pingtuber Leaf Powder",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_carbon_enr": {
+   "zh": "稳定碳块",
+   "en": "Stabilized Carbon",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_carbon_enr_powder": {
+   "zh": "致密碳粉末",
+   "en": "Dense Carbon Powder",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_carbon_mtl": {
+   "zh": "碳块",
+   "en": "Carbon",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_carbon_powder": {
+   "zh": "碳粉末",
+   "en": "Carbon Powder",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_copper_bottle": {
+   "zh": "赤铜瓶",
+   "en": "Cuprium Bottle",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_copper_bright": {
+   "zh": "辉铜",
+   "en": "Lucidolite",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_copper_bright_cmpt": {
+   "zh": "辉铜零件",
+   "en": "Lucidolite Part",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_copper_bright_cube": {
+   "zh": "辉铜能量块",
+   "en": "Lucidolite Energy Brick",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_copper_cmpt": {
+   "zh": "赤铜零件",
+   "en": "Cuprium Part",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_copper_enr": {
+   "zh": "赫铜块",
+   "en": "Hetonite",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_copper_enr2": {
+   "zh": "灼铜块",
+   "en": "Pyrrolite",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_copper_enr2_cmpt": {
+   "zh": "灼铜零件",
+   "en": "Pyrrolite Part",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_copper_enr_bottle": {
+   "zh": "赫铜瓶",
+   "en": "Hetonite Bottle",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_copper_enr_cmpt": {
+   "zh": "赫铜零件",
+   "en": "Hetonite Part",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_copper_enr_heng": {
+   "zh": "衡铜",
+   "en": "Equprium",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_copper_hui": {
+   "zh": "晦状赤铜",
+   "en": "T-Cuprium",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_copper_hui_cmpt": {
+   "zh": "晦状赤铜零件",
+   "en": "T-Cuprium Part",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_copper_jar": {
+   "zh": "赤铜耐压罐",
+   "en": "Cuprium Canister",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_copper_ming": {
+   "zh": "明状赤铜",
+   "en": "L-Cuprium",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_copper_ming_cmpt": {
+   "zh": "明状赤铜零件",
+   "en": "L-Cuprium Part",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_copper_nugget": {
+   "zh": "赤铜块",
+   "en": "Cuprium",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_copper_ore": {
+   "zh": "赤铜矿",
+   "en": "Cuprium Ore",
+   "endfield_category": "natural_resource",
+   "tier": 1,
+   "is_base_resource": true
+  },
+  "item_copper_powder": {
+   "zh": "赤铜粉末",
+   "en": "Cuprium Powder",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_copper_xiranite_hui": {
+   "zh": "铜封重装组件",
+   "en": "CuPKG Heavy IC",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_copper_xiranite_ming": {
+   "zh": "铜封明壤元件",
+   "en": "CuPKG Luminarite Component",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_corp_bean_1": {
+   "zh": "球豆",
+   "en": "Ballpea",
+   "endfield_category": "natural_resource",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_corp_bean_seed_1": {
+   "zh": "球豆种子",
+   "en": "Ballpea Seeds",
+   "endfield_category": "natural_resource",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_corp_cabbage_1": {
+   "zh": "青菜",
+   "en": "Cabbage",
+   "endfield_category": "natural_resource",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_corp_cabbage_seed_1": {
+   "zh": "青菜种子",
+   "en": "Cabbage Seeds",
+   "endfield_category": "natural_resource",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_corp_canolaflower_1": {
+   "zh": "籽油花",
+   "en": "Oilseed Bloom",
+   "endfield_category": "natural_resource",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_corp_canolaflower_seed_1": {
+   "zh": "籽油花种子",
+   "en": "Oilseeds",
+   "endfield_category": "natural_resource",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_corp_mushroom_1": {
+   "zh": "多味菇",
+   "en": "Relishroom",
+   "endfield_category": "natural_resource",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_corp_mushroom_seed_1": {
+   "zh": "多味菇孢子",
+   "en": "Relishroom Spores",
+   "endfield_category": "natural_resource",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_corp_potato_1": {
+   "zh": "平薯",
+   "en": "Pingtuber",
+   "endfield_category": "natural_resource",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_corp_potato_seed_1": {
+   "zh": "平薯块茎",
+   "en": "Pingtuber Cutting",
+   "endfield_category": "natural_resource",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_corp_strawberry_1": {
+   "zh": "青叶莓",
+   "en": "Sourberry",
+   "endfield_category": "natural_resource",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_corp_strawberry_seed_1": {
+   "zh": "青叶莓种子",
+   "en": "Sourberry Seeds",
+   "endfield_category": "natural_resource",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_corp_sugarcane_1": {
+   "zh": "脆蔗",
+   "en": "Crunchcane",
+   "endfield_category": "natural_resource",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_corp_sugarcane_seed_1": {
+   "zh": "脆蔗种子",
+   "en": "Crunchcane Cutting",
+   "endfield_category": "natural_resource",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_corp_tomato_1": {
+   "zh": "茄果",
+   "en": "Matoberry",
+   "endfield_category": "natural_resource",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_corp_tomato_seed_1": {
+   "zh": "茄果种子",
+   "en": "Matoberry Seeds",
+   "endfield_category": "natural_resource",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_corp_whitegourd_1": {
+   "zh": "白瓜",
+   "en": "Whitemelon",
+   "endfield_category": "natural_resource",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_corp_whitegourd_seed_1": {
+   "zh": "白瓜种子",
+   "en": "Whitemelon Seeds",
+   "endfield_category": "natural_resource",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_crystal_enr": {
+   "zh": "密制晶体",
+   "en": "Packed Origocrust",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_crystal_enr_powder": {
+   "zh": "致密晶体粉末",
+   "en": "Dense Origocrust Powder",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_crystal_powder": {
+   "zh": "晶体外壳粉末",
+   "en": "Origocrust Powder",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_crystal_shell": {
+   "zh": "晶体外壳",
+   "en": "Origocrust",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_equip_script_1": {
+   "zh": "紫晶装备原件",
+   "en": "Amethyst Component",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_equip_script_2": {
+   "zh": "蓝铁装备原件",
+   "en": "Ferrium Component",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_equip_script_3": {
+   "zh": "高晶装备原件",
+   "en": "Cryston Component",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_equip_script_4": {
+   "zh": "息壤装备原件",
+   "en": "Xiranite Component",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_equip_script_4_1": {
+   "zh": "赤铜装备原件",
+   "en": "Cuprium Component",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_equip_script_4_2": {
+   "zh": "赫铜装备原件",
+   "en": "Hetonite Component",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_equip_script_4_3": {
+   "zh": "灼铜装备原件",
+   "en": "Pyrrolite Component",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_fbottle_copper_acid": {
+   "zh": "赤铜瓶（沉积酸）",
+   "en": "Cuprium Bottle (Precipitation Acid)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_copper_copper": {
+   "zh": "赤铜瓶（赤铜溶液）",
+   "en": "Cuprium Bottle (Cuprium Solution)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_copper_copper_enr": {
+   "zh": "赤铜瓶（赫铜溶液）",
+   "en": "Cuprium Bottle (Hetonite Solution)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_copper_grass_1": {
+   "zh": "赤铜瓶（锦草溶液）",
+   "en": "Cuprium Bottle (Jincao Solution)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_copper_grass_2": {
+   "zh": "赤铜瓶（芽针溶液）",
+   "en": "Cuprium Bottle (Yazhen Solution)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_copper_sewage": {
+   "zh": "赤铜瓶（污水）",
+   "en": "Cuprium Bottle (Sewage)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_copper_water": {
+   "zh": "赤铜瓶（清水）",
+   "en": "Cuprium Bottle (Clean Water)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_copper_xiranite": {
+   "zh": "赤铜瓶（液化息壤）",
+   "en": "Cuprium Bottle (Liquid Xiranite)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_copper_xiranite_enr": {
+   "zh": "赤铜瓶（液化重息壤）",
+   "en": "Cuprium Bottle (Liquid Heavy Xiranite)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_copper_xiranite_lowpoly": {
+   "zh": "赤铜瓶（惰性壤晶废液）",
+   "en": "Cuprium Bottle (Inert Xircon Effluent)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_copper_xiranite_poly": {
+   "zh": "赤铜瓶（壤晶废液）",
+   "en": "Cuprium Bottle (Xircon Effluent)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_copperenr_acid": {
+   "zh": "赫铜瓶（沉积酸）",
+   "en": "Hetonite Bottle (Precipitation Acid)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_copperenr_copper": {
+   "zh": "赫铜瓶（赤铜溶液）",
+   "en": "Hetonite Bottle (Cuprium Solution)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_copperenr_copper_enr": {
+   "zh": "赫铜瓶（赫铜溶液）",
+   "en": "Hetonite Bottle (Hetonite Solution)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_copperenr_grass_1": {
+   "zh": "赫铜瓶（锦草溶液）",
+   "en": "Hetonite Bottle (Jincao Solution)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_copperenr_grass_2": {
+   "zh": "赫铜瓶（芽针溶液）",
+   "en": "Hetonite Bottle (Yazhen Solution)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_copperenr_sewage": {
+   "zh": "赫铜瓶（污水）",
+   "en": "Hetonite Bottle (Sewage)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_copperenr_water": {
+   "zh": "赫铜瓶（清水）",
+   "en": "Hetonite Bottle (Clean Water)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_copperenr_xiranite": {
+   "zh": "赫铜瓶（液化息壤）",
+   "en": "Hetonite Bottle (Liquid Xiranite)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_copperenr_xiranite_enr": {
+   "zh": "赫铜瓶（液化重息壤）",
+   "en": "Hetonite Bottle (Liquid Heavy Xiranite)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_copperenr_xiranite_lowpoly": {
+   "zh": "赫铜瓶（惰性壤晶废液）",
+   "en": "Hetonite Bottle (Inert Xircon Effluent)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_copperenr_xiranite_poly": {
+   "zh": "赫铜瓶（壤晶废液）",
+   "en": "Hetonite Bottle (Xircon Effluent)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_glass_acid": {
+   "zh": "紫晶质瓶（沉积酸）",
+   "en": "Amethyst Bottle (Precipitation Acid)",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_fbottle_glass_copper": {
+   "zh": "紫晶质瓶（赤铜溶液）",
+   "en": "Amethyst Bottle (Cuprium Solution)",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_fbottle_glass_copper_enr": {
+   "zh": "紫晶质瓶（赫铜溶液）",
+   "en": "Amethyst Bottle (Hetonite Solution)",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_fbottle_glass_grass_1": {
+   "zh": "紫晶质瓶（锦草溶液）",
+   "en": "Amethyst Bottle (Jincao Solution)",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_fbottle_glass_grass_2": {
+   "zh": "紫晶质瓶（芽针溶液）",
+   "en": "Amethyst Bottle (Yazhen Solution)",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_fbottle_glass_sewage": {
+   "zh": "紫晶质瓶（污水）",
+   "en": "Amethyst Bottle (Sewage)",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_fbottle_glass_water": {
+   "zh": "紫晶质瓶（清水）",
+   "en": "Amethyst Bottle (Clean Water)",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_fbottle_glass_xiranite": {
+   "zh": "紫晶质瓶（液化息壤）",
+   "en": "Amethyst Bottle (Liquid Xiranite)",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_fbottle_glass_xiranite_enr": {
+   "zh": "紫晶质瓶（液化重息壤）",
+   "en": "Amethyst Bottle (Liquid Heavy Xiranite)",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_fbottle_glass_xiranite_lowpoly": {
+   "zh": "紫晶质瓶（惰性壤晶废液）",
+   "en": "Amethyst Bottle (Inert Xircon Effluent)",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_fbottle_glass_xiranite_poly": {
+   "zh": "紫晶质瓶（壤晶废液）",
+   "en": "Amethyst Bottle (Xircon Effluent)",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_fbottle_glassenr_acid": {
+   "zh": "高晶质瓶（沉积酸）",
+   "en": "Cryston Bottle (Precipitation Acid)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_glassenr_copper": {
+   "zh": "高晶质瓶（赤铜溶液）",
+   "en": "Cryston Bottle (Cuprium Solution)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_glassenr_copper_enr": {
+   "zh": "高晶质瓶（赫铜溶液）",
+   "en": "Cryston Bottle (Hetonite Solution)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_glassenr_grass_1": {
+   "zh": "高晶质瓶（锦草溶液）",
+   "en": "Cryston Bottle (Jincao Solution)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_glassenr_grass_2": {
+   "zh": "高晶质瓶（芽针溶液）",
+   "en": "Cryston Bottle (Yazhen Solution)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_glassenr_sewage": {
+   "zh": "高晶质瓶（污水）",
+   "en": "Cryston Bottle (Sewage)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_glassenr_water": {
+   "zh": "高晶质瓶（清水）",
+   "en": "Cryston Bottle (Clean Water)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_glassenr_xiranite": {
+   "zh": "高晶质瓶（液化息壤）",
+   "en": "Cryston Bottle (Liquid Xiranite)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_glassenr_xiranite_enr": {
+   "zh": "高晶质瓶（液化重息壤）",
+   "en": "Cryston Bottle (Liquid Heavy Xiranite)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_glassenr_xiranite_lowpoly": {
+   "zh": "高晶质瓶（惰性壤晶废液）",
+   "en": "Cryston Bottle (Inert Xircon Effluent)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_glassenr_xiranite_poly": {
+   "zh": "高晶质瓶（壤晶废液）",
+   "en": "Cryston Bottle (Xircon Effluent)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_iron_acid": {
+   "zh": "蓝铁瓶（沉积酸）",
+   "en": "Ferrium Bottle (Precipitation Acid)",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_fbottle_iron_copper": {
+   "zh": "蓝铁瓶（赤铜溶液）",
+   "en": "Ferrium Bottle (Cuprium Solution)",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_fbottle_iron_copper_enr": {
+   "zh": "蓝铁瓶（赫铜溶液）",
+   "en": "Ferrium Bottle (Hetonite Solution)",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_fbottle_iron_grass_1": {
+   "zh": "蓝铁瓶（锦草溶液）",
+   "en": "Ferrium Bottle (Jincao Solution)",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_fbottle_iron_grass_2": {
+   "zh": "蓝铁瓶（芽针溶液）",
+   "en": "Ferrium Bottle (Yazhen Solution)",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_fbottle_iron_sewage": {
+   "zh": "蓝铁瓶（污水）",
+   "en": "Ferrium Bottle (Sewage)",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_fbottle_iron_water": {
+   "zh": "蓝铁瓶（清水）",
+   "en": "Ferrium Bottle (Clean Water)",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_fbottle_iron_xiranite": {
+   "zh": "蓝铁瓶（液化息壤）",
+   "en": "Ferrium Bottle (Liquid Xiranite)",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_fbottle_iron_xiranite_enr": {
+   "zh": "蓝铁瓶（液化重息壤）",
+   "en": "Ferrium Bottle (Liquid Heavy Xiranite)",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_fbottle_iron_xiranite_lowpoly": {
+   "zh": "蓝铁瓶（惰性壤晶废液）",
+   "en": "Ferrium Bottle (Inert Xircon Effluent)",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_fbottle_iron_xiranite_poly": {
+   "zh": "蓝铁瓶（壤晶废液）",
+   "en": "Ferrium Bottle (Xircon Effluent)",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_fbottle_ironenr_acid": {
+   "zh": "钢质瓶（沉积酸）",
+   "en": "Steel Bottle (Precipitation Acid)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_ironenr_copper": {
+   "zh": "钢质瓶（赤铜溶液）",
+   "en": "Steel Bottle (Cuprium Solution)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_ironenr_copper_enr": {
+   "zh": "钢质瓶（赫铜溶液）",
+   "en": "Steel Bottle (Hetonite Solution)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_ironenr_grass_1": {
+   "zh": "钢质瓶（锦草溶液）",
+   "en": "Steel Bottle (Jincao Solution)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_ironenr_grass_2": {
+   "zh": "钢质瓶（芽针溶液）",
+   "en": "Steel Bottle (Yazhen Solution)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_ironenr_sewage": {
+   "zh": "钢质瓶（污水）",
+   "en": "Steel Bottle (Sewage)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_ironenr_water": {
+   "zh": "钢质瓶（清水）",
+   "en": "Steel Bottle (Clean Water)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_ironenr_xiranite": {
+   "zh": "钢质瓶（液化息壤）",
+   "en": "Steel Bottle (Liquid Xiranite)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_ironenr_xiranite_enr": {
+   "zh": "钢质瓶（液化重息壤）",
+   "en": "Steel Bottle (Liquid Heavy Xiranite)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_ironenr_xiranite_lowpoly": {
+   "zh": "钢质瓶（惰性壤晶废液）",
+   "en": "Steel Bottle (Inert Xircon Effluent)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_ironenr_xiranite_poly": {
+   "zh": "钢质瓶（壤晶废液）",
+   "en": "Steel Bottle (Xircon Effluent)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_fbottle_xiranenr_grass_2": {
+   "zh": "实验重息壤瓶（芽针溶液）",
+   "en": "Experimental Heavy Xiranite Bottle (Yazhen Solution)",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_filter_core": {
+   "zh": "分离芯",
+   "en": "Separator Core",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_gas_acid": {
+   "zh": "酸气",
+   "en": "Acridgen",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_gas_copper": {
+   "zh": "气态赤铜",
+   "en": "Cuprium Gas",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_gas_copper_bright_clear": {
+   "zh": "清型辉铜气",
+   "en": "Clean Lucidolite Gas",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_gas_copper_bright_turbid": {
+   "zh": "浊型辉铜气",
+   "en": "Turbid Lucidolite Gas",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_gas_copper_enr": {
+   "zh": "气态赫铜",
+   "en": "Hetonite Gas",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_gas_copper_enr2": {
+   "zh": "气态灼铜",
+   "en": "Pyrrolite Gas",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_gas_copper_enr_heng": {
+   "zh": "气态衡铜",
+   "en": "Equprium Gas",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_gas_inert": {
+   "zh": "惰气",
+   "en": "Inergen",
+   "endfield_category": "natural_resource",
+   "tier": 1,
+   "is_base_resource": true
+  },
+  "item_gas_water": {
+   "zh": "水蒸气",
+   "en": "Aquagen",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_gas_xiranite": {
+   "zh": "息壤气",
+   "en": "Xiragen",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_gas_xiranite_enr": {
+   "zh": "重息壤气",
+   "en": "Heavy Xiragen",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_gas_xiranite_enr_heng": {
+   "zh": "气态衡息壤",
+   "en": "Equiragen",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_gasjar_copper_gas_acid": {
+   "zh": "赤铜耐压罐（酸气）",
+   "en": "Cuprium Canister (Acridgen)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_gasjar_copper_gas_copper": {
+   "zh": "赤铜耐压罐（气态赤铜）",
+   "en": "Cuprium Canister (Cuprium Gas)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_gasjar_copper_gas_copper_bright_clear": {
+   "zh": "赤铜耐压罐（清型辉铜气）",
+   "en": "Cuprium Canister (Clean Lucidolite Gas)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_gasjar_copper_gas_copper_bright_turbid": {
+   "zh": "赤铜耐压罐（浊型辉铜气）",
+   "en": "Cuprium Canister (Turbid Lucidolite Gas)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_gasjar_copper_gas_copper_enr": {
+   "zh": "赤铜耐压罐（气态赫铜）",
+   "en": "Cuprium Canister (Hetonite Gas)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_gasjar_copper_gas_copper_enr2": {
+   "zh": "赤铜耐压罐（气态灼铜）",
+   "en": "Cuprium Canister (Pyrrolite Gas)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_gasjar_copper_gas_copper_enr_heng": {
+   "zh": "赤铜耐压罐（气态衡铜）",
+   "en": "Cuprium Canister (Equprium Gas)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_gasjar_copper_gas_inert": {
+   "zh": "赤铜耐压罐（惰气）",
+   "en": "Cuprium Canister (Inergen)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_gasjar_copper_gas_water": {
+   "zh": "赤铜耐压罐（水蒸气）",
+   "en": "Cuprium Canister (Aquagen)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_gasjar_copper_gas_xiranite": {
+   "zh": "赤铜耐压罐（息壤气）",
+   "en": "Cuprium Canister (Xiragen)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_gasjar_copper_gas_xiranite_enr": {
+   "zh": "赤铜耐压罐（重息壤气）",
+   "en": "Cuprium Canister (Heavy Xiragen)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_gasjar_copper_gas_xiranite_enr_heng": {
+   "zh": "赤铜耐压罐（气态衡息壤）",
+   "en": "Cuprium Canister (Equiragen)",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_glass_bottle": {
+   "zh": "紫晶质瓶",
+   "en": "Amethyst Bottle",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_glass_cmpt": {
+   "zh": "紫晶零件",
+   "en": "Amethyst Part",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_glass_enr_bottle": {
+   "zh": "高晶质瓶",
+   "en": "Cryston Bottle",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_glass_enr_cmpt": {
+   "zh": "高晶零件",
+   "en": "Cryston Part",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_inn_drink_10": {
+   "zh": "瓶装霞莓饮",
+   "en": "Bottled Duskberry Juice",
+   "endfield_category": "consumable_item",
+   "tier": 5,
+   "is_base_resource": false
+  },
+  "item_inn_drink_2": {
+   "zh": "瓶装兽奶",
+   "en": "Bottled Milk",
+   "endfield_category": "consumable_item",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_inn_drink_4": {
+   "zh": "瓶装脆蔗汁",
+   "en": "Bottled Canejuice",
+   "endfield_category": "consumable_item",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_inn_drink_7": {
+   "zh": "瓶装优质兽奶",
+   "en": "Bottled Milk [A]",
+   "endfield_category": "consumable_item",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_iron_bottle": {
+   "zh": "蓝铁瓶",
+   "en": "Ferrium Bottle",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_iron_cmpt": {
+   "zh": "铁制零件",
+   "en": "Ferrium Part",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_iron_enr": {
+   "zh": "钢块",
+   "en": "Steel",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_iron_enr_bottle": {
+   "zh": "钢质瓶",
+   "en": "Steel Bottle",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_iron_enr_cmpt": {
+   "zh": "钢制零件",
+   "en": "Steel Part",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_iron_enr_powder": {
+   "zh": "致密蓝铁粉末",
+   "en": "Dense Ferrium Powder",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_iron_nugget": {
+   "zh": "蓝铁块",
+   "en": "Ferrium",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_iron_ore": {
+   "zh": "蓝铁矿",
+   "en": "Ferrium Ore",
+   "endfield_category": "natural_resource",
+   "tier": 1,
+   "is_base_resource": true
+  },
+  "item_iron_powder": {
+   "zh": "蓝铁粉末",
+   "en": "Ferrium Powder",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_liquid_acid": {
+   "zh": "沉积酸",
+   "en": "Precipitation Acid",
+   "endfield_category": "natural_resource",
+   "tier": 1,
+   "is_base_resource": true
+  },
+  "item_liquid_copper": {
+   "zh": "赤铜溶液",
+   "en": "Cuprium Solution",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_liquid_copper_enr": {
+   "zh": "赫铜溶液",
+   "en": "Hetonite Solution",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_liquid_plant_grass_1": {
+   "zh": "锦草溶液",
+   "en": "Jincao Solution",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_liquid_plant_grass_2": {
+   "zh": "芽针溶液",
+   "en": "Yazhen Solution",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_liquid_sewage": {
+   "zh": "污水",
+   "en": "Sewage",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_liquid_water": {
+   "zh": "清水",
+   "en": "Clean Water",
+   "endfield_category": "natural_resource",
+   "tier": 1,
+   "is_base_resource": true
+  },
+  "item_liquid_xiranite": {
+   "zh": "液化息壤",
+   "en": "Liquid Xiranite",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_liquid_xiranite_enr": {
+   "zh": "液化重息壤",
+   "en": "Liquid Heavy Xiranite",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_liquid_xiranite_lowpoly": {
+   "zh": "惰性壤晶废液",
+   "en": "Inert Xircon Effluent",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_liquid_xiranite_poly": {
+   "zh": "壤晶废液",
+   "en": "Xircon Effluent",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_muck_feces_1": {
+   "zh": "驮兽粪便",
+   "en": "Burdo-Muck",
+   "endfield_category": "collection_material",
+   "tier": 1,
+   "is_base_resource": false
+  },
+  "item_muck_xiranite_1": {
+   "zh": "膨地啪",
+   "en": "Bumper-Rich",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_originium_enr_powder": {
+   "zh": "致密源石粉末",
+   "en": "Dense Originium Powder",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_originium_ore": {
+   "zh": "源矿",
+   "en": "Originium Ore",
+   "endfield_category": "natural_resource",
+   "tier": 1,
+   "is_base_resource": true
+  },
+  "item_originium_powder": {
+   "zh": "源石粉末",
+   "en": "Originium Powder",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_plant_bbflower_1": {
+   "zh": "酮化灌木",
+   "en": "Aketine",
+   "endfield_category": "natural_resource",
+   "tier": 1,
+   "is_base_resource": false
+  },
+  "item_plant_bbflower_powder_1": {
+   "zh": "酮化灌木粉末",
+   "en": "Aketine Powder",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_plant_bbflower_seed_1": {
+   "zh": "酮化树种",
+   "en": "Aketine Seed",
+   "endfield_category": "natural_resource",
+   "tier": 1,
+   "is_base_resource": false
+  },
+  "item_plant_grass_1": {
+   "zh": "锦草",
+   "en": "Jincao",
+   "endfield_category": "natural_resource",
+   "tier": 1,
+   "is_base_resource": false
+  },
+  "item_plant_grass_2": {
+   "zh": "芽针",
+   "en": "Yazhen",
+   "endfield_category": "natural_resource",
+   "tier": 1,
+   "is_base_resource": false
+  },
+  "item_plant_grass_powder_1": {
+   "zh": "锦草粉末",
+   "en": "Jincao Powder",
+   "endfield_category": "consumable_item",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_plant_grass_powder_2": {
+   "zh": "芽针粉末",
+   "en": "Yazhen Powder",
+   "endfield_category": "consumable_item",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_plant_grass_seed_1": {
+   "zh": "锦草种子",
+   "en": "Jincao Seed",
+   "endfield_category": "natural_resource",
+   "tier": 1,
+   "is_base_resource": false
+  },
+  "item_plant_grass_seed_2": {
+   "zh": "芽针种子",
+   "en": "Yazhen Seeds",
+   "endfield_category": "natural_resource",
+   "tier": 1,
+   "is_base_resource": false
+  },
+  "item_plant_moss_1": {
+   "zh": "荞花",
+   "en": "Buckflower",
+   "endfield_category": "natural_resource",
+   "tier": 1,
+   "is_base_resource": false
+  },
+  "item_plant_moss_2": {
+   "zh": "柑实",
+   "en": "Citrome",
+   "endfield_category": "natural_resource",
+   "tier": 1,
+   "is_base_resource": false
+  },
+  "item_plant_moss_3": {
+   "zh": "砂叶",
+   "en": "Sandleaf",
+   "endfield_category": "natural_resource",
+   "tier": 1,
+   "is_base_resource": false
+  },
+  "item_plant_moss_enr_powder_1": {
+   "zh": "细磨荞花粉末",
+   "en": "Ground Buckflower Powder",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_plant_moss_enr_powder_2": {
+   "zh": "细磨柑实粉末",
+   "en": "Ground Citrome Powder",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_plant_moss_powder_1": {
+   "zh": "荞花粉末",
+   "en": "Buckflower Powder",
+   "endfield_category": "consumable_item",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_plant_moss_powder_2": {
+   "zh": "柑实粉末",
+   "en": "Citrome Powder",
+   "endfield_category": "consumable_item",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_plant_moss_powder_3": {
+   "zh": "砂叶粉末",
+   "en": "Sandleaf Powder",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_plant_moss_seed_1": {
+   "zh": "荞花种子",
+   "en": "Buckflower Seed",
+   "endfield_category": "natural_resource",
+   "tier": 1,
+   "is_base_resource": false
+  },
+  "item_plant_moss_seed_2": {
+   "zh": "柑实种子",
+   "en": "Citrome Seed",
+   "endfield_category": "natural_resource",
+   "tier": 1,
+   "is_base_resource": false
+  },
+  "item_plant_moss_seed_3": {
+   "zh": "砂叶种子",
+   "en": "Sandleaf Seed",
+   "endfield_category": "natural_resource",
+   "tier": 1,
+   "is_base_resource": false
+  },
+  "item_plant_sp_1": {
+   "zh": "灰芦麦",
+   "en": "Reed Rye",
+   "endfield_category": "natural_resource",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_plant_sp_2": {
+   "zh": "苦叶椒",
+   "en": "Tartpepper",
+   "endfield_category": "natural_resource",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_plant_sp_3": {
+   "zh": "琼叶参",
+   "en": "Redjade Ginseng",
+   "endfield_category": "natural_resource",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_plant_sp_4": {
+   "zh": "金石稻",
+   "en": "Amber Rice",
+   "endfield_category": "natural_resource",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_plant_sp_seed_1": {
+   "zh": "灰芦麦种子",
+   "en": "Reed Rye Seeds",
+   "endfield_category": "natural_resource",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_plant_sp_seed_2": {
+   "zh": "苦叶椒种子",
+   "en": "Tartpepper Seeds",
+   "endfield_category": "natural_resource",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_plant_sp_seed_3": {
+   "zh": "琼叶参种子",
+   "en": "Redjade Ginseng Seeds",
+   "endfield_category": "natural_resource",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_plant_sp_seed_4": {
+   "zh": "金石稻种子",
+   "en": "Amber Rice Seeds",
+   "endfield_category": "natural_resource",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_plant_tundra_wood": {
+   "zh": "原木",
+   "en": "Wood",
+   "endfield_category": "natural_resource",
+   "tier": 1,
+   "is_base_resource": false
+  },
+  "item_proc_battery_1": {
+   "zh": "低容谷地电池",
+   "en": "LC Valley Battery",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_proc_battery_2": {
+   "zh": "中容谷地电池",
+   "en": "SC Valley Battery",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_proc_battery_3": {
+   "zh": "高容谷地电池",
+   "en": "HC Valley Battery",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_proc_battery_4": {
+   "zh": "低容武陵电池",
+   "en": "LC Wuling Battery",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_proc_battery_5": {
+   "zh": "中容武陵电池",
+   "en": "SC Wuling Battery",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_proc_battery_6": {
+   "zh": "高容武陵电池",
+   "en": "HC Wuling Battery",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_proc_bomb_1": {
+   "zh": "工业爆炸物",
+   "en": "Industrial Explosive",
+   "endfield_category": "consumable_item",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_quartz_enr": {
+   "zh": "高晶纤维",
+   "en": "Cryston Fiber",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_quartz_enr_powder": {
+   "zh": "高晶粉末",
+   "en": "Cryston Powder",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_quartz_glass": {
+   "zh": "紫晶纤维",
+   "en": "Amethyst Fiber",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_quartz_powder": {
+   "zh": "紫晶粉末",
+   "en": "Amethyst Powder",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_quartz_sand": {
+   "zh": "紫晶矿",
+   "en": "Amethyst Ore",
+   "endfield_category": "natural_resource",
+   "tier": 1,
+   "is_base_resource": true
+  },
+  "item_ranch_fodder_1": {
+   "zh": "饱食饲料",
+   "en": "Yummy Feed",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_ranch_fodder_2": {
+   "zh": "双效饱食饲料",
+   "en": "Double-Yummy Feed",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_ranch_milk_1": {
+   "zh": "兽奶",
+   "en": "Milk",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  },
+  "item_ranch_milk_2": {
+   "zh": "优质兽奶",
+   "en": "Milk [A]",
+   "endfield_category": "industrial_product",
+   "tier": 4,
+   "is_base_resource": false
+  },
+  "item_xiranite_enr_heng": {
+   "zh": "衡息壤",
+   "en": "Equiranite",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_xiranite_enr_powder": {
+   "zh": "重息壤",
+   "en": "Heavy Xiranite",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_xiranite_hui": {
+   "zh": "晦状息壤",
+   "en": "Turbidarite",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_xiranite_ming": {
+   "zh": "明状息壤",
+   "en": "Luminarite",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_xiranite_poly": {
+   "zh": "壤晶",
+   "en": "Xircon",
+   "endfield_category": "industrial_product",
+   "tier": 3,
+   "is_base_resource": false
+  },
+  "item_xiranite_powder": {
+   "zh": "息壤",
+   "en": "Xiranite",
+   "endfield_category": "industrial_product",
+   "tier": 2,
+   "is_base_resource": false
+  }
+ },
+ "buildings": {
+  "item_port_cmpt_mc_1": {
+   "zh": "天有洪炉",
+   "tier": 4,
+   "power_consumption": 50
+  },
+  "item_port_dismantler_1": {
+   "zh": "天有洪炉",
+   "tier": 4,
+   "power_consumption": 50
+  },
+  "item_port_filling_pd_mc_1": {
+   "zh": "天有洪炉",
+   "tier": 4,
+   "power_consumption": 50
+  },
+  "item_port_furnance_1": {
+   "zh": "天有洪炉",
+   "tier": 4,
+   "power_consumption": 50
+  },
+  "item_port_gas_reactor_1": {
+   "zh": "天有洪炉",
+   "tier": 4,
+   "power_consumption": 50
+  },
+  "item_port_grinder_1": {
+   "zh": "天有洪炉",
+   "tier": 4,
+   "power_consumption": 50
+  },
+  "item_port_liquid_purifier_1": {
+   "zh": "天有洪炉",
+   "tier": 4,
+   "power_consumption": 50
+  },
+  "item_port_magic_balancer_1": {
+   "zh": "天有洪炉",
+   "tier": 4,
+   "power_consumption": 50
+  },
+  "item_port_magic_spawner_1": {
+   "zh": "天有洪炉",
+   "tier": 4,
+   "power_consumption": 50
+  },
+  "item_port_mix_pool_1": {
+   "zh": "天有洪炉",
+   "tier": 4,
+   "power_consumption": 50
+  },
+  "item_port_mix_pool_2": {
+   "zh": "天有洪炉",
+   "tier": 4,
+   "power_consumption": 50
+  },
+  "item_port_phase_trans_1": {
+   "zh": "天有洪炉",
+   "tier": 4,
+   "power_consumption": 50
+  },
+  "item_port_phase_trans_2": {
+   "zh": "天有洪炉",
+   "tier": 4,
+   "power_consumption": 50
+  },
+  "item_port_planter_1": {
+   "zh": "天有洪炉",
+   "tier": 4,
+   "power_consumption": 50
+  },
+  "item_port_seedcol_1": {
+   "zh": "天有洪炉",
+   "tier": 4,
+   "power_consumption": 50
+  },
+  "item_port_shaper_1": {
+   "zh": "天有洪炉",
+   "tier": 4,
+   "power_consumption": 50
+  },
+  "item_port_thickener_1": {
+   "zh": "天有洪炉",
+   "tier": 4,
+   "power_consumption": 50
+  },
+  "item_port_tools_asm_mc_1": {
+   "zh": "天有洪炉",
+   "tier": 4,
+   "power_consumption": 50
+  },
+  "item_port_winder_1": {
+   "zh": "天有洪炉",
+   "tier": 4,
+   "power_consumption": 50
+  },
+  "item_port_xiranite_oven_1": {
+   "zh": "天有洪炉",
+   "tier": 4,
+   "power_consumption": 50
+  }
+ },
+ "units": [
+  {
+   "id": "component_copper_bright_cmpt_1",
+   "building": "item_port_cmpt_mc_1",
+   "label_zh": "配件机－辉铜零件",
+   "input": {
+    "item_copper_bright": 30.0
+   },
+   "output": {
+    "item_copper_bright_cmpt": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "component_copper_bright_cmpt_1",
+   "facility_tier": 2
+  },
+  {
+   "id": "component_copper_cmpt_1",
+   "building": "item_port_cmpt_mc_1",
+   "label_zh": "配件机－赤铜零件",
+   "input": {
+    "item_copper_nugget": 30.0
+   },
+   "output": {
+    "item_copper_cmpt": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "component_copper_cmpt_1",
+   "facility_tier": 2
+  },
+  {
+   "id": "component_copper_enr2_cmpt_1",
+   "building": "item_port_cmpt_mc_1",
+   "label_zh": "配件机－灼铜零件",
+   "input": {
+    "item_copper_enr2": 30.0
+   },
+   "output": {
+    "item_copper_enr2_cmpt": 6.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "component_copper_enr2_cmpt_1",
+   "facility_tier": 2
+  },
+  {
+   "id": "component_copper_enr_cmpt_1",
+   "building": "item_port_cmpt_mc_1",
+   "label_zh": "配件机－赫铜零件",
+   "input": {
+    "item_copper_enr": 30.0
+   },
+   "output": {
+    "item_copper_enr_cmpt": 6.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "component_copper_enr_cmpt_1",
+   "facility_tier": 2
+  },
+  {
+   "id": "component_copper_hui_cmpt_1",
+   "building": "item_port_cmpt_mc_1",
+   "label_zh": "配件机－晦状赤铜零件",
+   "input": {
+    "item_copper_hui": 30.0
+   },
+   "output": {
+    "item_copper_hui_cmpt": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "component_copper_hui_cmpt_1",
+   "facility_tier": 2
+  },
+  {
+   "id": "component_copper_ming_cmpt_1",
+   "building": "item_port_cmpt_mc_1",
+   "label_zh": "配件机－明状赤铜零件",
+   "input": {
+    "item_copper_ming": 30.0
+   },
+   "output": {
+    "item_copper_ming_cmpt": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "component_copper_ming_cmpt_1",
+   "facility_tier": 2
+  },
+  {
+   "id": "component_glass_cmpt_1",
+   "building": "item_port_cmpt_mc_1",
+   "label_zh": "配件机－紫晶零件",
+   "input": {
+    "item_quartz_glass": 30.0
+   },
+   "output": {
+    "item_glass_cmpt": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "component_glass_cmpt_1",
+   "facility_tier": 2
+  },
+  {
+   "id": "component_glass_enr_cmpt_1",
+   "building": "item_port_cmpt_mc_1",
+   "label_zh": "配件机－高晶零件",
+   "input": {
+    "item_quartz_enr": 30.0
+   },
+   "output": {
+    "item_glass_enr_cmpt": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "component_glass_enr_cmpt_1",
+   "facility_tier": 2
+  },
+  {
+   "id": "component_iron_cmpt_1",
+   "building": "item_port_cmpt_mc_1",
+   "label_zh": "配件机－铁制零件",
+   "input": {
+    "item_iron_nugget": 30.0
+   },
+   "output": {
+    "item_iron_cmpt": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "component_iron_cmpt_1",
+   "facility_tier": 2
+  },
+  {
+   "id": "component_iron_enr_cmpt_1",
+   "building": "item_port_cmpt_mc_1",
+   "label_zh": "配件机－钢制零件",
+   "input": {
+    "item_iron_enr": 30.0
+   },
+   "output": {
+    "item_iron_enr_cmpt": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "component_iron_enr_cmpt_1",
+   "facility_tier": 2
+  },
+  {
+   "id": "dismantler_copper_acid_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赤铜瓶 + 沉积酸",
+   "input": {
+    "item_fbottle_copper_acid": 30.0
+   },
+   "output": {
+    "item_copper_bottle": 30.0,
+    "item_liquid_acid": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copper_acid_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copper_copper_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赤铜瓶 + 赤铜溶液",
+   "input": {
+    "item_fbottle_copper_copper": 30.0
+   },
+   "output": {
+    "item_copper_bottle": 30.0,
+    "item_liquid_copper": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copper_copper_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copper_copper_enr_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赤铜瓶 + 赫铜溶液",
+   "input": {
+    "item_fbottle_copper_copper_enr": 30.0
+   },
+   "output": {
+    "item_copper_bottle": 30.0,
+    "item_liquid_copper_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copper_copper_enr_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copper_grass_1_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赤铜瓶 + 锦草溶液",
+   "input": {
+    "item_fbottle_copper_grass_1": 30.0
+   },
+   "output": {
+    "item_copper_bottle": 30.0,
+    "item_liquid_plant_grass_1": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copper_grass_1_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copper_grass_2_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赤铜瓶 + 芽针溶液",
+   "input": {
+    "item_fbottle_copper_grass_2": 30.0
+   },
+   "output": {
+    "item_copper_bottle": 30.0,
+    "item_liquid_plant_grass_2": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copper_grass_2_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copper_sewage_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赤铜瓶 + 污水",
+   "input": {
+    "item_fbottle_copper_sewage": 30.0
+   },
+   "output": {
+    "item_copper_bottle": 30.0,
+    "item_liquid_sewage": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copper_sewage_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copper_water_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赤铜瓶 + 清水",
+   "input": {
+    "item_fbottle_copper_water": 30.0
+   },
+   "output": {
+    "item_copper_bottle": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copper_water_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copper_xiranite_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赤铜瓶 + 液化息壤",
+   "input": {
+    "item_fbottle_copper_xiranite": 30.0
+   },
+   "output": {
+    "item_copper_bottle": 30.0,
+    "item_liquid_xiranite": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copper_xiranite_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copper_xiranite_enr_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赤铜瓶 + 液化重息壤",
+   "input": {
+    "item_fbottle_copper_xiranite_enr": 30.0
+   },
+   "output": {
+    "item_copper_bottle": 30.0,
+    "item_liquid_xiranite_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copper_xiranite_enr_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copper_xiranite_lowpoly_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赤铜瓶 + 惰性壤晶废液",
+   "input": {
+    "item_fbottle_copper_xiranite_lowpoly": 30.0
+   },
+   "output": {
+    "item_copper_bottle": 30.0,
+    "item_liquid_xiranite_lowpoly": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copper_xiranite_lowpoly_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copper_xiranite_poly_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赤铜瓶 + 壤晶废液",
+   "input": {
+    "item_fbottle_copper_xiranite_poly": 30.0
+   },
+   "output": {
+    "item_copper_bottle": 30.0,
+    "item_liquid_xiranite_poly": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copper_xiranite_poly_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copperenr_acid_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赫铜瓶 + 沉积酸",
+   "input": {
+    "item_fbottle_copperenr_acid": 30.0
+   },
+   "output": {
+    "item_copper_enr_bottle": 30.0,
+    "item_liquid_acid": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copperenr_acid_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copperenr_copper_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赫铜瓶 + 赤铜溶液",
+   "input": {
+    "item_fbottle_copperenr_copper": 30.0
+   },
+   "output": {
+    "item_copper_enr_bottle": 30.0,
+    "item_liquid_copper": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copperenr_copper_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copperenr_copper_enr_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赫铜瓶 + 赫铜溶液",
+   "input": {
+    "item_fbottle_copperenr_copper_enr": 30.0
+   },
+   "output": {
+    "item_copper_enr_bottle": 30.0,
+    "item_liquid_copper_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copperenr_copper_enr_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copperenr_grass_1_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赫铜瓶 + 锦草溶液",
+   "input": {
+    "item_fbottle_copperenr_grass_1": 30.0
+   },
+   "output": {
+    "item_copper_enr_bottle": 30.0,
+    "item_liquid_plant_grass_1": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copperenr_grass_1_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copperenr_grass_2_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赫铜瓶 + 芽针溶液",
+   "input": {
+    "item_fbottle_copperenr_grass_2": 30.0
+   },
+   "output": {
+    "item_copper_enr_bottle": 30.0,
+    "item_liquid_plant_grass_2": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copperenr_grass_2_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copperenr_sewage_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赫铜瓶 + 污水",
+   "input": {
+    "item_fbottle_copperenr_sewage": 30.0
+   },
+   "output": {
+    "item_copper_enr_bottle": 30.0,
+    "item_liquid_sewage": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copperenr_sewage_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copperenr_water_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赫铜瓶 + 清水",
+   "input": {
+    "item_fbottle_copperenr_water": 30.0
+   },
+   "output": {
+    "item_copper_enr_bottle": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copperenr_water_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copperenr_xiranite_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赫铜瓶 + 液化息壤",
+   "input": {
+    "item_fbottle_copperenr_xiranite": 30.0
+   },
+   "output": {
+    "item_copper_enr_bottle": 30.0,
+    "item_liquid_xiranite": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copperenr_xiranite_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copperenr_xiranite_enr_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赫铜瓶 + 液化重息壤",
+   "input": {
+    "item_fbottle_copperenr_xiranite_enr": 30.0
+   },
+   "output": {
+    "item_copper_enr_bottle": 30.0,
+    "item_liquid_xiranite_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copperenr_xiranite_enr_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copperenr_xiranite_lowpoly_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赫铜瓶 + 惰性壤晶废液",
+   "input": {
+    "item_fbottle_copperenr_xiranite_lowpoly": 30.0
+   },
+   "output": {
+    "item_copper_enr_bottle": 30.0,
+    "item_liquid_xiranite_lowpoly": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copperenr_xiranite_lowpoly_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copperenr_xiranite_poly_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赫铜瓶 + 壤晶废液",
+   "input": {
+    "item_fbottle_copperenr_xiranite_poly": 30.0
+   },
+   "output": {
+    "item_copper_enr_bottle": 30.0,
+    "item_liquid_xiranite_poly": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copperenr_xiranite_poly_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copperjar_gas_acid_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赤铜耐压罐 + 酸气",
+   "input": {
+    "item_gasjar_copper_gas_acid": 30.0
+   },
+   "output": {
+    "item_copper_jar": 30.0,
+    "item_gas_acid": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copperjar_gas_acid_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copperjar_gas_copper_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赤铜耐压罐 + 气态赤铜",
+   "input": {
+    "item_gasjar_copper_gas_copper": 30.0
+   },
+   "output": {
+    "item_copper_jar": 30.0,
+    "item_gas_copper": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copperjar_gas_copper_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copperjar_gas_copper_bright_clear_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赤铜耐压罐 + 清型辉铜气",
+   "input": {
+    "item_gasjar_copper_gas_copper_bright_clear": 30.0
+   },
+   "output": {
+    "item_copper_jar": 30.0,
+    "item_gas_copper_bright_clear": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copperjar_gas_copper_bright_clear_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copperjar_gas_copper_bright_turbid_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赤铜耐压罐 + 浊型辉铜气",
+   "input": {
+    "item_gasjar_copper_gas_copper_bright_turbid": 30.0
+   },
+   "output": {
+    "item_copper_jar": 30.0,
+    "item_gas_copper_bright_turbid": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copperjar_gas_copper_bright_turbid_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copperjar_gas_copper_enr2_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赤铜耐压罐 + 气态灼铜",
+   "input": {
+    "item_gasjar_copper_gas_copper_enr2": 30.0
+   },
+   "output": {
+    "item_copper_jar": 30.0,
+    "item_gas_copper_enr2": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copperjar_gas_copper_enr2_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copperjar_gas_copper_enr_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赤铜耐压罐 + 气态赫铜",
+   "input": {
+    "item_gasjar_copper_gas_copper_enr": 30.0
+   },
+   "output": {
+    "item_copper_jar": 30.0,
+    "item_gas_copper_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copperjar_gas_copper_enr_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copperjar_gas_copper_enr_heng_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赤铜耐压罐 + 气态衡铜",
+   "input": {
+    "item_gasjar_copper_gas_copper_enr_heng": 30.0
+   },
+   "output": {
+    "item_copper_jar": 30.0,
+    "item_gas_copper_enr_heng": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copperjar_gas_copper_enr_heng_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copperjar_gas_inert_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赤铜耐压罐 + 惰气",
+   "input": {
+    "item_gasjar_copper_gas_inert": 30.0
+   },
+   "output": {
+    "item_copper_jar": 30.0,
+    "item_gas_inert": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copperjar_gas_inert_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copperjar_gas_water_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赤铜耐压罐 + 水蒸气",
+   "input": {
+    "item_gasjar_copper_gas_water": 30.0
+   },
+   "output": {
+    "item_copper_jar": 30.0,
+    "item_gas_water": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copperjar_gas_water_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copperjar_gas_xiranite_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赤铜耐压罐 + 息壤气",
+   "input": {
+    "item_gasjar_copper_gas_xiranite": 30.0
+   },
+   "output": {
+    "item_copper_jar": 30.0,
+    "item_gas_xiranite": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copperjar_gas_xiranite_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copperjar_gas_xiranite_enr_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赤铜耐压罐 + 重息壤气",
+   "input": {
+    "item_gasjar_copper_gas_xiranite_enr": 30.0
+   },
+   "output": {
+    "item_copper_jar": 30.0,
+    "item_gas_xiranite_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copperjar_gas_xiranite_enr_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_copperjar_xiranite_enr_heng_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－赤铜耐压罐 + 气态衡息壤",
+   "input": {
+    "item_gasjar_copper_gas_xiranite_enr_heng": 30.0
+   },
+   "output": {
+    "item_copper_jar": 30.0,
+    "item_gas_xiranite_enr_heng": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_copperjar_xiranite_enr_heng_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_glass_acid_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－紫晶质瓶 + 沉积酸",
+   "input": {
+    "item_fbottle_glass_acid": 30.0
+   },
+   "output": {
+    "item_glass_bottle": 30.0,
+    "item_liquid_acid": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_glass_acid_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_glass_copper_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－紫晶质瓶 + 赤铜溶液",
+   "input": {
+    "item_fbottle_glass_copper": 30.0
+   },
+   "output": {
+    "item_glass_bottle": 30.0,
+    "item_liquid_copper": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_glass_copper_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_glass_copper_enr_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－紫晶质瓶 + 赫铜溶液",
+   "input": {
+    "item_fbottle_glass_copper_enr": 30.0
+   },
+   "output": {
+    "item_glass_bottle": 30.0,
+    "item_liquid_copper_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_glass_copper_enr_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_glass_grass_1_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－紫晶质瓶 + 锦草溶液",
+   "input": {
+    "item_fbottle_glass_grass_1": 30.0
+   },
+   "output": {
+    "item_glass_bottle": 30.0,
+    "item_liquid_plant_grass_1": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_glass_grass_1_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_glass_grass_2_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－紫晶质瓶 + 芽针溶液",
+   "input": {
+    "item_fbottle_glass_grass_2": 30.0
+   },
+   "output": {
+    "item_glass_bottle": 30.0,
+    "item_liquid_plant_grass_2": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_glass_grass_2_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_glass_sewage_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－紫晶质瓶 + 污水",
+   "input": {
+    "item_fbottle_glass_sewage": 30.0
+   },
+   "output": {
+    "item_glass_bottle": 30.0,
+    "item_liquid_sewage": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_glass_sewage_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_glass_water_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－紫晶质瓶 + 清水",
+   "input": {
+    "item_fbottle_glass_water": 30.0
+   },
+   "output": {
+    "item_glass_bottle": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_glass_water_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_glass_xiranite_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－紫晶质瓶 + 液化息壤",
+   "input": {
+    "item_fbottle_glass_xiranite": 30.0
+   },
+   "output": {
+    "item_glass_bottle": 30.0,
+    "item_liquid_xiranite": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_glass_xiranite_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_glass_xiranite_enr_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－紫晶质瓶 + 液化重息壤",
+   "input": {
+    "item_fbottle_glass_xiranite_enr": 30.0
+   },
+   "output": {
+    "item_glass_bottle": 30.0,
+    "item_liquid_xiranite_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_glass_xiranite_enr_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_glass_xiranite_lowpoly_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－紫晶质瓶 + 惰性壤晶废液",
+   "input": {
+    "item_fbottle_glass_xiranite_lowpoly": 30.0
+   },
+   "output": {
+    "item_glass_bottle": 30.0,
+    "item_liquid_xiranite_lowpoly": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_glass_xiranite_lowpoly_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_glass_xiranite_poly_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－紫晶质瓶 + 壤晶废液",
+   "input": {
+    "item_fbottle_glass_xiranite_poly": 30.0
+   },
+   "output": {
+    "item_glass_bottle": 30.0,
+    "item_liquid_xiranite_poly": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_glass_xiranite_poly_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_glassenr_acid_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－高晶质瓶 + 沉积酸",
+   "input": {
+    "item_fbottle_glassenr_acid": 30.0
+   },
+   "output": {
+    "item_glass_enr_bottle": 30.0,
+    "item_liquid_acid": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_glassenr_acid_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_glassenr_copper_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－高晶质瓶 + 赤铜溶液",
+   "input": {
+    "item_fbottle_glassenr_copper": 30.0
+   },
+   "output": {
+    "item_glass_enr_bottle": 30.0,
+    "item_liquid_copper": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_glassenr_copper_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_glassenr_copper_enr_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－高晶质瓶 + 赫铜溶液",
+   "input": {
+    "item_fbottle_glassenr_copper_enr": 30.0
+   },
+   "output": {
+    "item_glass_enr_bottle": 30.0,
+    "item_liquid_copper_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_glassenr_copper_enr_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_glassenr_grass_1_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－高晶质瓶 + 锦草溶液",
+   "input": {
+    "item_fbottle_glassenr_grass_1": 30.0
+   },
+   "output": {
+    "item_glass_enr_bottle": 30.0,
+    "item_liquid_plant_grass_1": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_glassenr_grass_1_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_glassenr_grass_2_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－高晶质瓶 + 芽针溶液",
+   "input": {
+    "item_fbottle_glassenr_grass_2": 30.0
+   },
+   "output": {
+    "item_glass_enr_bottle": 30.0,
+    "item_liquid_plant_grass_2": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_glassenr_grass_2_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_glassenr_sewage_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－高晶质瓶 + 污水",
+   "input": {
+    "item_fbottle_glassenr_sewage": 30.0
+   },
+   "output": {
+    "item_glass_enr_bottle": 30.0,
+    "item_liquid_sewage": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_glassenr_sewage_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_glassenr_water_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－高晶质瓶 + 清水",
+   "input": {
+    "item_fbottle_glassenr_water": 30.0
+   },
+   "output": {
+    "item_glass_enr_bottle": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_glassenr_water_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_glassenr_xiranite_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－高晶质瓶 + 液化息壤",
+   "input": {
+    "item_fbottle_glassenr_xiranite": 30.0
+   },
+   "output": {
+    "item_glass_enr_bottle": 30.0,
+    "item_liquid_xiranite": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_glassenr_xiranite_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_glassenr_xiranite_enr_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－高晶质瓶 + 液化重息壤",
+   "input": {
+    "item_fbottle_glassenr_xiranite_enr": 30.0
+   },
+   "output": {
+    "item_glass_enr_bottle": 30.0,
+    "item_liquid_xiranite_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_glassenr_xiranite_enr_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_glassenr_xiranite_lowpoly_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－高晶质瓶 + 惰性壤晶废液",
+   "input": {
+    "item_fbottle_glassenr_xiranite_lowpoly": 30.0
+   },
+   "output": {
+    "item_glass_enr_bottle": 30.0,
+    "item_liquid_xiranite_lowpoly": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_glassenr_xiranite_lowpoly_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_glassenr_xiranite_poly_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－高晶质瓶 + 壤晶废液",
+   "input": {
+    "item_fbottle_glassenr_xiranite_poly": 30.0
+   },
+   "output": {
+    "item_glass_enr_bottle": 30.0,
+    "item_liquid_xiranite_poly": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_glassenr_xiranite_poly_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_iron_acid_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－蓝铁瓶 + 沉积酸",
+   "input": {
+    "item_fbottle_iron_acid": 30.0
+   },
+   "output": {
+    "item_iron_bottle": 30.0,
+    "item_liquid_acid": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_iron_acid_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_iron_copper_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－蓝铁瓶 + 赤铜溶液",
+   "input": {
+    "item_fbottle_iron_copper": 30.0
+   },
+   "output": {
+    "item_iron_bottle": 30.0,
+    "item_liquid_copper": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_iron_copper_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_iron_copper_enr_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－蓝铁瓶 + 赫铜溶液",
+   "input": {
+    "item_fbottle_iron_copper_enr": 30.0
+   },
+   "output": {
+    "item_iron_bottle": 30.0,
+    "item_liquid_copper_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_iron_copper_enr_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_iron_grass_1_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－蓝铁瓶 + 锦草溶液",
+   "input": {
+    "item_fbottle_iron_grass_1": 30.0
+   },
+   "output": {
+    "item_iron_bottle": 30.0,
+    "item_liquid_plant_grass_1": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_iron_grass_1_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_iron_grass_2_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－蓝铁瓶 + 芽针溶液",
+   "input": {
+    "item_fbottle_iron_grass_2": 30.0
+   },
+   "output": {
+    "item_iron_bottle": 30.0,
+    "item_liquid_plant_grass_2": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_iron_grass_2_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_iron_sewage_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－蓝铁瓶 + 污水",
+   "input": {
+    "item_fbottle_iron_sewage": 30.0
+   },
+   "output": {
+    "item_iron_bottle": 30.0,
+    "item_liquid_sewage": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_iron_sewage_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_iron_water_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－蓝铁瓶 + 清水",
+   "input": {
+    "item_fbottle_iron_water": 30.0
+   },
+   "output": {
+    "item_iron_bottle": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_iron_water_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_iron_xiranite_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－蓝铁瓶 + 液化息壤",
+   "input": {
+    "item_fbottle_iron_xiranite": 30.0
+   },
+   "output": {
+    "item_iron_bottle": 30.0,
+    "item_liquid_xiranite": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_iron_xiranite_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_iron_xiranite_enr_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－蓝铁瓶 + 液化重息壤",
+   "input": {
+    "item_fbottle_iron_xiranite_enr": 30.0
+   },
+   "output": {
+    "item_iron_bottle": 30.0,
+    "item_liquid_xiranite_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_iron_xiranite_enr_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_iron_xiranite_lowpoly_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－蓝铁瓶 + 惰性壤晶废液",
+   "input": {
+    "item_fbottle_iron_xiranite_lowpoly": 30.0
+   },
+   "output": {
+    "item_iron_bottle": 30.0,
+    "item_liquid_xiranite_lowpoly": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_iron_xiranite_lowpoly_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_iron_xiranite_poly_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－蓝铁瓶 + 壤晶废液",
+   "input": {
+    "item_fbottle_iron_xiranite_poly": 30.0
+   },
+   "output": {
+    "item_iron_bottle": 30.0,
+    "item_liquid_xiranite_poly": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_iron_xiranite_poly_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_ironenr_acid_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－钢质瓶 + 沉积酸",
+   "input": {
+    "item_fbottle_ironenr_acid": 30.0
+   },
+   "output": {
+    "item_iron_enr_bottle": 30.0,
+    "item_liquid_acid": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_ironenr_acid_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_ironenr_copper_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－钢质瓶 + 赤铜溶液",
+   "input": {
+    "item_fbottle_ironenr_copper": 30.0
+   },
+   "output": {
+    "item_iron_enr_bottle": 30.0,
+    "item_liquid_copper": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_ironenr_copper_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_ironenr_copper_enr_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－钢质瓶 + 赫铜溶液",
+   "input": {
+    "item_fbottle_ironenr_copper_enr": 30.0
+   },
+   "output": {
+    "item_iron_enr_bottle": 30.0,
+    "item_liquid_copper_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_ironenr_copper_enr_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_ironenr_grass_1_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－钢质瓶 + 锦草溶液",
+   "input": {
+    "item_fbottle_ironenr_grass_1": 30.0
+   },
+   "output": {
+    "item_iron_enr_bottle": 30.0,
+    "item_liquid_plant_grass_1": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_ironenr_grass_1_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_ironenr_grass_2_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－钢质瓶 + 芽针溶液",
+   "input": {
+    "item_fbottle_ironenr_grass_2": 30.0
+   },
+   "output": {
+    "item_iron_enr_bottle": 30.0,
+    "item_liquid_plant_grass_2": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_ironenr_grass_2_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_ironenr_sewage_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－钢质瓶 + 污水",
+   "input": {
+    "item_fbottle_ironenr_sewage": 30.0
+   },
+   "output": {
+    "item_iron_enr_bottle": 30.0,
+    "item_liquid_sewage": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_ironenr_sewage_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_ironenr_water_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－钢质瓶 + 清水",
+   "input": {
+    "item_fbottle_ironenr_water": 30.0
+   },
+   "output": {
+    "item_iron_enr_bottle": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_ironenr_water_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_ironenr_xiranite_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－钢质瓶 + 液化息壤",
+   "input": {
+    "item_fbottle_ironenr_xiranite": 30.0
+   },
+   "output": {
+    "item_iron_enr_bottle": 30.0,
+    "item_liquid_xiranite": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_ironenr_xiranite_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_ironenr_xiranite_enr_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－钢质瓶 + 液化重息壤",
+   "input": {
+    "item_fbottle_ironenr_xiranite_enr": 30.0
+   },
+   "output": {
+    "item_iron_enr_bottle": 30.0,
+    "item_liquid_xiranite_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_ironenr_xiranite_enr_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_ironenr_xiranite_lowpoly_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－钢质瓶 + 惰性壤晶废液",
+   "input": {
+    "item_fbottle_ironenr_xiranite_lowpoly": 30.0
+   },
+   "output": {
+    "item_iron_enr_bottle": 30.0,
+    "item_liquid_xiranite_lowpoly": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_ironenr_xiranite_lowpoly_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "dismantler_ironenr_xiranite_poly_1",
+   "building": "item_port_dismantler_1",
+   "label_zh": "拆解机－钢质瓶 + 壤晶废液",
+   "input": {
+    "item_fbottle_ironenr_xiranite_poly": 30.0
+   },
+   "output": {
+    "item_iron_enr_bottle": 30.0,
+    "item_liquid_xiranite_poly": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "dismantler_ironenr_xiranite_poly_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_copper_acid",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赤铜瓶（沉积酸）",
+   "input": {
+    "item_copper_bottle": 30.0,
+    "item_liquid_acid": 30.0
+   },
+   "output": {
+    "item_fbottle_copper_acid": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_copper_acid",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_copper_copper",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赤铜瓶（赤铜溶液）",
+   "input": {
+    "item_copper_bottle": 30.0,
+    "item_liquid_copper": 30.0
+   },
+   "output": {
+    "item_fbottle_copper_copper": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_copper_copper",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_copper_copper_enr",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赤铜瓶（赫铜溶液）",
+   "input": {
+    "item_copper_bottle": 30.0,
+    "item_liquid_copper_enr": 30.0
+   },
+   "output": {
+    "item_fbottle_copper_copper_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_copper_copper_enr",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_copper_grass_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赤铜瓶（锦草溶液）",
+   "input": {
+    "item_copper_bottle": 30.0,
+    "item_liquid_plant_grass_1": 30.0
+   },
+   "output": {
+    "item_fbottle_copper_grass_1": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_copper_grass_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_copper_grass_2",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赤铜瓶（芽针溶液）",
+   "input": {
+    "item_copper_bottle": 30.0,
+    "item_liquid_plant_grass_2": 30.0
+   },
+   "output": {
+    "item_fbottle_copper_grass_2": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_copper_grass_2",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_copper_sewage",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赤铜瓶（污水）",
+   "input": {
+    "item_copper_bottle": 30.0,
+    "item_liquid_sewage": 30.0
+   },
+   "output": {
+    "item_fbottle_copper_sewage": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_copper_sewage",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_copper_water",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赤铜瓶（清水）",
+   "input": {
+    "item_copper_bottle": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "output": {
+    "item_fbottle_copper_water": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_copper_water",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_copper_xiranite",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赤铜瓶（液化息壤）",
+   "input": {
+    "item_copper_bottle": 30.0,
+    "item_liquid_xiranite": 30.0
+   },
+   "output": {
+    "item_fbottle_copper_xiranite": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_copper_xiranite",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_copper_xiranite_enr",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赤铜瓶（液化重息壤）",
+   "input": {
+    "item_copper_bottle": 30.0,
+    "item_liquid_xiranite_enr": 30.0
+   },
+   "output": {
+    "item_fbottle_copper_xiranite_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_copper_xiranite_enr",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_copper_xiranite_lowpoly",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赤铜瓶（惰性壤晶废液）",
+   "input": {
+    "item_copper_bottle": 30.0,
+    "item_liquid_xiranite_lowpoly": 30.0
+   },
+   "output": {
+    "item_fbottle_copper_xiranite_lowpoly": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_copper_xiranite_lowpoly",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_copper_xiranite_poly",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赤铜瓶（壤晶废液）",
+   "input": {
+    "item_copper_bottle": 30.0,
+    "item_liquid_xiranite_poly": 30.0
+   },
+   "output": {
+    "item_fbottle_copper_xiranite_poly": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_copper_xiranite_poly",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_copperenr_acid",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赫铜瓶（沉积酸）",
+   "input": {
+    "item_copper_enr_bottle": 30.0,
+    "item_liquid_acid": 30.0
+   },
+   "output": {
+    "item_fbottle_copperenr_acid": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_copperenr_acid",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_copperenr_copper",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赫铜瓶（赤铜溶液）",
+   "input": {
+    "item_copper_enr_bottle": 30.0,
+    "item_liquid_copper": 30.0
+   },
+   "output": {
+    "item_fbottle_copperenr_copper": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_copperenr_copper",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_copperenr_copper_enr",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赫铜瓶（赫铜溶液）",
+   "input": {
+    "item_copper_enr_bottle": 30.0,
+    "item_liquid_copper_enr": 30.0
+   },
+   "output": {
+    "item_fbottle_copperenr_copper_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_copperenr_copper_enr",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_copperenr_grass_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赫铜瓶（锦草溶液）",
+   "input": {
+    "item_copper_enr_bottle": 30.0,
+    "item_liquid_plant_grass_1": 30.0
+   },
+   "output": {
+    "item_fbottle_copperenr_grass_1": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_copperenr_grass_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_copperenr_grass_2",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赫铜瓶（芽针溶液）",
+   "input": {
+    "item_copper_enr_bottle": 30.0,
+    "item_liquid_plant_grass_2": 30.0
+   },
+   "output": {
+    "item_fbottle_copperenr_grass_2": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_copperenr_grass_2",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_copperenr_sewage",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赫铜瓶（污水）",
+   "input": {
+    "item_copper_enr_bottle": 30.0,
+    "item_liquid_sewage": 30.0
+   },
+   "output": {
+    "item_fbottle_copperenr_sewage": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_copperenr_sewage",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_copperenr_water",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赫铜瓶（清水）",
+   "input": {
+    "item_copper_enr_bottle": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "output": {
+    "item_fbottle_copperenr_water": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_copperenr_water",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_copperenr_xiranite",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赫铜瓶（液化息壤）",
+   "input": {
+    "item_copper_enr_bottle": 30.0,
+    "item_liquid_xiranite": 30.0
+   },
+   "output": {
+    "item_fbottle_copperenr_xiranite": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_copperenr_xiranite",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_copperenr_xiranite_enr",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赫铜瓶（液化重息壤）",
+   "input": {
+    "item_copper_enr_bottle": 30.0,
+    "item_liquid_xiranite_enr": 30.0
+   },
+   "output": {
+    "item_fbottle_copperenr_xiranite_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_copperenr_xiranite_enr",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_copperenr_xiranite_lowpoly",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赫铜瓶（惰性壤晶废液）",
+   "input": {
+    "item_copper_enr_bottle": 30.0,
+    "item_liquid_xiranite_lowpoly": 30.0
+   },
+   "output": {
+    "item_fbottle_copperenr_xiranite_lowpoly": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_copperenr_xiranite_lowpoly",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_copperenr_xiranite_poly",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赫铜瓶（壤晶废液）",
+   "input": {
+    "item_copper_enr_bottle": 30.0,
+    "item_liquid_xiranite_poly": 30.0
+   },
+   "output": {
+    "item_fbottle_copperenr_xiranite_poly": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_copperenr_xiranite_poly",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_drink_10_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－瓶装霞莓饮",
+   "input": {
+    "item_iron_bottle": 6.0,
+    "item_corp_strawberry_1": 6.0
+   },
+   "output": {
+    "item_inn_drink_10": 6.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_drink_10_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_drink_2_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－瓶装兽奶",
+   "input": {
+    "item_iron_bottle": 6.0,
+    "item_ranch_milk_1": 6.0
+   },
+   "output": {
+    "item_inn_drink_2": 6.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_drink_2_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_drink_4_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－瓶装脆蔗汁",
+   "input": {
+    "item_iron_bottle": 6.0,
+    "item_corp_sugarcane_1": 6.0
+   },
+   "output": {
+    "item_inn_drink_4": 6.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_drink_4_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_drink_7_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－瓶装优质兽奶",
+   "input": {
+    "item_iron_bottle": 6.0,
+    "item_ranch_milk_2": 6.0
+   },
+   "output": {
+    "item_inn_drink_7": 6.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_drink_7_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_food_1_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－柑实罐头",
+   "input": {
+    "item_glass_bottle": 30.0,
+    "item_plant_moss_powder_2": 30.0
+   },
+   "output": {
+    "item_bottled_food_1": 6.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_food_1_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_food_2_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－优质柑实罐头",
+   "input": {
+    "item_iron_bottle": 60.0,
+    "item_plant_moss_powder_2": 60.0
+   },
+   "output": {
+    "item_bottled_food_2": 6.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_food_2_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_food_3_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－精选柑实罐头",
+   "input": {
+    "item_iron_enr_bottle": 60.0,
+    "item_plant_moss_enr_powder_2": 60.0
+   },
+   "output": {
+    "item_bottled_food_3": 6.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_food_3_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_glass_acid",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－紫晶质瓶（沉积酸）",
+   "input": {
+    "item_glass_bottle": 30.0,
+    "item_liquid_acid": 30.0
+   },
+   "output": {
+    "item_fbottle_glass_acid": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_glass_acid",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_glass_copper",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－紫晶质瓶（赤铜溶液）",
+   "input": {
+    "item_glass_bottle": 30.0,
+    "item_liquid_copper": 30.0
+   },
+   "output": {
+    "item_fbottle_glass_copper": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_glass_copper",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_glass_copper_enr",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－紫晶质瓶（赫铜溶液）",
+   "input": {
+    "item_glass_bottle": 30.0,
+    "item_liquid_copper_enr": 30.0
+   },
+   "output": {
+    "item_fbottle_glass_copper_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_glass_copper_enr",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_glass_grass_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－紫晶质瓶（锦草溶液）",
+   "input": {
+    "item_glass_bottle": 30.0,
+    "item_liquid_plant_grass_1": 30.0
+   },
+   "output": {
+    "item_fbottle_glass_grass_1": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_glass_grass_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_glass_grass_2",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－紫晶质瓶（芽针溶液）",
+   "input": {
+    "item_glass_bottle": 30.0,
+    "item_liquid_plant_grass_2": 30.0
+   },
+   "output": {
+    "item_fbottle_glass_grass_2": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_glass_grass_2",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_glass_sewage",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－紫晶质瓶（污水）",
+   "input": {
+    "item_glass_bottle": 30.0,
+    "item_liquid_sewage": 30.0
+   },
+   "output": {
+    "item_fbottle_glass_sewage": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_glass_sewage",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_glass_water",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－紫晶质瓶（清水）",
+   "input": {
+    "item_glass_bottle": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "output": {
+    "item_fbottle_glass_water": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_glass_water",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_glass_xiranite",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－紫晶质瓶（液化息壤）",
+   "input": {
+    "item_glass_bottle": 30.0,
+    "item_liquid_xiranite": 30.0
+   },
+   "output": {
+    "item_fbottle_glass_xiranite": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_glass_xiranite",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_glass_xiranite_enr",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－紫晶质瓶（液化重息壤）",
+   "input": {
+    "item_glass_bottle": 30.0,
+    "item_liquid_xiranite_enr": 30.0
+   },
+   "output": {
+    "item_fbottle_glass_xiranite_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_glass_xiranite_enr",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_glass_xiranite_lowpoly",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－紫晶质瓶（惰性壤晶废液）",
+   "input": {
+    "item_glass_bottle": 30.0,
+    "item_liquid_xiranite_lowpoly": 30.0
+   },
+   "output": {
+    "item_fbottle_glass_xiranite_lowpoly": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_glass_xiranite_lowpoly",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_glass_xiranite_poly",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－紫晶质瓶（壤晶废液）",
+   "input": {
+    "item_glass_bottle": 30.0,
+    "item_liquid_xiranite_poly": 30.0
+   },
+   "output": {
+    "item_fbottle_glass_xiranite_poly": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_glass_xiranite_poly",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_glassenr_acid",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－高晶质瓶（沉积酸）",
+   "input": {
+    "item_glass_enr_bottle": 30.0,
+    "item_liquid_acid": 30.0
+   },
+   "output": {
+    "item_fbottle_glassenr_acid": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_glassenr_acid",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_glassenr_copper",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－高晶质瓶（赤铜溶液）",
+   "input": {
+    "item_glass_enr_bottle": 30.0,
+    "item_liquid_copper": 30.0
+   },
+   "output": {
+    "item_fbottle_glassenr_copper": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_glassenr_copper",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_glassenr_copper_enr",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－高晶质瓶（赫铜溶液）",
+   "input": {
+    "item_glass_enr_bottle": 30.0,
+    "item_liquid_copper_enr": 30.0
+   },
+   "output": {
+    "item_fbottle_glassenr_copper_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_glassenr_copper_enr",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_glassenr_grass_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－高晶质瓶（锦草溶液）",
+   "input": {
+    "item_glass_enr_bottle": 30.0,
+    "item_liquid_plant_grass_1": 30.0
+   },
+   "output": {
+    "item_fbottle_glassenr_grass_1": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_glassenr_grass_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_glassenr_grass_2",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－高晶质瓶（芽针溶液）",
+   "input": {
+    "item_glass_enr_bottle": 30.0,
+    "item_liquid_plant_grass_2": 30.0
+   },
+   "output": {
+    "item_fbottle_glassenr_grass_2": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_glassenr_grass_2",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_glassenr_sewage",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－高晶质瓶（污水）",
+   "input": {
+    "item_glass_enr_bottle": 30.0,
+    "item_liquid_sewage": 30.0
+   },
+   "output": {
+    "item_fbottle_glassenr_sewage": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_glassenr_sewage",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_glassenr_water",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－高晶质瓶（清水）",
+   "input": {
+    "item_glass_enr_bottle": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "output": {
+    "item_fbottle_glassenr_water": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_glassenr_water",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_glassenr_xiranite",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－高晶质瓶（液化息壤）",
+   "input": {
+    "item_glass_enr_bottle": 30.0,
+    "item_liquid_xiranite": 30.0
+   },
+   "output": {
+    "item_fbottle_glassenr_xiranite": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_glassenr_xiranite",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_glassenr_xiranite_enr",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－高晶质瓶（液化重息壤）",
+   "input": {
+    "item_glass_enr_bottle": 30.0,
+    "item_liquid_xiranite_enr": 30.0
+   },
+   "output": {
+    "item_fbottle_glassenr_xiranite_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_glassenr_xiranite_enr",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_glassenr_xiranite_lowpoly",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－高晶质瓶（惰性壤晶废液）",
+   "input": {
+    "item_glass_enr_bottle": 30.0,
+    "item_liquid_xiranite_lowpoly": 30.0
+   },
+   "output": {
+    "item_fbottle_glassenr_xiranite_lowpoly": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_glassenr_xiranite_lowpoly",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_glassenr_xiranite_poly",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－高晶质瓶（壤晶废液）",
+   "input": {
+    "item_glass_enr_bottle": 30.0,
+    "item_liquid_xiranite_poly": 30.0
+   },
+   "output": {
+    "item_fbottle_glassenr_xiranite_poly": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_glassenr_xiranite_poly",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_iron_acid",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－蓝铁瓶（沉积酸）",
+   "input": {
+    "item_iron_bottle": 30.0,
+    "item_liquid_acid": 30.0
+   },
+   "output": {
+    "item_fbottle_iron_acid": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_iron_acid",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_iron_copper",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－蓝铁瓶（赤铜溶液）",
+   "input": {
+    "item_iron_bottle": 30.0,
+    "item_liquid_copper": 30.0
+   },
+   "output": {
+    "item_fbottle_iron_copper": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_iron_copper",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_iron_copper_enr",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－蓝铁瓶（赫铜溶液）",
+   "input": {
+    "item_iron_bottle": 30.0,
+    "item_liquid_copper_enr": 30.0
+   },
+   "output": {
+    "item_fbottle_iron_copper_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_iron_copper_enr",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_iron_grass_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－蓝铁瓶（锦草溶液）",
+   "input": {
+    "item_iron_bottle": 30.0,
+    "item_liquid_plant_grass_1": 30.0
+   },
+   "output": {
+    "item_fbottle_iron_grass_1": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_iron_grass_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_iron_grass_2",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－蓝铁瓶（芽针溶液）",
+   "input": {
+    "item_iron_bottle": 30.0,
+    "item_liquid_plant_grass_2": 30.0
+   },
+   "output": {
+    "item_fbottle_iron_grass_2": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_iron_grass_2",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_iron_sewage",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－蓝铁瓶（污水）",
+   "input": {
+    "item_iron_bottle": 30.0,
+    "item_liquid_sewage": 30.0
+   },
+   "output": {
+    "item_fbottle_iron_sewage": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_iron_sewage",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_iron_water",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－蓝铁瓶（清水）",
+   "input": {
+    "item_iron_bottle": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "output": {
+    "item_fbottle_iron_water": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_iron_water",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_iron_xiranite",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－蓝铁瓶（液化息壤）",
+   "input": {
+    "item_iron_bottle": 30.0,
+    "item_liquid_xiranite": 30.0
+   },
+   "output": {
+    "item_fbottle_iron_xiranite": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_iron_xiranite",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_iron_xiranite_enr",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－蓝铁瓶（液化重息壤）",
+   "input": {
+    "item_iron_bottle": 30.0,
+    "item_liquid_xiranite_enr": 30.0
+   },
+   "output": {
+    "item_fbottle_iron_xiranite_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_iron_xiranite_enr",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_iron_xiranite_lowpoly",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－蓝铁瓶（惰性壤晶废液）",
+   "input": {
+    "item_iron_bottle": 30.0,
+    "item_liquid_xiranite_lowpoly": 30.0
+   },
+   "output": {
+    "item_fbottle_iron_xiranite_lowpoly": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_iron_xiranite_lowpoly",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_iron_xiranite_poly",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－蓝铁瓶（壤晶废液）",
+   "input": {
+    "item_iron_bottle": 30.0,
+    "item_liquid_xiranite_poly": 30.0
+   },
+   "output": {
+    "item_fbottle_iron_xiranite_poly": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_iron_xiranite_poly",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_ironenr_acid",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－钢质瓶（沉积酸）",
+   "input": {
+    "item_iron_enr_bottle": 30.0,
+    "item_liquid_acid": 30.0
+   },
+   "output": {
+    "item_fbottle_ironenr_acid": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_ironenr_acid",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_ironenr_copper",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－钢质瓶（赤铜溶液）",
+   "input": {
+    "item_iron_enr_bottle": 30.0,
+    "item_liquid_copper": 30.0
+   },
+   "output": {
+    "item_fbottle_ironenr_copper": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_ironenr_copper",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_ironenr_copper_enr",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－钢质瓶（赫铜溶液）",
+   "input": {
+    "item_iron_enr_bottle": 30.0,
+    "item_liquid_copper_enr": 30.0
+   },
+   "output": {
+    "item_fbottle_ironenr_copper_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_ironenr_copper_enr",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_ironenr_grass_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－钢质瓶（锦草溶液）",
+   "input": {
+    "item_iron_enr_bottle": 30.0,
+    "item_liquid_plant_grass_1": 30.0
+   },
+   "output": {
+    "item_fbottle_ironenr_grass_1": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_ironenr_grass_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_ironenr_grass_2",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－钢质瓶（芽针溶液）",
+   "input": {
+    "item_iron_enr_bottle": 30.0,
+    "item_liquid_plant_grass_2": 30.0
+   },
+   "output": {
+    "item_fbottle_ironenr_grass_2": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_ironenr_grass_2",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_ironenr_sewage",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－钢质瓶（污水）",
+   "input": {
+    "item_iron_enr_bottle": 30.0,
+    "item_liquid_sewage": 30.0
+   },
+   "output": {
+    "item_fbottle_ironenr_sewage": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_ironenr_sewage",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_ironenr_water",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－钢质瓶（清水）",
+   "input": {
+    "item_iron_enr_bottle": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "output": {
+    "item_fbottle_ironenr_water": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_ironenr_water",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_ironenr_xiranite",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－钢质瓶（液化息壤）",
+   "input": {
+    "item_iron_enr_bottle": 30.0,
+    "item_liquid_xiranite": 30.0
+   },
+   "output": {
+    "item_fbottle_ironenr_xiranite": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_ironenr_xiranite",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_ironenr_xiranite_enr",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－钢质瓶（液化重息壤）",
+   "input": {
+    "item_iron_enr_bottle": 30.0,
+    "item_liquid_xiranite_enr": 30.0
+   },
+   "output": {
+    "item_fbottle_ironenr_xiranite_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_ironenr_xiranite_enr",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_ironenr_xiranite_lowpoly",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－钢质瓶（惰性壤晶废液）",
+   "input": {
+    "item_iron_enr_bottle": 30.0,
+    "item_liquid_xiranite_lowpoly": 30.0
+   },
+   "output": {
+    "item_fbottle_ironenr_xiranite_lowpoly": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_ironenr_xiranite_lowpoly",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_ironenr_xiranite_poly",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－钢质瓶（壤晶废液）",
+   "input": {
+    "item_iron_enr_bottle": 30.0,
+    "item_liquid_xiranite_poly": 30.0
+   },
+   "output": {
+    "item_fbottle_ironenr_xiranite_poly": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_ironenr_xiranite_poly",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_rec_hp_1_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－荞愈胶囊",
+   "input": {
+    "item_glass_bottle": 30.0,
+    "item_plant_moss_powder_1": 30.0
+   },
+   "output": {
+    "item_bottled_rec_hp_1": 6.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_rec_hp_1_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_rec_hp_2_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－优质荞愈胶囊",
+   "input": {
+    "item_iron_bottle": 60.0,
+    "item_plant_moss_powder_1": 60.0
+   },
+   "output": {
+    "item_bottled_rec_hp_2": 6.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_rec_hp_2_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_bottled_rec_hp_3_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－精选荞愈胶囊",
+   "input": {
+    "item_iron_enr_bottle": 60.0,
+    "item_plant_moss_enr_powder_1": 60.0
+   },
+   "output": {
+    "item_bottled_rec_hp_3": 6.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_bottled_rec_hp_3_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_copperjar_copper_enr2_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赤铜耐压罐（气态灼铜）",
+   "input": {
+    "item_copper_jar": 30.0,
+    "item_gas_copper_enr2": 30.0
+   },
+   "output": {
+    "item_gasjar_copper_gas_copper_enr2": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_copperjar_copper_enr2_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_copperjar_gas_acid_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赤铜耐压罐（酸气）",
+   "input": {
+    "item_copper_jar": 30.0,
+    "item_gas_acid": 30.0
+   },
+   "output": {
+    "item_gasjar_copper_gas_acid": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_copperjar_gas_acid_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_copperjar_gas_copper_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赤铜耐压罐（气态赤铜）",
+   "input": {
+    "item_copper_jar": 30.0,
+    "item_gas_copper": 30.0
+   },
+   "output": {
+    "item_gasjar_copper_gas_copper": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_copperjar_gas_copper_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_copperjar_gas_copper_bright_clear_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赤铜耐压罐（清型辉铜气）",
+   "input": {
+    "item_copper_jar": 30.0,
+    "item_gas_copper_bright_clear": 30.0
+   },
+   "output": {
+    "item_gasjar_copper_gas_copper_bright_clear": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_copperjar_gas_copper_bright_clear_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_copperjar_gas_copper_bright_turbid_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赤铜耐压罐（浊型辉铜气）",
+   "input": {
+    "item_copper_jar": 30.0,
+    "item_gas_copper_bright_turbid": 30.0
+   },
+   "output": {
+    "item_gasjar_copper_gas_copper_bright_turbid": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_copperjar_gas_copper_bright_turbid_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_copperjar_gas_copper_enr_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赤铜耐压罐（气态赫铜）",
+   "input": {
+    "item_copper_jar": 30.0,
+    "item_gas_copper_enr": 30.0
+   },
+   "output": {
+    "item_gasjar_copper_gas_copper_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_copperjar_gas_copper_enr_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_copperjar_gas_copper_enr_heng_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赤铜耐压罐（气态衡铜）",
+   "input": {
+    "item_copper_jar": 30.0,
+    "item_gas_copper_enr_heng": 30.0
+   },
+   "output": {
+    "item_gasjar_copper_gas_copper_enr_heng": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_copperjar_gas_copper_enr_heng_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_copperjar_gas_inert_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赤铜耐压罐（惰气）",
+   "input": {
+    "item_copper_jar": 30.0,
+    "item_gas_inert": 30.0
+   },
+   "output": {
+    "item_gasjar_copper_gas_inert": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_copperjar_gas_inert_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_copperjar_gas_water_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赤铜耐压罐（水蒸气）",
+   "input": {
+    "item_copper_jar": 30.0,
+    "item_gas_water": 30.0
+   },
+   "output": {
+    "item_gasjar_copper_gas_water": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_copperjar_gas_water_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_copperjar_gas_xiranite_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赤铜耐压罐（息壤气）",
+   "input": {
+    "item_copper_jar": 30.0,
+    "item_gas_xiranite": 30.0
+   },
+   "output": {
+    "item_gasjar_copper_gas_xiranite": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_copperjar_gas_xiranite_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_copperjar_gas_xiranite_enr_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赤铜耐压罐（重息壤气）",
+   "input": {
+    "item_copper_jar": 30.0,
+    "item_gas_xiranite_enr": 30.0
+   },
+   "output": {
+    "item_gasjar_copper_gas_xiranite_enr": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_copperjar_gas_xiranite_enr_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "filling_copperjar_gas_xiranite_enr_heng_1",
+   "building": "item_port_filling_pd_mc_1",
+   "label_zh": "灌装机－赤铜耐压罐（气态衡息壤）",
+   "input": {
+    "item_copper_jar": 30.0,
+    "item_gas_xiranite_enr_heng": 30.0
+   },
+   "output": {
+    "item_gasjar_copper_gas_xiranite_enr_heng": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "filling_copperjar_gas_xiranite_enr_heng_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "formation_magic_heng_item_copper_enr_heng_1",
+   "building": "item_port_magic_spawner_1",
+   "label_zh": "明晦炉－衡铜",
+   "input": {
+    "item_copper_nugget": 6.0
+   },
+   "output": {
+    "item_copper_enr_heng": 6.0
+   },
+   "construction": {},
+   "power": -0.0,
+   "recipe_id": "formation_magic_heng_item_copper_enr_heng_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "formation_magic_heng_item_copper_enr_heng_2",
+   "building": "item_port_magic_spawner_1",
+   "label_zh": "明晦炉－衡铜",
+   "input": {
+    "item_copper_nugget": 6.0
+   },
+   "output": {
+    "item_copper_enr_heng": 6.0
+   },
+   "construction": {},
+   "power": -0.0,
+   "recipe_id": "formation_magic_heng_item_copper_enr_heng_2",
+   "facility_tier": 4
+  },
+  {
+   "id": "formation_magic_heng_item_xiranite_enr_heng_1",
+   "building": "item_port_magic_spawner_1",
+   "label_zh": "明晦炉－衡息壤",
+   "input": {
+    "item_xiranite_powder": 6.0
+   },
+   "output": {
+    "item_xiranite_enr_heng": 6.0
+   },
+   "construction": {},
+   "power": -0.0,
+   "recipe_id": "formation_magic_heng_item_xiranite_enr_heng_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "formation_magic_heng_item_xiranite_enr_heng_2",
+   "building": "item_port_magic_spawner_1",
+   "label_zh": "明晦炉－衡息壤",
+   "input": {
+    "item_xiranite_powder": 6.0
+   },
+   "output": {
+    "item_xiranite_enr_heng": 6.0
+   },
+   "construction": {},
+   "power": -0.0,
+   "recipe_id": "formation_magic_heng_item_xiranite_enr_heng_2",
+   "facility_tier": 4
+  },
+  {
+   "id": "formation_magic_hui_item_copper_hui_1",
+   "building": "item_port_magic_spawner_1",
+   "label_zh": "明晦炉－晦状赤铜",
+   "input": {
+    "item_copper_nugget": 6.0
+   },
+   "output": {
+    "item_copper_hui": 6.0
+   },
+   "construction": {},
+   "power": -0.0,
+   "recipe_id": "formation_magic_hui_item_copper_hui_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "formation_magic_hui_item_copper_hui_2",
+   "building": "item_port_magic_spawner_1",
+   "label_zh": "明晦炉－晦状赤铜",
+   "input": {
+    "item_copper_nugget": 6.0
+   },
+   "output": {
+    "item_copper_hui": 6.0
+   },
+   "construction": {},
+   "power": -0.0,
+   "recipe_id": "formation_magic_hui_item_copper_hui_2",
+   "facility_tier": 4
+  },
+  {
+   "id": "formation_magic_hui_item_copper_hui_3",
+   "building": "item_port_magic_spawner_1",
+   "label_zh": "明晦炉－晦状赤铜",
+   "input": {
+    "item_copper_nugget": 6.0
+   },
+   "output": {
+    "item_copper_hui": 6.0
+   },
+   "construction": {},
+   "power": -0.0,
+   "recipe_id": "formation_magic_hui_item_copper_hui_3",
+   "facility_tier": 4
+  },
+  {
+   "id": "formation_magic_hui_item_copper_hui_4",
+   "building": "item_port_magic_spawner_1",
+   "label_zh": "明晦炉－晦状赤铜",
+   "input": {
+    "item_copper_nugget": 6.0
+   },
+   "output": {
+    "item_copper_hui": 6.0
+   },
+   "construction": {},
+   "power": -0.0,
+   "recipe_id": "formation_magic_hui_item_copper_hui_4",
+   "facility_tier": 4
+  },
+  {
+   "id": "formation_magic_hui_item_xiranite_hui_1",
+   "building": "item_port_magic_spawner_1",
+   "label_zh": "明晦炉－晦状息壤",
+   "input": {
+    "item_xiranite_powder": 6.0
+   },
+   "output": {
+    "item_xiranite_hui": 6.0
+   },
+   "construction": {},
+   "power": -0.0,
+   "recipe_id": "formation_magic_hui_item_xiranite_hui_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "formation_magic_hui_item_xiranite_hui_2",
+   "building": "item_port_magic_spawner_1",
+   "label_zh": "明晦炉－晦状息壤",
+   "input": {
+    "item_xiranite_powder": 6.0
+   },
+   "output": {
+    "item_xiranite_hui": 6.0
+   },
+   "construction": {},
+   "power": -0.0,
+   "recipe_id": "formation_magic_hui_item_xiranite_hui_2",
+   "facility_tier": 4
+  },
+  {
+   "id": "formation_magic_hui_item_xiranite_hui_3",
+   "building": "item_port_magic_spawner_1",
+   "label_zh": "明晦炉－晦状息壤",
+   "input": {
+    "item_xiranite_powder": 6.0
+   },
+   "output": {
+    "item_xiranite_hui": 6.0
+   },
+   "construction": {},
+   "power": -0.0,
+   "recipe_id": "formation_magic_hui_item_xiranite_hui_3",
+   "facility_tier": 4
+  },
+  {
+   "id": "formation_magic_hui_item_xiranite_hui_4",
+   "building": "item_port_magic_spawner_1",
+   "label_zh": "明晦炉－晦状息壤",
+   "input": {
+    "item_xiranite_powder": 6.0
+   },
+   "output": {
+    "item_xiranite_hui": 6.0
+   },
+   "construction": {},
+   "power": -0.0,
+   "recipe_id": "formation_magic_hui_item_xiranite_hui_4",
+   "facility_tier": 4
+  },
+  {
+   "id": "formation_magic_ming_item_copper_ming_1",
+   "building": "item_port_magic_spawner_1",
+   "label_zh": "明晦炉－明状赤铜",
+   "input": {
+    "item_copper_nugget": 6.0
+   },
+   "output": {
+    "item_copper_ming": 6.0
+   },
+   "construction": {},
+   "power": -0.0,
+   "recipe_id": "formation_magic_ming_item_copper_ming_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "formation_magic_ming_item_copper_ming_2",
+   "building": "item_port_magic_spawner_1",
+   "label_zh": "明晦炉－明状赤铜",
+   "input": {
+    "item_copper_nugget": 6.0
+   },
+   "output": {
+    "item_copper_ming": 6.0
+   },
+   "construction": {},
+   "power": -0.0,
+   "recipe_id": "formation_magic_ming_item_copper_ming_2",
+   "facility_tier": 4
+  },
+  {
+   "id": "formation_magic_ming_item_copper_ming_3",
+   "building": "item_port_magic_spawner_1",
+   "label_zh": "明晦炉－明状赤铜",
+   "input": {
+    "item_copper_nugget": 6.0
+   },
+   "output": {
+    "item_copper_ming": 6.0
+   },
+   "construction": {},
+   "power": -0.0,
+   "recipe_id": "formation_magic_ming_item_copper_ming_3",
+   "facility_tier": 4
+  },
+  {
+   "id": "formation_magic_ming_item_copper_ming_4",
+   "building": "item_port_magic_spawner_1",
+   "label_zh": "明晦炉－明状赤铜",
+   "input": {
+    "item_copper_nugget": 6.0
+   },
+   "output": {
+    "item_copper_ming": 6.0
+   },
+   "construction": {},
+   "power": -0.0,
+   "recipe_id": "formation_magic_ming_item_copper_ming_4",
+   "facility_tier": 4
+  },
+  {
+   "id": "formation_magic_ming_item_xiranite_ming_1",
+   "building": "item_port_magic_spawner_1",
+   "label_zh": "明晦炉－明状息壤",
+   "input": {
+    "item_xiranite_powder": 6.0
+   },
+   "output": {
+    "item_xiranite_ming": 6.0
+   },
+   "construction": {},
+   "power": -0.0,
+   "recipe_id": "formation_magic_ming_item_xiranite_ming_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "formation_magic_ming_item_xiranite_ming_2",
+   "building": "item_port_magic_spawner_1",
+   "label_zh": "明晦炉－明状息壤",
+   "input": {
+    "item_xiranite_powder": 6.0
+   },
+   "output": {
+    "item_xiranite_ming": 6.0
+   },
+   "construction": {},
+   "power": -0.0,
+   "recipe_id": "formation_magic_ming_item_xiranite_ming_2",
+   "facility_tier": 4
+  },
+  {
+   "id": "formation_magic_ming_item_xiranite_ming_3",
+   "building": "item_port_magic_spawner_1",
+   "label_zh": "明晦炉－明状息壤",
+   "input": {
+    "item_xiranite_powder": 6.0
+   },
+   "output": {
+    "item_xiranite_ming": 6.0
+   },
+   "construction": {},
+   "power": -0.0,
+   "recipe_id": "formation_magic_ming_item_xiranite_ming_3",
+   "facility_tier": 4
+  },
+  {
+   "id": "formation_magic_ming_item_xiranite_ming_4",
+   "building": "item_port_magic_spawner_1",
+   "label_zh": "明晦炉－明状息壤",
+   "input": {
+    "item_xiranite_powder": 6.0
+   },
+   "output": {
+    "item_xiranite_ming": 6.0
+   },
+   "construction": {},
+   "power": -0.0,
+   "recipe_id": "formation_magic_ming_item_xiranite_ming_4",
+   "facility_tier": 4
+  },
+  {
+   "id": "furnance_carbon_enr_1",
+   "building": "item_port_furnance_1",
+   "label_zh": "精炼炉－稳定碳块",
+   "input": {
+    "item_carbon_enr_powder": 30.0
+   },
+   "output": {
+    "item_carbon_enr": 30.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "furnance_carbon_enr_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "furnance_carbon_enr_powder_1",
+   "building": "item_port_furnance_1",
+   "label_zh": "精炼炉－致密碳粉末",
+   "input": {
+    "item_plant_moss_enr_powder_1": 30.0
+   },
+   "output": {
+    "item_carbon_enr_powder": 30.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "furnance_carbon_enr_powder_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "furnance_carbon_enr_powder_2",
+   "building": "item_port_furnance_1",
+   "label_zh": "精炼炉－致密碳粉末",
+   "input": {
+    "item_plant_moss_enr_powder_2": 30.0
+   },
+   "output": {
+    "item_carbon_enr_powder": 30.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "furnance_carbon_enr_powder_2",
+   "facility_tier": 1
+  },
+  {
+   "id": "furnance_carbon_material_1",
+   "building": "item_port_furnance_1",
+   "label_zh": "精炼炉－碳块",
+   "input": {
+    "item_plant_moss_1": 30.0
+   },
+   "output": {
+    "item_carbon_mtl": 30.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "furnance_carbon_material_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "furnance_carbon_material_2",
+   "building": "item_port_furnance_1",
+   "label_zh": "精炼炉－碳块",
+   "input": {
+    "item_plant_moss_2": 30.0
+   },
+   "output": {
+    "item_carbon_mtl": 30.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "furnance_carbon_material_2",
+   "facility_tier": 1
+  },
+  {
+   "id": "furnance_carbon_material_3",
+   "building": "item_port_furnance_1",
+   "label_zh": "精炼炉－碳块",
+   "input": {
+    "item_plant_moss_3": 30.0
+   },
+   "output": {
+    "item_carbon_mtl": 30.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "furnance_carbon_material_3",
+   "facility_tier": 1
+  },
+  {
+   "id": "furnance_carbon_material_4",
+   "building": "item_port_furnance_1",
+   "label_zh": "精炼炉－碳块",
+   "input": {
+    "item_plant_tundra_wood": 30.0
+   },
+   "output": {
+    "item_carbon_mtl": 30.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "furnance_carbon_material_4",
+   "facility_tier": 1
+  },
+  {
+   "id": "furnance_carbon_material_5",
+   "building": "item_port_furnance_1",
+   "label_zh": "精炼炉－碳块",
+   "input": {
+    "item_plant_grass_1": 30.0
+   },
+   "output": {
+    "item_carbon_mtl": 60.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "furnance_carbon_material_5",
+   "facility_tier": 1
+  },
+  {
+   "id": "furnance_carbon_material_6",
+   "building": "item_port_furnance_1",
+   "label_zh": "精炼炉－碳块",
+   "input": {
+    "item_plant_grass_2": 30.0
+   },
+   "output": {
+    "item_carbon_mtl": 60.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "furnance_carbon_material_6",
+   "facility_tier": 1
+  },
+  {
+   "id": "furnance_carbon_powder_1",
+   "building": "item_port_furnance_1",
+   "label_zh": "精炼炉－碳粉末",
+   "input": {
+    "item_plant_moss_powder_1": 30.0
+   },
+   "output": {
+    "item_carbon_powder": 30.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "furnance_carbon_powder_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "furnance_carbon_powder_2",
+   "building": "item_port_furnance_1",
+   "label_zh": "精炼炉－碳粉末",
+   "input": {
+    "item_plant_moss_powder_2": 30.0
+   },
+   "output": {
+    "item_carbon_powder": 30.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "furnance_carbon_powder_2",
+   "facility_tier": 1
+  },
+  {
+   "id": "furnance_carbon_powder_3",
+   "building": "item_port_furnance_1",
+   "label_zh": "精炼炉－碳粉末",
+   "input": {
+    "item_plant_moss_powder_3": 90.0
+   },
+   "output": {
+    "item_carbon_powder": 60.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "furnance_carbon_powder_3",
+   "facility_tier": 1
+  },
+  {
+   "id": "furnance_carbon_powder_4",
+   "building": "item_port_furnance_1",
+   "label_zh": "精炼炉－碳粉末",
+   "input": {
+    "item_plant_grass_powder_1": 30.0
+   },
+   "output": {
+    "item_carbon_powder": 60.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "furnance_carbon_powder_4",
+   "facility_tier": 1
+  },
+  {
+   "id": "furnance_carbon_powder_5",
+   "building": "item_port_furnance_1",
+   "label_zh": "精炼炉－碳粉末",
+   "input": {
+    "item_plant_grass_powder_2": 30.0
+   },
+   "output": {
+    "item_carbon_powder": 60.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "furnance_carbon_powder_5",
+   "facility_tier": 1
+  },
+  {
+   "id": "furnance_copper_nugget_1",
+   "building": "item_port_furnance_1",
+   "label_zh": "精炼炉－赤铜块 + 污水",
+   "input": {
+    "item_copper_ore": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "output": {
+    "item_copper_nugget": 30.0,
+    "item_liquid_sewage": 30.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "furnance_copper_nugget_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "furnance_crystal_enr_1",
+   "building": "item_port_furnance_1",
+   "label_zh": "精炼炉－密制晶体",
+   "input": {
+    "item_crystal_enr_powder": 30.0
+   },
+   "output": {
+    "item_crystal_enr": 30.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "furnance_crystal_enr_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "furnance_crystal_enr_powder_1",
+   "building": "item_port_furnance_1",
+   "label_zh": "精炼炉－致密晶体粉末",
+   "input": {
+    "item_originium_enr_powder": 30.0
+   },
+   "output": {
+    "item_crystal_enr_powder": 30.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "furnance_crystal_enr_powder_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "furnance_crystal_powder_1",
+   "building": "item_port_furnance_1",
+   "label_zh": "精炼炉－晶体外壳粉末",
+   "input": {
+    "item_originium_powder": 30.0
+   },
+   "output": {
+    "item_crystal_powder": 30.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "furnance_crystal_powder_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "furnance_crystal_shell_1",
+   "building": "item_port_furnance_1",
+   "label_zh": "精炼炉－晶体外壳",
+   "input": {
+    "item_originium_ore": 30.0
+   },
+   "output": {
+    "item_crystal_shell": 30.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "furnance_crystal_shell_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "furnance_crystal_shell_2",
+   "building": "item_port_furnance_1",
+   "label_zh": "精炼炉－晶体外壳",
+   "input": {
+    "item_crystal_powder": 30.0
+   },
+   "output": {
+    "item_crystal_shell": 30.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "furnance_crystal_shell_2",
+   "facility_tier": 1
+  },
+  {
+   "id": "furnance_iron_enr_1",
+   "building": "item_port_furnance_1",
+   "label_zh": "精炼炉－钢块",
+   "input": {
+    "item_iron_enr_powder": 30.0
+   },
+   "output": {
+    "item_iron_enr": 30.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "furnance_iron_enr_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "furnance_iron_nugget_1",
+   "building": "item_port_furnance_1",
+   "label_zh": "精炼炉－蓝铁块",
+   "input": {
+    "item_iron_ore": 30.0
+   },
+   "output": {
+    "item_iron_nugget": 30.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "furnance_iron_nugget_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "furnance_iron_nugget_2",
+   "building": "item_port_furnance_1",
+   "label_zh": "精炼炉－蓝铁块",
+   "input": {
+    "item_iron_powder": 30.0
+   },
+   "output": {
+    "item_iron_nugget": 30.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "furnance_iron_nugget_2",
+   "facility_tier": 1
+  },
+  {
+   "id": "furnance_quartz_enr_1",
+   "building": "item_port_furnance_1",
+   "label_zh": "精炼炉－高晶纤维",
+   "input": {
+    "item_quartz_enr_powder": 30.0
+   },
+   "output": {
+    "item_quartz_enr": 30.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "furnance_quartz_enr_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "furnance_quartz_glass_1",
+   "building": "item_port_furnance_1",
+   "label_zh": "精炼炉－紫晶纤维",
+   "input": {
+    "item_quartz_sand": 30.0
+   },
+   "output": {
+    "item_quartz_glass": 30.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "furnance_quartz_glass_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "furnance_quartz_glass_2",
+   "building": "item_port_furnance_1",
+   "label_zh": "精炼炉－紫晶纤维",
+   "input": {
+    "item_quartz_powder": 30.0
+   },
+   "output": {
+    "item_quartz_glass": 30.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "furnance_quartz_glass_2",
+   "facility_tier": 1
+  },
+  {
+   "id": "gas_reactor_gas_copper_bright_clear_1",
+   "building": "item_port_gas_reactor_1",
+   "label_zh": "气体反应炉－清型辉铜气",
+   "input": {
+    "item_gas_copper_enr_heng": 30.0,
+    "item_gas_xiranite_enr_heng": 30.0
+   },
+   "output": {
+    "item_gas_copper_bright_clear": 60.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "gas_reactor_gas_copper_bright_clear_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "gas_reactor_gas_copper_enr2_1",
+   "building": "item_port_gas_reactor_1",
+   "label_zh": "气体反应炉－气态灼铜",
+   "input": {
+    "item_gas_copper_enr": 60.0,
+    "item_gas_xiranite": 30.0
+   },
+   "output": {
+    "item_gas_copper_enr2": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "gas_reactor_gas_copper_enr2_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "grinder_Ingredient_flour_1",
+   "building": "item_port_grinder_1",
+   "label_zh": "粉碎机－面粉",
+   "input": {
+    "item_plant_sp_1": 30.0
+   },
+   "output": {
+    "item_Ingredient_flour_1": 90.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "grinder_Ingredient_flour_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "grinder_Ingredient_paprika_1",
+   "building": "item_port_grinder_1",
+   "label_zh": "粉碎机－辣椒粉",
+   "input": {
+    "item_plant_sp_2": 30.0
+   },
+   "output": {
+    "item_Ingredient_paprika_1": 90.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "grinder_Ingredient_paprika_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "grinder_Ingredient_starch_1",
+   "building": "item_port_grinder_1",
+   "label_zh": "粉碎机－淀粉",
+   "input": {
+    "item_corp_potato_1": 30.0
+   },
+   "output": {
+    "item_Ingredient_starch_1": 90.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "grinder_Ingredient_starch_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "grinder_Ingredient_sugar_1",
+   "building": "item_port_grinder_1",
+   "label_zh": "粉碎机－砂糖",
+   "input": {
+    "item_corp_sugarcane_1": 30.0
+   },
+   "output": {
+    "item_Ingredient_sugar_1": 90.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "grinder_Ingredient_sugar_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "grinder_byproduct_bean_moss_1",
+   "building": "item_port_grinder_1",
+   "label_zh": "粉碎机－球豆壳粉末",
+   "input": {
+    "item_byproduct_bean_1": 30.0
+   },
+   "output": {
+    "item_byproduct_bean_moss_1": 90.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "grinder_byproduct_bean_moss_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "grinder_byproduct_potato_moss_1",
+   "building": "item_port_grinder_1",
+   "label_zh": "粉碎机－平薯叶粉末",
+   "input": {
+    "item_byproduct_potato_1": 30.0
+   },
+   "output": {
+    "item_byproduct_potato_moss_1": 90.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "grinder_byproduct_potato_moss_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "grinder_carbon_powder_1",
+   "building": "item_port_grinder_1",
+   "label_zh": "粉碎机－碳粉末",
+   "input": {
+    "item_carbon_mtl": 30.0
+   },
+   "output": {
+    "item_carbon_powder": 60.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "grinder_carbon_powder_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "grinder_copper_powder_1",
+   "building": "item_port_grinder_1",
+   "label_zh": "粉碎机－赤铜粉末",
+   "input": {
+    "item_copper_nugget": 30.0
+   },
+   "output": {
+    "item_copper_powder": 30.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "grinder_copper_powder_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "grinder_crystal_powder_1",
+   "building": "item_port_grinder_1",
+   "label_zh": "粉碎机－晶体外壳粉末",
+   "input": {
+    "item_crystal_shell": 30.0
+   },
+   "output": {
+    "item_crystal_powder": 30.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "grinder_crystal_powder_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "grinder_iron_powder_1",
+   "building": "item_port_grinder_1",
+   "label_zh": "粉碎机－蓝铁粉末",
+   "input": {
+    "item_iron_nugget": 30.0
+   },
+   "output": {
+    "item_iron_powder": 30.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "grinder_iron_powder_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "grinder_originium_powder_1",
+   "building": "item_port_grinder_1",
+   "label_zh": "粉碎机－源石粉末",
+   "input": {
+    "item_originium_ore": 30.0
+   },
+   "output": {
+    "item_originium_powder": 30.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "grinder_originium_powder_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "grinder_plant_bbflower_powder_1_1",
+   "building": "item_port_grinder_1",
+   "label_zh": "粉碎机－酮化灌木粉末",
+   "input": {
+    "item_plant_bbflower_1": 30.0
+   },
+   "output": {
+    "item_plant_bbflower_powder_1": 60.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "grinder_plant_bbflower_powder_1_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "grinder_plant_grass_powder_1_1",
+   "building": "item_port_grinder_1",
+   "label_zh": "粉碎机－锦草粉末",
+   "input": {
+    "item_plant_grass_1": 30.0
+   },
+   "output": {
+    "item_plant_grass_powder_1": 60.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "grinder_plant_grass_powder_1_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "grinder_plant_grass_powder_2_1",
+   "building": "item_port_grinder_1",
+   "label_zh": "粉碎机－芽针粉末",
+   "input": {
+    "item_plant_grass_2": 30.0
+   },
+   "output": {
+    "item_plant_grass_powder_2": 60.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "grinder_plant_grass_powder_2_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "grinder_plant_moss_powder_1_1",
+   "building": "item_port_grinder_1",
+   "label_zh": "粉碎机－荞花粉末",
+   "input": {
+    "item_plant_moss_1": 30.0
+   },
+   "output": {
+    "item_plant_moss_powder_1": 60.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "grinder_plant_moss_powder_1_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "grinder_plant_moss_powder_2_1",
+   "building": "item_port_grinder_1",
+   "label_zh": "粉碎机－柑实粉末",
+   "input": {
+    "item_plant_moss_2": 30.0
+   },
+   "output": {
+    "item_plant_moss_powder_2": 60.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "grinder_plant_moss_powder_2_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "grinder_plant_moss_powder_3_1",
+   "building": "item_port_grinder_1",
+   "label_zh": "粉碎机－砂叶粉末",
+   "input": {
+    "item_plant_moss_3": 30.0
+   },
+   "output": {
+    "item_plant_moss_powder_3": 90.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "grinder_plant_moss_powder_3_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "grinder_quartz_powder_1",
+   "building": "item_port_grinder_1",
+   "label_zh": "粉碎机－紫晶粉末",
+   "input": {
+    "item_quartz_glass": 30.0
+   },
+   "output": {
+    "item_quartz_powder": 30.0
+   },
+   "construction": {},
+   "power": -5.0,
+   "recipe_id": "grinder_quartz_powder_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "liquid_purifier_copper_enr_1",
+   "building": "item_port_liquid_purifier_1",
+   "label_zh": "提纯机－赫铜溶液 + 沉积酸",
+   "input": {
+    "item_liquid_copper": 120.0
+   },
+   "output": {
+    "item_liquid_copper_enr": 30.0,
+    "item_liquid_acid": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_purifier_copper_enr_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_purifier_gas_copper_bright_clear_1",
+   "building": "item_port_liquid_purifier_1",
+   "label_zh": "提纯机－清型辉铜气",
+   "input": {
+    "item_gas_copper_bright_turbid": 60.0,
+    "item_filter_core": 60.0
+   },
+   "output": {
+    "item_gas_copper_bright_clear": 60.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_purifier_gas_copper_bright_clear_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_purifier_gas_copper_enr_1",
+   "building": "item_port_liquid_purifier_1",
+   "label_zh": "提纯机－气态赫铜",
+   "input": {
+    "item_gas_copper": 60.0,
+    "item_filter_core": 60.0
+   },
+   "output": {
+    "item_gas_copper_enr": 60.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_purifier_gas_copper_enr_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_purifier_gas_copper_enr_2",
+   "building": "item_port_liquid_purifier_1",
+   "label_zh": "提纯机－气态赫铜",
+   "input": {
+    "item_gas_copper": 60.0,
+    "item_filter_core": 30.0
+   },
+   "output": {
+    "item_gas_copper_enr": 60.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_purifier_gas_copper_enr_2",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_purifier_gas_xiranite_enr_1",
+   "building": "item_port_liquid_purifier_1",
+   "label_zh": "提纯机－重息壤气",
+   "input": {
+    "item_gas_xiranite": 60.0,
+    "item_filter_core": 60.0
+   },
+   "output": {
+    "item_gas_xiranite_enr": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_purifier_gas_xiranite_enr_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_purifier_gas_xiranite_enr_2",
+   "building": "item_port_liquid_purifier_1",
+   "label_zh": "提纯机－重息壤气",
+   "input": {
+    "item_gas_xiranite": 60.0,
+    "item_filter_core": 30.0
+   },
+   "output": {
+    "item_gas_xiranite_enr": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_purifier_gas_xiranite_enr_2",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_purifier_xiranite_poly_1",
+   "building": "item_port_liquid_purifier_1",
+   "label_zh": "提纯机－壤晶废液 + 清水",
+   "input": {
+    "item_liquid_xiranite_lowpoly": 120.0
+   },
+   "output": {
+    "item_liquid_xiranite_poly": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_purifier_xiranite_poly_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_1_gas_gas_acid_1",
+   "building": "item_port_phase_trans_1",
+   "label_zh": "液气转化机－酸气",
+   "input": {
+    "item_liquid_acid": 30.0
+   },
+   "output": {
+    "item_gas_acid": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_1_gas_gas_acid_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_1_gas_gas_copper_1",
+   "building": "item_port_phase_trans_1",
+   "label_zh": "液气转化机－气态赤铜",
+   "input": {
+    "item_liquid_copper": 60.0
+   },
+   "output": {
+    "item_gas_copper": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_1_gas_gas_copper_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_1_gas_gas_copper_enr_1",
+   "building": "item_port_phase_trans_1",
+   "label_zh": "液气转化机－气态赫铜",
+   "input": {
+    "item_liquid_copper_enr": 30.0
+   },
+   "output": {
+    "item_gas_copper_enr": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_1_gas_gas_copper_enr_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_1_gas_gas_water_1",
+   "building": "item_port_phase_trans_1",
+   "label_zh": "液气转化机－水蒸气",
+   "input": {
+    "item_liquid_water": 30.0
+   },
+   "output": {
+    "item_gas_water": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_1_gas_gas_water_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_1_gas_gas_xiranite_1",
+   "building": "item_port_phase_trans_1",
+   "label_zh": "液气转化机－息壤气",
+   "input": {
+    "item_liquid_xiranite": 30.0
+   },
+   "output": {
+    "item_gas_xiranite": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_1_gas_gas_xiranite_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_1_gas_gas_xiranite_enr_1",
+   "building": "item_port_phase_trans_1",
+   "label_zh": "液气转化机－重息壤气",
+   "input": {
+    "item_liquid_xiranite_enr": 12.0
+   },
+   "output": {
+    "item_gas_xiranite_enr": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_1_gas_gas_xiranite_enr_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_1_liquid_liquid_acid_1",
+   "building": "item_port_phase_trans_1",
+   "label_zh": "液气转化机－沉积酸",
+   "input": {
+    "item_gas_acid": 30.0
+   },
+   "output": {
+    "item_liquid_acid": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_1_liquid_liquid_acid_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_1_liquid_liquid_copper_1",
+   "building": "item_port_phase_trans_1",
+   "label_zh": "液气转化机－赤铜溶液",
+   "input": {
+    "item_gas_copper": 30.0
+   },
+   "output": {
+    "item_liquid_copper": 60.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_1_liquid_liquid_copper_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_1_liquid_liquid_copper_enr_1",
+   "building": "item_port_phase_trans_1",
+   "label_zh": "液气转化机－赫铜溶液",
+   "input": {
+    "item_gas_copper_enr": 30.0
+   },
+   "output": {
+    "item_liquid_copper_enr": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_1_liquid_liquid_copper_enr_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_1_liquid_liquid_water_1",
+   "building": "item_port_phase_trans_1",
+   "label_zh": "液气转化机－清水",
+   "input": {
+    "item_gas_water": 30.0
+   },
+   "output": {
+    "item_liquid_water": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_1_liquid_liquid_water_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_1_liquid_liquid_xiranite_1",
+   "building": "item_port_phase_trans_1",
+   "label_zh": "液气转化机－液化息壤",
+   "input": {
+    "item_gas_xiranite": 30.0
+   },
+   "output": {
+    "item_liquid_xiranite": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_1_liquid_liquid_xiranite_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_1_liquid_liquid_xiranite_enr_1",
+   "building": "item_port_phase_trans_1",
+   "label_zh": "液气转化机－液化重息壤",
+   "input": {
+    "item_gas_xiranite_enr": 30.0
+   },
+   "output": {
+    "item_liquid_xiranite_enr": 12.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_1_liquid_liquid_xiranite_enr_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_2_copper_bright_1",
+   "building": "item_port_phase_trans_2",
+   "label_zh": "固气转化机－辉铜",
+   "input": {
+    "item_gas_copper_bright_clear": 60.0
+   },
+   "output": {
+    "item_copper_bright": 60.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_2_copper_bright_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_2_copper_enr_heng_1",
+   "building": "item_port_phase_trans_2",
+   "label_zh": "固气转化机－衡铜",
+   "input": {
+    "item_gas_copper_enr_heng": 30.0
+   },
+   "output": {
+    "item_copper_enr_heng": 60.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_2_copper_enr_heng_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_2_gas_copper_bright_clear_1",
+   "building": "item_port_phase_trans_2",
+   "label_zh": "固气转化机－清型辉铜气",
+   "input": {
+    "item_copper_bright": 60.0
+   },
+   "output": {
+    "item_gas_copper_bright_clear": 60.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_2_gas_copper_bright_clear_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_2_gas_copper_enr_heng_1",
+   "building": "item_port_phase_trans_2",
+   "label_zh": "固气转化机－气态衡铜",
+   "input": {
+    "item_copper_enr_heng": 60.0
+   },
+   "output": {
+    "item_gas_copper_enr_heng": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_2_gas_copper_enr_heng_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_2_gas_gas_copper_1",
+   "building": "item_port_phase_trans_2",
+   "label_zh": "固气转化机－气态赤铜",
+   "input": {
+    "item_copper_nugget": 60.0
+   },
+   "output": {
+    "item_gas_copper": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_2_gas_gas_copper_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_2_gas_gas_copper_enr2_1",
+   "building": "item_port_phase_trans_2",
+   "label_zh": "固气转化机－气态灼铜",
+   "input": {
+    "item_copper_enr2": 30.0
+   },
+   "output": {
+    "item_gas_copper_enr2": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_2_gas_gas_copper_enr2_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_2_gas_gas_copper_enr_1",
+   "building": "item_port_phase_trans_2",
+   "label_zh": "固气转化机－气态赫铜",
+   "input": {
+    "item_copper_enr": 30.0
+   },
+   "output": {
+    "item_gas_copper_enr": 60.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_2_gas_gas_copper_enr_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_2_gas_gas_xiranite_1",
+   "building": "item_port_phase_trans_2",
+   "label_zh": "固气转化机－息壤气",
+   "input": {
+    "item_xiranite_powder": 30.0
+   },
+   "output": {
+    "item_gas_xiranite": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_2_gas_gas_xiranite_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_2_gas_gas_xiranite_enr_1",
+   "building": "item_port_phase_trans_2",
+   "label_zh": "固气转化机－重息壤气",
+   "input": {
+    "item_xiranite_enr_powder": 12.0
+   },
+   "output": {
+    "item_gas_xiranite_enr": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_2_gas_gas_xiranite_enr_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_2_gas_xiranite_enr_heng_1",
+   "building": "item_port_phase_trans_2",
+   "label_zh": "固气转化机－气态衡息壤",
+   "input": {
+    "item_xiranite_enr_heng": 60.0
+   },
+   "output": {
+    "item_gas_xiranite_enr_heng": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_2_gas_xiranite_enr_heng_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_2_solid_copper_enr2_1",
+   "building": "item_port_phase_trans_2",
+   "label_zh": "固气转化机－灼铜块",
+   "input": {
+    "item_gas_copper_enr2": 30.0
+   },
+   "output": {
+    "item_copper_enr2": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_2_solid_copper_enr2_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_2_solid_copper_enr_1",
+   "building": "item_port_phase_trans_2",
+   "label_zh": "固气转化机－赫铜块",
+   "input": {
+    "item_gas_copper_enr": 60.0
+   },
+   "output": {
+    "item_copper_enr": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_2_solid_copper_enr_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_2_solid_copper_nugget_1",
+   "building": "item_port_phase_trans_2",
+   "label_zh": "固气转化机－赤铜块",
+   "input": {
+    "item_gas_copper": 30.0
+   },
+   "output": {
+    "item_copper_nugget": 60.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_2_solid_copper_nugget_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_2_solid_xiranite_enr_powder_1",
+   "building": "item_port_phase_trans_2",
+   "label_zh": "固气转化机－重息壤",
+   "input": {
+    "item_gas_xiranite_enr": 30.0
+   },
+   "output": {
+    "item_xiranite_enr_powder": 12.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_2_solid_xiranite_enr_powder_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_2_solid_xiranite_powder_1",
+   "building": "item_port_phase_trans_2",
+   "label_zh": "固气转化机－息壤",
+   "input": {
+    "item_gas_xiranite": 30.0
+   },
+   "output": {
+    "item_xiranite_powder": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_2_solid_xiranite_powder_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "liquid_transmuter_2_xiranite_enr_heng_1",
+   "building": "item_port_phase_trans_2",
+   "label_zh": "固气转化机－衡息壤",
+   "input": {
+    "item_gas_xiranite_enr_heng": 30.0
+   },
+   "output": {
+    "item_xiranite_enr_heng": 60.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "liquid_transmuter_2_xiranite_enr_heng_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "magic_balancer_1_copper_bright_1",
+   "building": "item_port_magic_balancer_1",
+   "label_zh": "平衡炉－辉铜",
+   "input": {
+    "item_xiranite_enr_heng": 60.0,
+    "item_copper_enr_heng": 60.0
+   },
+   "output": {
+    "item_copper_bright": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "magic_balancer_1_copper_bright_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "magic_balancer_1_copper_enr",
+   "building": "item_port_magic_balancer_1",
+   "label_zh": "平衡炉－赫铜块",
+   "input": {
+    "item_copper_ming": 60.0,
+    "item_copper_hui": 60.0
+   },
+   "output": {
+    "item_copper_enr": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "magic_balancer_1_copper_enr",
+   "facility_tier": 4
+  },
+  {
+   "id": "magic_balancer_1_xiranite_enr",
+   "building": "item_port_magic_balancer_1",
+   "label_zh": "平衡炉－重息壤",
+   "input": {
+    "item_xiranite_ming": 30.0,
+    "item_xiranite_hui": 30.0
+   },
+   "output": {
+    "item_xiranite_enr_powder": 12.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "magic_balancer_1_xiranite_enr",
+   "facility_tier": 4
+  },
+  {
+   "id": "planter_plant_bbflower_1",
+   "building": "item_port_planter_1",
+   "label_zh": "种植机－酮化灌木",
+   "input": {
+    "item_plant_bbflower_seed_1": 30.0
+   },
+   "output": {
+    "item_plant_bbflower_1": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "planter_plant_bbflower_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "planter_plant_grass_1_1",
+   "building": "item_port_planter_1",
+   "label_zh": "种植机－锦草",
+   "input": {
+    "item_plant_grass_seed_1": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "output": {
+    "item_plant_grass_1": 60.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "planter_plant_grass_1_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "planter_plant_grass_2_1",
+   "building": "item_port_planter_1",
+   "label_zh": "种植机－芽针",
+   "input": {
+    "item_plant_grass_seed_2": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "output": {
+    "item_plant_grass_2": 60.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "planter_plant_grass_2_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "planter_plant_moss_1_1",
+   "building": "item_port_planter_1",
+   "label_zh": "种植机－荞花",
+   "input": {
+    "item_plant_moss_seed_1": 30.0
+   },
+   "output": {
+    "item_plant_moss_1": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "planter_plant_moss_1_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "planter_plant_moss_2_1",
+   "building": "item_port_planter_1",
+   "label_zh": "种植机－柑实",
+   "input": {
+    "item_plant_moss_seed_2": 30.0
+   },
+   "output": {
+    "item_plant_moss_2": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "planter_plant_moss_2_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "planter_plant_moss_3_1",
+   "building": "item_port_planter_1",
+   "label_zh": "种植机－砂叶",
+   "input": {
+    "item_plant_moss_seed_3": 30.0
+   },
+   "output": {
+    "item_plant_moss_3": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "planter_plant_moss_3_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "pool_Ingredient_oil_1",
+   "building": "item_port_mix_pool_1",
+   "label_zh": "反应池－菜籽油",
+   "input": {
+    "item_corp_canolaflower_1": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "output": {
+    "item_Ingredient_oil_1": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "pool_Ingredient_oil_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "pool_Ingredient_oil_1_2",
+   "building": "item_port_mix_pool_2",
+   "label_zh": "扩容反应池－菜籽油",
+   "input": {
+    "item_corp_canolaflower_1": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "output": {
+    "item_Ingredient_oil_1": 30.0
+   },
+   "construction": {},
+   "power": -100.0,
+   "recipe_id": "pool_Ingredient_oil_1_2",
+   "facility_tier": 3
+  },
+  {
+   "id": "pool_copper_enr_1",
+   "building": "item_port_mix_pool_1",
+   "label_zh": "反应池－赫铜块 + 污水",
+   "input": {
+    "item_liquid_copper_enr": 60.0,
+    "item_iron_powder": 30.0
+   },
+   "output": {
+    "item_copper_enr": 30.0,
+    "item_liquid_sewage": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "pool_copper_enr_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "pool_copper_enr_2",
+   "building": "item_port_mix_pool_2",
+   "label_zh": "扩容反应池－赫铜块 + 污水",
+   "input": {
+    "item_liquid_copper_enr": 60.0,
+    "item_iron_powder": 30.0
+   },
+   "output": {
+    "item_copper_enr": 30.0,
+    "item_liquid_sewage": 30.0
+   },
+   "construction": {},
+   "power": -100.0,
+   "recipe_id": "pool_copper_enr_2",
+   "facility_tier": 3
+  },
+  {
+   "id": "pool_liquid_copper_1",
+   "building": "item_port_mix_pool_1",
+   "label_zh": "反应池－赤铜溶液",
+   "input": {
+    "item_copper_powder": 30.0,
+    "item_liquid_acid": 30.0
+   },
+   "output": {
+    "item_liquid_copper": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "pool_liquid_copper_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "pool_liquid_copper_2",
+   "building": "item_port_mix_pool_2",
+   "label_zh": "扩容反应池－赤铜溶液",
+   "input": {
+    "item_copper_powder": 30.0,
+    "item_liquid_acid": 30.0
+   },
+   "output": {
+    "item_liquid_copper": 30.0
+   },
+   "construction": {},
+   "power": -100.0,
+   "recipe_id": "pool_liquid_copper_2",
+   "facility_tier": 3
+  },
+  {
+   "id": "pool_liquid_liquid_xiranite_1",
+   "building": "item_port_mix_pool_1",
+   "label_zh": "反应池－液化息壤",
+   "input": {
+    "item_xiranite_powder": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "output": {
+    "item_liquid_xiranite": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "pool_liquid_liquid_xiranite_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "pool_liquid_liquid_xiranite_2",
+   "building": "item_port_mix_pool_2",
+   "label_zh": "扩容反应池－液化息壤",
+   "input": {
+    "item_xiranite_powder": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "output": {
+    "item_liquid_xiranite": 30.0
+   },
+   "construction": {},
+   "power": -100.0,
+   "recipe_id": "pool_liquid_liquid_xiranite_2",
+   "facility_tier": 3
+  },
+  {
+   "id": "pool_liquid_plant_grass_1_1",
+   "building": "item_port_mix_pool_1",
+   "label_zh": "反应池－锦草溶液",
+   "input": {
+    "item_plant_grass_powder_1": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "output": {
+    "item_liquid_plant_grass_1": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "pool_liquid_plant_grass_1_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "pool_liquid_plant_grass_1_2",
+   "building": "item_port_mix_pool_2",
+   "label_zh": "扩容反应池－锦草溶液",
+   "input": {
+    "item_plant_grass_powder_1": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "output": {
+    "item_liquid_plant_grass_1": 30.0
+   },
+   "construction": {},
+   "power": -100.0,
+   "recipe_id": "pool_liquid_plant_grass_1_2",
+   "facility_tier": 3
+  },
+  {
+   "id": "pool_liquid_plant_grass_2_1",
+   "building": "item_port_mix_pool_1",
+   "label_zh": "反应池－芽针溶液",
+   "input": {
+    "item_plant_grass_powder_2": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "output": {
+    "item_liquid_plant_grass_2": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "pool_liquid_plant_grass_2_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "pool_liquid_plant_grass_2_2",
+   "building": "item_port_mix_pool_2",
+   "label_zh": "扩容反应池－芽针溶液",
+   "input": {
+    "item_plant_grass_powder_2": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "output": {
+    "item_liquid_plant_grass_2": 30.0
+   },
+   "construction": {},
+   "power": -100.0,
+   "recipe_id": "pool_liquid_plant_grass_2_2",
+   "facility_tier": 3
+  },
+  {
+   "id": "pool_liquid_xiranite_enr_1",
+   "building": "item_port_mix_pool_1",
+   "label_zh": "反应池－液化重息壤",
+   "input": {
+    "item_xiranite_enr_powder": 30.0,
+    "item_liquid_acid": 30.0
+   },
+   "output": {
+    "item_liquid_xiranite_enr": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "pool_liquid_xiranite_enr_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "pool_liquid_xiranite_enr_2",
+   "building": "item_port_mix_pool_2",
+   "label_zh": "扩容反应池－液化重息壤",
+   "input": {
+    "item_xiranite_enr_powder": 30.0,
+    "item_liquid_acid": 30.0
+   },
+   "output": {
+    "item_liquid_xiranite_enr": 30.0
+   },
+   "construction": {},
+   "power": -100.0,
+   "recipe_id": "pool_liquid_xiranite_enr_2",
+   "facility_tier": 3
+  },
+  {
+   "id": "pool_liquid_xiranite_poly_1",
+   "building": "item_port_mix_pool_1",
+   "label_zh": "反应池－壤晶废液 + 惰性壤晶废液",
+   "input": {
+    "item_liquid_xiranite": 30.0,
+    "item_liquid_sewage": 30.0
+   },
+   "output": {
+    "item_liquid_xiranite_poly": 30.0,
+    "item_liquid_xiranite_lowpoly": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "pool_liquid_xiranite_poly_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "pool_liquid_xiranite_poly_2",
+   "building": "item_port_mix_pool_2",
+   "label_zh": "扩容反应池－壤晶废液 + 惰性壤晶废液",
+   "input": {
+    "item_liquid_xiranite": 30.0,
+    "item_liquid_sewage": 30.0
+   },
+   "output": {
+    "item_liquid_xiranite_poly": 30.0,
+    "item_liquid_xiranite_lowpoly": 30.0
+   },
+   "construction": {},
+   "power": -100.0,
+   "recipe_id": "pool_liquid_xiranite_poly_2",
+   "facility_tier": 3
+  },
+  {
+   "id": "pool_ranch_fodder_1",
+   "building": "item_port_mix_pool_1",
+   "label_zh": "反应池－饱食饲料",
+   "input": {
+    "item_byproduct_potato_moss_1": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "output": {
+    "item_ranch_fodder_1": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "pool_ranch_fodder_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "pool_ranch_fodder_1_2",
+   "building": "item_port_mix_pool_2",
+   "label_zh": "扩容反应池－饱食饲料",
+   "input": {
+    "item_byproduct_potato_moss_1": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "output": {
+    "item_ranch_fodder_1": 30.0
+   },
+   "construction": {},
+   "power": -100.0,
+   "recipe_id": "pool_ranch_fodder_1_2",
+   "facility_tier": 3
+  },
+  {
+   "id": "pool_ranch_fodder_2",
+   "building": "item_port_mix_pool_1",
+   "label_zh": "反应池－双效饱食饲料",
+   "input": {
+    "item_byproduct_bean_moss_1": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "output": {
+    "item_ranch_fodder_2": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "pool_ranch_fodder_2",
+   "facility_tier": 3
+  },
+  {
+   "id": "pool_ranch_fodder_2_2",
+   "building": "item_port_mix_pool_2",
+   "label_zh": "扩容反应池－双效饱食饲料",
+   "input": {
+    "item_byproduct_bean_moss_1": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "output": {
+    "item_ranch_fodder_2": 30.0
+   },
+   "construction": {},
+   "power": -100.0,
+   "recipe_id": "pool_ranch_fodder_2_2",
+   "facility_tier": 3
+  },
+  {
+   "id": "pool_xiranite_poly_1",
+   "building": "item_port_mix_pool_1",
+   "label_zh": "反应池－壤晶 + 污水",
+   "input": {
+    "item_liquid_xiranite_poly": 60.0,
+    "item_iron_powder": 30.0
+   },
+   "output": {
+    "item_xiranite_poly": 30.0,
+    "item_liquid_sewage": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "pool_xiranite_poly_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "pool_xiranite_poly_2",
+   "building": "item_port_mix_pool_2",
+   "label_zh": "扩容反应池－壤晶 + 污水",
+   "input": {
+    "item_liquid_xiranite_poly": 60.0,
+    "item_iron_powder": 30.0
+   },
+   "output": {
+    "item_xiranite_poly": 30.0,
+    "item_liquid_sewage": 30.0
+   },
+   "construction": {},
+   "power": -100.0,
+   "recipe_id": "pool_xiranite_poly_2",
+   "facility_tier": 3
+  },
+  {
+   "id": "seedcollector_plant_bbflower_1",
+   "building": "item_port_seedcol_1",
+   "label_zh": "采种机－酮化树种",
+   "input": {
+    "item_plant_bbflower_1": 30.0
+   },
+   "output": {
+    "item_plant_bbflower_seed_1": 60.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "seedcollector_plant_bbflower_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "seedcollector_plant_bean_1",
+   "building": "item_port_seedcol_1",
+   "label_zh": "采种机－球豆种子",
+   "input": {
+    "item_corp_bean_1": 30.0
+   },
+   "output": {
+    "item_corp_bean_seed_1": 60.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "seedcollector_plant_bean_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "seedcollector_plant_cabbage_1",
+   "building": "item_port_seedcol_1",
+   "label_zh": "采种机－青菜种子",
+   "input": {
+    "item_corp_cabbage_1": 30.0
+   },
+   "output": {
+    "item_corp_cabbage_seed_1": 60.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "seedcollector_plant_cabbage_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "seedcollector_plant_canolaflower_1",
+   "building": "item_port_seedcol_1",
+   "label_zh": "采种机－籽油花种子",
+   "input": {
+    "item_corp_canolaflower_1": 30.0
+   },
+   "output": {
+    "item_corp_canolaflower_seed_1": 60.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "seedcollector_plant_canolaflower_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "seedcollector_plant_grass_1_1",
+   "building": "item_port_seedcol_1",
+   "label_zh": "采种机－锦草种子",
+   "input": {
+    "item_plant_grass_1": 30.0
+   },
+   "output": {
+    "item_plant_grass_seed_1": 30.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "seedcollector_plant_grass_1_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "seedcollector_plant_grass_2_1",
+   "building": "item_port_seedcol_1",
+   "label_zh": "采种机－芽针种子",
+   "input": {
+    "item_plant_grass_2": 30.0
+   },
+   "output": {
+    "item_plant_grass_seed_2": 30.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "seedcollector_plant_grass_2_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "seedcollector_plant_moss_1_1",
+   "building": "item_port_seedcol_1",
+   "label_zh": "采种机－荞花种子",
+   "input": {
+    "item_plant_moss_1": 30.0
+   },
+   "output": {
+    "item_plant_moss_seed_1": 60.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "seedcollector_plant_moss_1_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "seedcollector_plant_moss_2_1",
+   "building": "item_port_seedcol_1",
+   "label_zh": "采种机－柑实种子",
+   "input": {
+    "item_plant_moss_2": 30.0
+   },
+   "output": {
+    "item_plant_moss_seed_2": 60.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "seedcollector_plant_moss_2_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "seedcollector_plant_moss_3_1",
+   "building": "item_port_seedcol_1",
+   "label_zh": "采种机－砂叶种子",
+   "input": {
+    "item_plant_moss_3": 30.0
+   },
+   "output": {
+    "item_plant_moss_seed_3": 60.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "seedcollector_plant_moss_3_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "seedcollector_plant_mushroom_1",
+   "building": "item_port_seedcol_1",
+   "label_zh": "采种机－多味菇孢子",
+   "input": {
+    "item_corp_mushroom_1": 30.0
+   },
+   "output": {
+    "item_corp_mushroom_seed_1": 60.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "seedcollector_plant_mushroom_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "seedcollector_plant_potato_1",
+   "building": "item_port_seedcol_1",
+   "label_zh": "采种机－平薯块茎",
+   "input": {
+    "item_corp_potato_1": 30.0
+   },
+   "output": {
+    "item_corp_potato_seed_1": 60.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "seedcollector_plant_potato_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "seedcollector_plant_sp_1",
+   "building": "item_port_seedcol_1",
+   "label_zh": "采种机－灰芦麦种子",
+   "input": {
+    "item_plant_sp_1": 30.0
+   },
+   "output": {
+    "item_plant_sp_seed_1": 60.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "seedcollector_plant_sp_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "seedcollector_plant_sp_2",
+   "building": "item_port_seedcol_1",
+   "label_zh": "采种机－苦叶椒种子",
+   "input": {
+    "item_plant_sp_2": 30.0
+   },
+   "output": {
+    "item_plant_sp_seed_2": 60.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "seedcollector_plant_sp_2",
+   "facility_tier": 3
+  },
+  {
+   "id": "seedcollector_plant_sp_3",
+   "building": "item_port_seedcol_1",
+   "label_zh": "采种机－琼叶参种子",
+   "input": {
+    "item_plant_sp_3": 30.0
+   },
+   "output": {
+    "item_plant_sp_seed_3": 60.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "seedcollector_plant_sp_3",
+   "facility_tier": 3
+  },
+  {
+   "id": "seedcollector_plant_sp_4",
+   "building": "item_port_seedcol_1",
+   "label_zh": "采种机－金石稻种子",
+   "input": {
+    "item_plant_sp_4": 30.0
+   },
+   "output": {
+    "item_plant_sp_seed_4": 60.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "seedcollector_plant_sp_4",
+   "facility_tier": 3
+  },
+  {
+   "id": "seedcollector_plant_strawberry_1",
+   "building": "item_port_seedcol_1",
+   "label_zh": "采种机－青叶莓种子",
+   "input": {
+    "item_corp_strawberry_1": 30.0
+   },
+   "output": {
+    "item_corp_strawberry_seed_1": 60.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "seedcollector_plant_strawberry_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "seedcollector_plant_sugarcane_1",
+   "building": "item_port_seedcol_1",
+   "label_zh": "采种机－脆蔗种子",
+   "input": {
+    "item_corp_sugarcane_1": 30.0
+   },
+   "output": {
+    "item_corp_sugarcane_seed_1": 60.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "seedcollector_plant_sugarcane_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "seedcollector_plant_tomato_1",
+   "building": "item_port_seedcol_1",
+   "label_zh": "采种机－茄果种子",
+   "input": {
+    "item_corp_tomato_1": 30.0
+   },
+   "output": {
+    "item_corp_tomato_seed_1": 60.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "seedcollector_plant_tomato_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "seedcollector_plant_whitegourd_1",
+   "building": "item_port_seedcol_1",
+   "label_zh": "采种机－白瓜种子",
+   "input": {
+    "item_corp_whitegourd_1": 30.0
+   },
+   "output": {
+    "item_corp_whitegourd_seed_1": 60.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "seedcollector_plant_whitegourd_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "shaper_copper_bottle_1",
+   "building": "item_port_shaper_1",
+   "label_zh": "塑形机－赤铜瓶",
+   "input": {
+    "item_copper_nugget": 60.0
+   },
+   "output": {
+    "item_copper_bottle": 30.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "shaper_copper_bottle_1",
+   "facility_tier": 2
+  },
+  {
+   "id": "shaper_copper_enr_bottle_1",
+   "building": "item_port_shaper_1",
+   "label_zh": "塑形机－赫铜瓶",
+   "input": {
+    "item_copper_enr": 60.0
+   },
+   "output": {
+    "item_copper_enr_bottle": 30.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "shaper_copper_enr_bottle_1",
+   "facility_tier": 2
+  },
+  {
+   "id": "shaper_gas_copper_jar_1",
+   "building": "item_port_shaper_1",
+   "label_zh": "塑形机－赤铜耐压罐",
+   "input": {
+    "item_copper_nugget": 60.0,
+    "item_gas_inert": 30.0
+   },
+   "output": {
+    "item_copper_jar": 30.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "shaper_gas_copper_jar_1",
+   "facility_tier": 2
+  },
+  {
+   "id": "shaper_glass_bottle_1",
+   "building": "item_port_shaper_1",
+   "label_zh": "塑形机－紫晶质瓶",
+   "input": {
+    "item_quartz_glass": 60.0
+   },
+   "output": {
+    "item_glass_bottle": 30.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "shaper_glass_bottle_1",
+   "facility_tier": 2
+  },
+  {
+   "id": "shaper_glass_enr_bottle_1",
+   "building": "item_port_shaper_1",
+   "label_zh": "塑形机－高晶质瓶",
+   "input": {
+    "item_quartz_enr": 60.0
+   },
+   "output": {
+    "item_glass_enr_bottle": 30.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "shaper_glass_enr_bottle_1",
+   "facility_tier": 2
+  },
+  {
+   "id": "shaper_iron_bottle_1",
+   "building": "item_port_shaper_1",
+   "label_zh": "塑形机－蓝铁瓶",
+   "input": {
+    "item_iron_nugget": 60.0
+   },
+   "output": {
+    "item_iron_bottle": 30.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "shaper_iron_bottle_1",
+   "facility_tier": 2
+  },
+  {
+   "id": "shaper_iron_enr_bottle_1",
+   "building": "item_port_shaper_1",
+   "label_zh": "塑形机－钢质瓶",
+   "input": {
+    "item_iron_enr": 60.0
+   },
+   "output": {
+    "item_iron_enr_bottle": 30.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "shaper_iron_enr_bottle_1",
+   "facility_tier": 2
+  },
+  {
+   "id": "thickener_carbon_enr_powder_1",
+   "building": "item_port_thickener_1",
+   "label_zh": "研磨机－致密碳粉末",
+   "input": {
+    "item_carbon_powder": 60.0,
+    "item_plant_moss_powder_3": 30.0
+   },
+   "output": {
+    "item_carbon_enr_powder": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "thickener_carbon_enr_powder_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "thickener_crystal_enr_powder_1",
+   "building": "item_port_thickener_1",
+   "label_zh": "研磨机－致密晶体粉末",
+   "input": {
+    "item_crystal_powder": 60.0,
+    "item_plant_moss_powder_3": 30.0
+   },
+   "output": {
+    "item_crystal_enr_powder": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "thickener_crystal_enr_powder_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "thickener_iron_enr_powder_1",
+   "building": "item_port_thickener_1",
+   "label_zh": "研磨机－致密蓝铁粉末",
+   "input": {
+    "item_iron_powder": 60.0,
+    "item_plant_moss_powder_3": 30.0
+   },
+   "output": {
+    "item_iron_enr_powder": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "thickener_iron_enr_powder_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "thickener_originium_enr_powder_1",
+   "building": "item_port_thickener_1",
+   "label_zh": "研磨机－致密源石粉末",
+   "input": {
+    "item_originium_powder": 60.0,
+    "item_plant_moss_powder_3": 30.0
+   },
+   "output": {
+    "item_originium_enr_powder": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "thickener_originium_enr_powder_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "thickener_plant_moss_enr_powder_1_1",
+   "building": "item_port_thickener_1",
+   "label_zh": "研磨机－细磨荞花粉末",
+   "input": {
+    "item_plant_moss_powder_1": 60.0,
+    "item_plant_moss_powder_3": 30.0
+   },
+   "output": {
+    "item_plant_moss_enr_powder_1": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "thickener_plant_moss_enr_powder_1_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "thickener_plant_moss_enr_powder_2_1",
+   "building": "item_port_thickener_1",
+   "label_zh": "研磨机－细磨柑实粉末",
+   "input": {
+    "item_plant_moss_powder_2": 60.0,
+    "item_plant_moss_powder_3": 30.0
+   },
+   "output": {
+    "item_plant_moss_enr_powder_2": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "thickener_plant_moss_enr_powder_2_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "thickener_quartz_enr_powder_1",
+   "building": "item_port_thickener_1",
+   "label_zh": "研磨机－高晶粉末",
+   "input": {
+    "item_quartz_powder": 60.0,
+    "item_plant_moss_powder_3": 30.0
+   },
+   "output": {
+    "item_quartz_enr_powder": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "thickener_quartz_enr_powder_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "tools_proc_battery_1_1",
+   "building": "item_port_tools_asm_mc_1",
+   "label_zh": "封装机－低容谷地电池",
+   "input": {
+    "item_glass_cmpt": 30.0,
+    "item_originium_powder": 60.0
+   },
+   "output": {
+    "item_proc_battery_1": 6.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "tools_proc_battery_1_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "tools_proc_battery_2_1",
+   "building": "item_port_tools_asm_mc_1",
+   "label_zh": "封装机－中容谷地电池",
+   "input": {
+    "item_iron_cmpt": 60.0,
+    "item_originium_powder": 90.0
+   },
+   "output": {
+    "item_proc_battery_2": 6.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "tools_proc_battery_2_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "tools_proc_battery_3_1",
+   "building": "item_port_tools_asm_mc_1",
+   "label_zh": "封装机－高容谷地电池",
+   "input": {
+    "item_iron_enr_cmpt": 60.0,
+    "item_originium_enr_powder": 90.0
+   },
+   "output": {
+    "item_proc_battery_3": 6.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "tools_proc_battery_3_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "tools_proc_battery_4_1",
+   "building": "item_port_tools_asm_mc_1",
+   "label_zh": "封装机－低容武陵电池",
+   "input": {
+    "item_xiranite_powder": 30.0,
+    "item_originium_enr_powder": 90.0
+   },
+   "output": {
+    "item_proc_battery_4": 6.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "tools_proc_battery_4_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "tools_proc_battery_5_1",
+   "building": "item_port_tools_asm_mc_1",
+   "label_zh": "封装机－中容武陵电池",
+   "input": {
+    "item_xiranite_poly": 30.0,
+    "item_originium_enr_powder": 120.0
+   },
+   "output": {
+    "item_proc_battery_5": 6.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "tools_proc_battery_5_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "tools_proc_battery_6_1",
+   "building": "item_port_tools_asm_mc_1",
+   "label_zh": "封装机－高容武陵电池",
+   "input": {
+    "item_xiranite_enr_heng": 30.0,
+    "item_originium_enr_powder": 120.0
+   },
+   "output": {
+    "item_proc_battery_6": 6.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "tools_proc_battery_6_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "tools_proc_bomb_1_1",
+   "building": "item_port_tools_asm_mc_1",
+   "label_zh": "封装机－工业爆炸物",
+   "input": {
+    "item_glass_cmpt": 30.0,
+    "item_plant_bbflower_powder_1": 6.0
+   },
+   "output": {
+    "item_proc_bomb_1": 6.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "tools_proc_bomb_1_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "tools_proc_copper_bright_cube",
+   "building": "item_port_tools_asm_mc_1",
+   "label_zh": "封装机－辉铜能量块",
+   "input": {
+    "item_copper_bright_cmpt": 30.0,
+    "item_originium_enr_powder": 30.0
+   },
+   "output": {
+    "item_copper_bright_cube": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "tools_proc_copper_bright_cube",
+   "facility_tier": 3
+  },
+  {
+   "id": "tools_proc_copper_xiranite_hui",
+   "building": "item_port_tools_asm_mc_1",
+   "label_zh": "封装机－铜封重装组件",
+   "input": {
+    "item_copper_hui_cmpt": 90.0,
+    "item_xiranite_enr_powder": 12.0
+   },
+   "output": {
+    "item_copper_xiranite_hui": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "tools_proc_copper_xiranite_hui",
+   "facility_tier": 3
+  },
+  {
+   "id": "tools_proc_copper_xiranite_ming",
+   "building": "item_port_tools_asm_mc_1",
+   "label_zh": "封装机－铜封明壤元件",
+   "input": {
+    "item_copper_ming_cmpt": 60.0,
+    "item_xiranite_ming": 30.0
+   },
+   "output": {
+    "item_copper_xiranite_ming": 30.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "tools_proc_copper_xiranite_ming",
+   "facility_tier": 3
+  },
+  {
+   "id": "tools_proc_filter_core_2",
+   "building": "item_port_tools_asm_mc_1",
+   "label_zh": "封装机－分离芯",
+   "input": {
+    "item_copper_jar": 30.0,
+    "item_xiranite_powder": 30.0
+   },
+   "output": {
+    "item_filter_core": 60.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "tools_proc_filter_core_2",
+   "facility_tier": 3
+  },
+  {
+   "id": "tools_proc_food_4_1",
+   "building": "item_port_tools_asm_mc_1",
+   "label_zh": "封装机－锦草软饮",
+   "input": {
+    "item_iron_cmpt": 60.0,
+    "item_fbottle_iron_grass_1": 30.0
+   },
+   "output": {
+    "item_bottled_food_4": 6.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "tools_proc_food_4_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "tools_proc_food_5_1",
+   "building": "item_port_tools_asm_mc_1",
+   "label_zh": "封装机－优质锦草软饮",
+   "input": {
+    "item_copper_cmpt": 60.0,
+    "item_fbottle_copper_grass_1": 30.0
+   },
+   "output": {
+    "item_bottled_food_5": 6.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "tools_proc_food_5_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "tools_proc_rec_hp_4_1",
+   "building": "item_port_tools_asm_mc_1",
+   "label_zh": "封装机－芽针针剂",
+   "input": {
+    "item_iron_cmpt": 60.0,
+    "item_fbottle_iron_grass_2": 30.0
+   },
+   "output": {
+    "item_bottled_rec_hp_4": 6.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "tools_proc_rec_hp_4_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "tools_proc_rec_hp_5_1",
+   "building": "item_port_tools_asm_mc_1",
+   "label_zh": "封装机－优质芽针针剂",
+   "input": {
+    "item_copper_cmpt": 60.0,
+    "item_fbottle_copper_grass_2": 30.0
+   },
+   "output": {
+    "item_bottled_rec_hp_5": 6.0
+   },
+   "construction": {},
+   "power": -20.0,
+   "recipe_id": "tools_proc_rec_hp_5_1",
+   "facility_tier": 3
+  },
+  {
+   "id": "winder_equip_script_1",
+   "building": "item_port_winder_1",
+   "label_zh": "装备原件机－紫晶装备原件",
+   "input": {
+    "item_crystal_shell": 30.0,
+    "item_quartz_glass": 30.0
+   },
+   "output": {
+    "item_equip_script_1": 6.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "winder_equip_script_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "winder_equip_script_2",
+   "building": "item_port_winder_1",
+   "label_zh": "装备原件机－蓝铁装备原件",
+   "input": {
+    "item_crystal_shell": 60.0,
+    "item_iron_nugget": 60.0
+   },
+   "output": {
+    "item_equip_script_2": 6.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "winder_equip_script_2",
+   "facility_tier": 1
+  },
+  {
+   "id": "winder_equip_script_3",
+   "building": "item_port_winder_1",
+   "label_zh": "装备原件机－高晶装备原件",
+   "input": {
+    "item_crystal_enr": 60.0,
+    "item_quartz_enr": 60.0
+   },
+   "output": {
+    "item_equip_script_3": 6.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "winder_equip_script_3",
+   "facility_tier": 1
+  },
+  {
+   "id": "winder_equip_script_4",
+   "building": "item_port_winder_1",
+   "label_zh": "装备原件机－息壤装备原件",
+   "input": {
+    "item_crystal_enr": 60.0,
+    "item_xiranite_powder": 60.0
+   },
+   "output": {
+    "item_equip_script_4": 6.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "winder_equip_script_4",
+   "facility_tier": 1
+  },
+  {
+   "id": "winder_equip_script_4_1",
+   "building": "item_port_winder_1",
+   "label_zh": "装备原件机－赤铜装备原件",
+   "input": {
+    "item_copper_cmpt": 60.0,
+    "item_xiranite_powder": 60.0
+   },
+   "output": {
+    "item_equip_script_4_1": 6.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "winder_equip_script_4_1",
+   "facility_tier": 1
+  },
+  {
+   "id": "winder_equip_script_4_2",
+   "building": "item_port_winder_1",
+   "label_zh": "装备原件机－赫铜装备原件",
+   "input": {
+    "item_copper_enr_cmpt": 12.0,
+    "item_xiranite_enr_powder": 12.0
+   },
+   "output": {
+    "item_equip_script_4_2": 6.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "winder_equip_script_4_2",
+   "facility_tier": 1
+  },
+  {
+   "id": "winder_equip_script_4_3",
+   "building": "item_port_winder_1",
+   "label_zh": "装备原件机－灼铜装备原件",
+   "input": {
+    "item_copper_enr2_cmpt": 6.0,
+    "item_xiranite_enr_powder": 12.0
+   },
+   "output": {
+    "item_equip_script_4_3": 6.0
+   },
+   "construction": {},
+   "power": -10.0,
+   "recipe_id": "winder_equip_script_4_3",
+   "facility_tier": 1
+  },
+  {
+   "id": "xiranite_oven_muck_xiranite_1",
+   "building": "item_port_xiranite_oven_1",
+   "label_zh": "天有洪炉－膨地啪",
+   "input": {
+    "item_muck_feces_1": 30.0,
+    "item_liquid_xiranite": 30.0
+   },
+   "output": {
+    "item_muck_xiranite_1": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "xiranite_oven_muck_xiranite_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "xiranite_oven_xiranite_enr_powder_1",
+   "building": "item_port_xiranite_oven_1",
+   "label_zh": "天有洪炉－重息壤",
+   "input": {
+    "item_xiranite_powder": 60.0,
+    "item_liquid_xiranite_poly": 30.0
+   },
+   "output": {
+    "item_xiranite_enr_powder": 6.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "xiranite_oven_xiranite_enr_powder_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "xiranite_oven_xiranite_powder_1",
+   "building": "item_port_xiranite_oven_1",
+   "label_zh": "天有洪炉－息壤",
+   "input": {
+    "item_carbon_enr": 60.0,
+    "item_liquid_water": 30.0
+   },
+   "output": {
+    "item_xiranite_powder": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "xiranite_oven_xiranite_powder_1",
+   "facility_tier": 4
+  },
+  {
+   "id": "xiranite_oven_xiranite_powder_2",
+   "building": "item_port_xiranite_oven_1",
+   "label_zh": "天有洪炉－息壤",
+   "input": {
+    "item_carbon_mtl": 30.0,
+    "item_liquid_water": 30.0
+   },
+   "output": {
+    "item_xiranite_powder": 30.0
+   },
+   "construction": {},
+   "power": -50.0,
+   "recipe_id": "xiranite_oven_xiranite_powder_2",
+   "facility_tier": 4
+  }
+ ],
+ "goals": {}
+}
