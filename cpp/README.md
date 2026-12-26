@@ -191,6 +191,12 @@ cmake --build cpp/build/mingw
 - 修复 `findProjectRoot(explicitRoot)` 的校验漏洞：以前任意 `--root` 路径（即使不存在）直接返回，最终变成晦涩的 `load pack foundry failed: 无法打开 …`；现在显式 root 也必须存在 `packs/sample.json`，否则返回空并走统一「找不到数据目录」诊断（fprintf + GUI 弹窗）。
 - 验证：GCC13 编译通过；`--root D:/tmp/definitely_missing_fbc_root --selftest` 退出码 **2**、stderr `Cannot find project root with packs/sample.json. Use --root <repo> or FBC_ROOT.`；离屏 selftest PACKS10/SELFTEST PASS，核心 ctest通过。
 
+### v0.23 记住窗口大小与位置（2026-12-26，goal round 22）
+
+- 之前启动总是强制回到 1480×920 默认几何形状，用户拖大/移动窗口后下次又复原。现在真实交互启动（非 selftest/截图）时：`closeEvent → persistSession` 额外把 `saveGeometry()` 存入 QSettings `windowGeometry`；下次构造完 `applyScale` 后 `restoreGeometry` 恢复上次位置/大小。
+- 兼容保护：仅真实交互启动启用 `m_restoreUiState`，离屏/截图/selftest 不读取也不写入几何状态；恢复后若因换显示器/分辨率变化小于当前 `minimumWidth/minimumHeight` 会钳回合法最小尺寸；Qt `restoreGeometry` 自己处理坐标系/多屏可用区域校正。
+- 自检新增 `WINDOW geometry round-trip: bytes=66 storedMatch=yes restoreAccepted=yes savedSize=1497x931 offscreenActual=1120x774 min=1120x720 result=ok`（测试先备份真实 QSettings 的 windowGeometry/sessionStateV1 再还原）。说明：离屏平台虚拟屏幕仅 800×800，会按可用屏幕钳制到 min 宽度附近；验证重点是持久化字节完整、restoreGeometry 接受且结果不低于最小尺寸，真实桌面会按用户屏幕恢复位置。部署版最小PATH、ctest及全部旧回归通过。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。

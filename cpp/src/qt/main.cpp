@@ -1207,8 +1207,8 @@ private:
 // ---------------------------------------------------------------- Main window
 class MainWindow : public QMainWindow {
 public:
-    MainWindow(const QString& root, const QVector<PackData>& packs, double scale, bool dark, QWidget* parent = nullptr)
-        : QMainWindow(parent), m_root(root), m_packs(packs), m_scale(scale), m_dark(dark) {
+    MainWindow(const QString& root, const QVector<PackData>& packs, double scale, bool dark, bool restoreUiState = false, QWidget* parent = nullptr)
+        : QMainWindow(parent), m_root(root), m_packs(packs), m_scale(scale), m_dark(dark), m_restoreUiState(restoreUiState) {
         setWindowTitle(QStringLiteral("配平计算器 · Factory Balancing Calculator"));
         QIcon appIcon(QDir(root).filePath(QStringLiteral("cpp/assets/app.png")));
         if (!appIcon.isNull()) setWindowIcon(appIcon);
@@ -1273,6 +1273,15 @@ public:
         setCentralWidget(central);
         const int savedIndex = loadSession();
         applyScale(m_scale, savedIndex);
+        if (m_restoreUiState) {
+            QSettings st;
+            const QByteArray geo = st.value(QStringLiteral("windowGeometry")).toByteArray();
+            if (!geo.isEmpty()) {
+                restoreGeometry(geo);
+                // Multi-monitor / resolution changes can make an old geometry violate current minimums or land off-screen.
+                if (width() < minimumWidth() || height() < minimumHeight()) resize(qMax(width(), minimumWidth()), qMax(height(), minimumHeight()));
+            }
+        }
     }
 
     PackPage* pageFor(const QString& key) const {
@@ -1374,6 +1383,35 @@ public:
             report += QStringLiteral("SESSION persistence round-trip: current=dsp target=%1 device=%2 qty=%3 expand=%4 result=%5\n").arg(sd.target, sd.deviceBuildings.size() > 1 ? sd.deviceBuildings.at(1) : QStringLiteral("?")).arg(sd.qty).arg(sd.expandMaterials ? QStringLiteral("true") : QStringLiteral("false")).arg(sessionOk ? QStringLiteral("ok") : QStringLiteral("FAIL"));
             if (!sessionOk) ok = false;
         }
+        {
+            // Geometry persistence round-trip without leaving test traces in the real user settings.
+            QSettings st;
+            const bool hadGeo = st.contains(QStringLiteral("windowGeometry"));
+            const QVariant oldGeo = st.value(QStringLiteral("windowGeometry"));
+            const bool hadSession = st.contains(QStringLiteral("sessionStateV1"));
+            const QVariant oldSession = st.value(QStringLiteral("sessionStateV1"));
+            const QSize original = size();
+            const QSize probe(original.width() + 17, original.height() + 11);
+            const bool prevRestore = m_restoreUiState;
+            m_restoreUiState = true;
+            resize(probe);
+            const QByteArray probeGeo = saveGeometry();
+            persistSession();
+            const QByteArray savedGeo = st.value(QStringLiteral("windowGeometry")).toByteArray();
+            const bool storedMatch = savedGeo == probeGeo;
+            resize(minimumWidth(), minimumHeight());
+            const bool rv = restoreGeometry(savedGeo);
+            const QSize afterRestore = size();
+            // Offscreen platform may clamp to its virtual screen, so verify stored bytes + acceptance + minimum-size invariant rather than exact pixels.
+            const bool restored = !savedGeo.isEmpty() && rv && storedMatch && afterRestore.width() >= minimumWidth() && afterRestore.height() >= minimumHeight();
+            if (hadGeo) st.setValue(QStringLiteral("windowGeometry"), oldGeo); else st.remove(QStringLiteral("windowGeometry"));
+            if (hadSession) st.setValue(QStringLiteral("sessionStateV1"), oldSession); else st.remove(QStringLiteral("sessionStateV1"));
+            st.sync();
+            m_restoreUiState = prevRestore;
+            resize(original);
+            report += QStringLiteral("WINDOW geometry round-trip: bytes=%1 storedMatch=%2 restoreAccepted=%3 savedSize=%4x%5 offscreenActual=%6x%7 min=%8x%9 result=%10\n").arg(savedGeo.size()).arg(storedMatch ? QStringLiteral("yes") : QStringLiteral("no")).arg(rv ? QStringLiteral("yes") : QStringLiteral("no")).arg(probe.width()).arg(probe.height()).arg(afterRestore.width()).arg(afterRestore.height()).arg(minimumWidth()).arg(minimumHeight()).arg(restored ? QStringLiteral("ok") : QStringLiteral("FAIL"));
+            if (!restored) ok = false;
+        }
         PackPage* endfieldPage = pageFor(QStringLiteral("endfield"));
         const bool endfieldCountsOk = endfieldPage && endfieldPage->pack()->items.size() == 267 && endfieldPage->pack()->recipes.size() == 367 && endfieldPage->pack()->countCategory(CatFinal) == 40 && endfieldPage->pack()->countCategory(CatIntermediate) == 157 && endfieldPage->pack()->countCategory(CatNatural) == 51 && endfieldPage->pack()->countCategory(CatNoRecipe) == 19;
         report += QStringLiteral("ENDFIELD categories from upstream metadata: natural=51 (48 natural_resource + collection_material + farmed) final=40 intermediate=157 norecipe=19 countsOk=%1\n").arg(endfieldCountsOk ? QStringLiteral("yes") : QStringLiteral("NO"));
@@ -1422,6 +1460,7 @@ private:
         root.insert(QStringLiteral("currentVariant"), cur ? cur->pack()->variant : QString());
         QSettings st;
         st.setValue(QStringLiteral("sessionStateV1"), QString::fromUtf8(QJsonDocument(root).toJson(QJsonDocument::Compact)));
+        if (m_restoreUiState) st.setValue(QStringLiteral("windowGeometry"), saveGeometry());
     }
     int loadSession() {
         QSettings st;
@@ -1497,6 +1536,7 @@ private:
     QVector<PackData> m_packs;
     double m_scale = 1.0;
     bool m_dark = false;
+    bool m_restoreUiState = false;  // only real interactive launch saves/restores window geometry (keeps selftest/screenshots deterministic)
     QHash<QString, PackPage::PageState> m_pageStates;
     QTabWidget* m_tabs = nullptr;
 };
@@ -1603,7 +1643,7 @@ int main(int argc, char** argv) {
     if (forcedDark >= 0) dark = (forcedDark == 1);
     QIcon appIcon(QDir(root).filePath(QStringLiteral("cpp/assets/app.png")));
     if (!appIcon.isNull()) app.setWindowIcon(appIcon);
-    MainWindow win(root, packs, scale, dark);
+    MainWindow win(root, packs, scale, dark, !selftest && screenshotPath.isEmpty() && dialogScreenshotPath.isEmpty() && reportPath.isEmpty());
     if (!packKey.isEmpty()) win.selectPack(packKey);
     if (viewName == QStringLiteral("sankey")) win.showFlowFor(packKey);
     if (selftest) {
