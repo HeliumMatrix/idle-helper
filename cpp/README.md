@@ -214,6 +214,12 @@ cmake --build cpp/build/mingw
 - 主界面顶部新增轻量「数据来源」按钮：按当前游戏页签弹出 `QMessageBox`，展示数据包标识、规模（物品/产线/配方）、中文化覆盖 N/M、未汉化保留原文不做机翻、数据版本、通用计算口径、该包 notes 来源/范围说明；无 notes 的旧包显示明确兜底提示查看 README/DISCLAIMER/docs；详细信息另列离线源码与文档路径。
 - 自检新增 `SOURCE dialog text: carriesVersion=yes attribution=yes localizedCoverage=yes ok=yes`（Endfield 显示数据版本1.7、rmxlinux/EndfieldData 归属、267物品、中文化267/267）；部署版最小PATH、ctest及全部旧回归通过；刷新 `cpp/docs/prototype-endfield.png`。
 
+### v0.27 把 Qt 离屏 selftest 纳入 CTest（2026-12-26，goal round 26，质量/兼容）
+
+- 之前 `ctest` 只跑纯 C++ 核心测试 `fbc_core_tests`，UI/数据加载/状态恢复全靠手工单独运行 `fbc_qt --selftest`；改 UI 时容易漏回归。
+- `CMakeLists.txt`：`fbc_qt` target sources 增加实际依赖的 `src/qt/sankey_widget.hpp`（IDE/打包依赖完整）；Qt6 找到时新增 CTest `fbc_qt_selftest`：运行 `fbc_qt --selftest --report ${CMAKE_BINARY_DIR}/fbc_qt_selftest_report.txt`，测试属性设 `ENVIRONMENT=QT_QPA_PLATFORM=offscreen`、`TIMEOUT=60`。非 Qt 构建仍只跑核心测试，不增加依赖。
+- 验证：重新 `cmake -G Ninja` 配置成功并构建；`ctest --test-dir cpp/build/mingw --output-on-failure` 现在 **2/2 tests passed**：`fbc_core_tests` 0.01s、`fbc_qt_selftest` 2.03s；生成的报告含 PACKS10、SOURCE dialog、SUMMARY、SELFTEST PASS。以后每轮应要求核心 ctest 与 Qt 界面回归一起通过。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。
