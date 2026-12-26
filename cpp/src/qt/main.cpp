@@ -128,17 +128,19 @@ public:
         filterRow->setSpacing(S(8));
         auto* group = new QButtonGroup(this);
         group->setExclusive(true);
-        const QString labels[6] = {
+        const QString labels[7] = {
             QStringLiteral("全部"),
             QStringLiteral("最终产物 %1").arg(pack->countCategory(CatFinal)),
             QStringLiteral("中间产物 %1").arg(pack->countCategory(CatIntermediate)),
             QStringLiteral("自然资源 %1").arg(pack->countCategory(CatNatural)),
             QStringLiteral("建筑与机器 %1").arg(pack->countCategory(CatMachine)),
-            QStringLiteral("暂无配方 %1").arg(pack->countCategory(CatNoRecipe))
+            QStringLiteral("暂无配方 %1").arg(pack->countCategory(CatNoRecipe)),
+            QStringLiteral("特殊获取 %1").arg(pack->countCategory(CatSpecial))
         };
-        const int ids[6] = {-1, CatFinal, CatIntermediate, CatNatural, CatMachine, CatNoRecipe};
-        for (int i = 0; i < 6; ++i) {
+        const int ids[7] = {-1, CatFinal, CatIntermediate, CatNatural, CatMachine, CatNoRecipe, CatSpecial};
+        for (int i = 0; i < 7; ++i) {
             auto* b = new QPushButton(labels[i]);
+            if (ids[i] != -1 && pack->countCategory(ids[i]) == 0) b->hide();
             b->setObjectName(QStringLiteral("ghostButton"));
             b->setCheckable(true);
             b->setCursor(Qt::PointingHandCursor);
@@ -166,7 +168,7 @@ public:
         m_tree->setColumnWidth(2, S(175));
         lay->addWidget(m_tree, 1);
 
-        for (int c = 0; c < 5; ++c) {
+        for (int c = 0; c < 6; ++c) {
             m_parent[c] = new QTreeWidgetItem(m_tree);
             m_parent[c]->setFlags(Qt::ItemIsEnabled);
             QFont f = m_parent[c]->font(0);
@@ -178,7 +180,7 @@ public:
             }
         }
 
-        QVector<QTreeWidgetItem*> order[5];
+        QVector<QTreeWidgetItem*> order[6];
         for (auto it = pack->items.constBegin(); it != pack->items.constEnd(); ++it) {
             const QString& id = it.key();
             int cat = pack->category.value(id, CatNoRecipe);
@@ -187,6 +189,14 @@ public:
             child->setText(1, id);
             bool isInput = pack->usedAsInput.contains(id);
             child->setText(2, fbcCategoryTitle(cat, isInput));
+            const int stageLv = fbcStageLevel(pack->key, id);
+            if (stageLv > 0) {
+                child->setText(2, QStringLiteral("阶段目标 · 第%1级").arg(stageLv));
+                child->setToolTip(0, QStringLiteral("DSP 可合成科研矩阵 · 阶段目标第 %1 级（矩阵等级由低到高：电磁 → 能量 → 结构 → 信息 → 引力 → 宇宙）").arg(stageLv));
+            } else if (cat == CatSpecial) {
+                child->setToolTip(0, QStringLiteral("当前配方数据中没有产出该物品的合成线路，按特殊获取处理，不计入六种可合成阶段矩阵"));
+                child->setForeground(2, QColor(fbcC(QStringLiteral("#be123c"), QStringLiteral("#fb7185"))));
+            }
             if (!it.value().hasZh) {
                 child->setToolTip(0, QStringLiteral("该数据包缺少中文译名，暂显示原文：%1").arg(it.value().primary()));
                 child->setForeground(0, QColor(fbcC(QStringLiteral("#b45309"), QStringLiteral("#fbbf24"))));
@@ -201,7 +211,7 @@ public:
             child->setSizeHint(0, QSize(0, S(46)));
             order[cat].push_back(child);
         }
-        for (int c = 0; c < 5; ++c) {
+        for (int c = 0; c < 6; ++c) {
             std::sort(order[c].begin(), order[c].end(), [&](QTreeWidgetItem* a, QTreeWidgetItem* b) {
                 int byName = QString::localeAwareCompare(a->text(0), b->text(0));
                 return byName != 0 ? byName < 0 : a->text(1) < b->text(1);
@@ -270,7 +280,7 @@ private:
     }
     void applyFilter() {
         QString needle = m_search->text().trimmed();
-        int visible[5] = {0, 0, 0, 0, 0};
+        int visible[6] = {0, 0, 0, 0, 0, 0};
         for (auto* child : m_children) {
             int cat = child->data(0, Qt::UserRole + 1).toInt();
             const ItemInfo& ii = m_pack->info(child->data(0, Qt::UserRole).toString());
@@ -279,8 +289,8 @@ private:
             child->setHidden(!show);
             if (show) ++visible[cat];
         }
-        const QString titles[5] = {QStringLiteral("最终产物 / 阶段目标"), QStringLiteral("中间产物"), QStringLiteral("自然资源（自然方块）"), QStringLiteral("建筑与机器"), QStringLiteral("暂无配方")};
-        for (int c = 0; c < 5; ++c) {
+        const QString titles[6] = {QStringLiteral("最终产物 / 阶段目标"), QStringLiteral("中间产物"), QStringLiteral("自然资源（自然方块）"), QStringLiteral("建筑与机器"), QStringLiteral("暂无配方"), QStringLiteral("特殊获取（不可合成）")};
+        for (int c = 0; c < 6; ++c) {
             m_parent[c]->setHidden(visible[c] == 0);
             m_parent[c]->setText(0, QStringLiteral("%1（%2）").arg(titles[c]).arg(visible[c]));
             if (!needle.isEmpty() || m_group != -1) m_parent[c]->setExpanded(true);
@@ -290,7 +300,7 @@ private:
     const PackData* m_pack;
     QLineEdit* m_search = nullptr;
     QTreeWidget* m_tree = nullptr;
-    QTreeWidgetItem* m_parent[5] = {nullptr, nullptr, nullptr, nullptr, nullptr};
+    QTreeWidgetItem* m_parent[6] = {nullptr, nullptr, nullptr, nullptr, nullptr, nullptr};
     QVector<QTreeWidgetItem*> m_children;
     QLabel* m_selectedInfo = nullptr;
     QPushButton* m_ok = nullptr;
@@ -1073,7 +1083,7 @@ public:
         if (foundryPage && (foundryPage->pack()->category.value(QStringLiteral("_base_steel_mixture")) != CatIntermediate || foundryPage->pack()->category.value(QStringLiteral("_base_advanced_steel_mixture")) != CatIntermediate)) ok = false;
         if (!samplePage || samplePage->pack()->countCategory(CatFinal) != 2 || samplePage->pack()->countCategory(CatIntermediate) != 2 || samplePage->pack()->countCategory(CatNatural) != 0 || samplePage->pack()->countCategory(CatMachine) != 0 || samplePage->pack()->countCategory(CatNoRecipe) != 0) ok = false;
         PackPage* dspPage = pageFor(QStringLiteral("dsp"));
-        if (!dspPage || dspPage->pack()->category.value(QStringLiteral("6001")) != CatFinal || dspPage->pack()->category.value(QStringLiteral("6006")) != CatFinal || dspPage->pack()->category.value(QStringLiteral("5201")) != CatFinal) ok = false;
+        if (!dspPage || dspPage->pack()->category.value(QStringLiteral("6001")) != CatFinal || dspPage->pack()->category.value(QStringLiteral("6006")) != CatFinal || dspPage->pack()->category.value(QStringLiteral("5201")) != CatSpecial || fbcStageLevel(QStringLiteral("dsp"), QStringLiteral("6001")) != 1 || fbcStageLevel(QStringLiteral("dsp"), QStringLiteral("6006")) != 6 || fbcStageLevel(QStringLiteral("dsp"), QStringLiteral("5201")) != 0) ok = false;
         PackPage* mdtPage = pageFor(QStringLiteral("mindustry"));
         if (!mdtPage || mdtPage->pack()->category.value(QStringLiteral("copper")) != CatNatural || mdtPage->pack()->category.value(QStringLiteral("sand")) != CatNatural) ok = false;
         PackPage* erekirPage = nullptr;
@@ -1093,6 +1103,11 @@ public:
             if (!planetOk) ok = false;
         }
         report += QStringLiteral("CHECK foundry steel_mixture=%1 advanced=%2 ; dsp 6001=%3 5201=%4 ; mdt copper=%5 sand=%6\n").arg(foundryPage ? fbcCategoryTitle(foundryPage->pack()->category.value(QStringLiteral("_base_steel_mixture")), true) : QStringLiteral("?")).arg(foundryPage ? fbcCategoryTitle(foundryPage->pack()->category.value(QStringLiteral("_base_advanced_steel_mixture")), true) : QStringLiteral("?")).arg(dspPage ? fbcCategoryTitle(dspPage->pack()->category.value(QStringLiteral("6001")), true) : QStringLiteral("?")).arg(dspPage ? fbcCategoryTitle(dspPage->pack()->category.value(QStringLiteral("5201")), true) : QStringLiteral("?")).arg(mdtPage ? fbcCategoryTitle(mdtPage->pack()->category.value(QStringLiteral("copper")), true) : QStringLiteral("?")).arg(mdtPage ? fbcCategoryTitle(mdtPage->pack()->category.value(QStringLiteral("sand")), true) : QStringLiteral("?"));
+        if (dspPage) {
+            const bool stagesOk = fbcStageLevel(QStringLiteral("dsp"), QStringLiteral("6001")) == 1 && fbcStageLevel(QStringLiteral("dsp"), QStringLiteral("6002")) == 2 && fbcStageLevel(QStringLiteral("dsp"), QStringLiteral("6003")) == 3 && fbcStageLevel(QStringLiteral("dsp"), QStringLiteral("6004")) == 4 && fbcStageLevel(QStringLiteral("dsp"), QStringLiteral("6005")) == 5 && fbcStageLevel(QStringLiteral("dsp"), QStringLiteral("6006")) == 6 && fbcStageLevel(QStringLiteral("dsp"), QStringLiteral("5201")) == 0 && dspPage->pack()->category.value(QStringLiteral("5201")) == CatSpecial && dspPage->pack()->countCategory(CatFinal) == 48 && dspPage->pack()->countCategory(CatSpecial) == 1;
+            report += QStringLiteral("CHECK dsp stages 6001..6006=Lv1..Lv6 ok=%1 ; final=%2 special=%3 (5201 Dark Fog non-craftable excluded from stage targets)\n").arg(stagesOk ? QStringLiteral("yes") : QStringLiteral("NO")).arg(dspPage->pack()->countCategory(CatFinal)).arg(dspPage->pack()->countCategory(CatSpecial));
+            if (!stagesOk) ok = false;
+        }
         if (m_tabs->count() != 9) ok = false;
         report += QStringLiteral("SELFTEST %1\n").arg(ok ? QStringLiteral("PASS") : QStringLiteral("FAIL"));
         return ok;

@@ -24,7 +24,7 @@
 // Categories are a guidance heuristic, not official game data:
 // Final = stage targets (explicit list) or outputs not consumed as an input; Intermediate = consumed or known unfinished-chain intermediates;
 // Natural = raw resources/natural blocks; Machine = placeable buildings/machines; NoRecipe = neither produced nor consumed.
-enum ItemCategory { CatFinal = 0, CatIntermediate = 1, CatNatural = 2, CatNoRecipe = 3, CatMachine = 4 };
+enum ItemCategory { CatFinal = 0, CatIntermediate = 1, CatNatural = 2, CatNoRecipe = 3, CatMachine = 4, CatSpecial = 5 };
 
 struct ItemInfo {
     QString id, zh, en;
@@ -106,15 +106,23 @@ inline QString fbcCategoryTitle(int cat, bool rawIsInput) {
     if (cat == CatIntermediate) return QStringLiteral("中间产物");
     if (cat == CatNatural) return QStringLiteral("自然资源（自然方块）");
     if (cat == CatMachine) return QStringLiteral("建筑与机器");
+    if (cat == CatSpecial) return QStringLiteral("特殊获取（不可合成）");
     return QStringLiteral("暂无配方");
 }
 
 inline bool fbcIsStageTarget(const QString& packKey, const QString& id) {
     // DSP: six research matrices + Dark Fog matrix (the seventh matrix) are game-stage goals.
     if (packKey == QStringLiteral("dsp")) {
-        return id == QStringLiteral("6001") || id == QStringLiteral("6002") || id == QStringLiteral("6003") || id == QStringLiteral("6004") || id == QStringLiteral("6005") || id == QStringLiteral("6006") || id == QStringLiteral("5201");
+        return id == QStringLiteral("6001") || id == QStringLiteral("6002") || id == QStringLiteral("6003") || id == QStringLiteral("6004") || id == QStringLiteral("6005") || id == QStringLiteral("6006");
     }
     return false;
+}
+
+// DSP research matrices form a six-level progression; 5201 Dark Fog matrix is NOT a craftable stage target.
+inline int fbcStageLevel(const QString& packKey, const QString& id) {
+    if (packKey != QStringLiteral("dsp")) return 0;
+    static const QHash<QString, int> levels = {{"6001", 1}, {"6002", 2}, {"6003", 3}, {"6004", 4}, {"6005", 5}, {"6006", 6}};
+    return levels.value(id, 0);
 }
 
 inline bool fbcIsMindustryNatural(const QString& id) {
@@ -322,6 +330,7 @@ inline bool fbcLoadPack(const QString& root, const QString& key, PackData& pack,
         int cat;
         const QString display = it.value().primary();
         if (fbcIsStageTarget(pack.key, id)) cat = CatFinal;
+        else if (pack.key == QStringLiteral("dsp") && id == QStringLiteral("5201")) cat = CatSpecial;  // Dark Fog matrix: no producer in data, special/non-craftable
         else if (pack.key == QStringLiteral("mindustry") && fbcIsMindustryNatural(id)) cat = CatNatural;
         else if (pack.buildingIds.contains(id)) cat = CatMachine;
         else if (!hasProducer) cat = used ? CatNatural : CatNoRecipe;

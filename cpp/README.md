@@ -91,6 +91,14 @@ cmake --build cpp/build/mingw
 - 当前定位为**桑基原型**：采用各产线额定产能的总流量（含取整带来的富余产出），用于看结构/上下游，不等于最终消费结算；尚未实现旧 Python 版导出的 SVG/PNG 文件或点击节点切换目标。
 - 自检新增 `SANKEY sample nodes=6 edges=5`（mine::ore→ore→smelter::plate→plate→assembler::gear→gear 链），PASS；部署版最小 PATH 复测 PASS，ctest 通过。截图 `cpp/docs/prototype-sankey-sample.png`（浅色 100%）、`cpp/docs/prototype-sankey-factorio-dark.png`（Factorio 暗色）。
 
+### v0.7 DSP 矩阵层级与黑雾矩阵修正（2026-12-26，用户 dsp 反馈）
+
+- 用户指出 DSP「七矩阵最终目标」有层级且黑雾矩阵并非合成获取。核对 `packs/dsp.json`：6001–6005 均有 2 个矩阵研究站生产者且被后续配方消耗，6006 宇宙矩阵有生产者不被消耗；5201 黑雾矩阵**没有任何产出配方**却被若干建筑当投入。此前强行把 5201 列入阶段最终目标是错的。
+- `fbcIsStageTarget(dsp)` 现在只包含 6001–6006 六种可合成科研矩阵；新增 `fbcStageLevel`：6001 电磁=第1级、6002 能量=第2级、6003 结构=第3级、6004 信息=第4级、6005 引力=第5级、6006 宇宙=第6级；配方书最终产物组里按「阶段目标 · 第N级」标出，tooltip 列出完整等级顺序。
+- 新增枚举 `CatSpecial=5`「特殊获取（不可合成）」，DSP 5201 黑雾矩阵归入该类（不再藏进中间/自然/最终）；配方书新增第 6 个大类「特殊获取（不可合成）」，计数为零的分类筛选按钮自动隐藏，减少拥挤。tooltip 明示当前数据无合成线路、不计入六种可合成阶段矩阵；具体黑雾获取细节待补官方资料后再写入获取提示。
+- 新计数 DSP 172 = final 48 + intermediate 81 + natural 7 + machine 35 + norecipe 0 + special 1。自检 `CHECK dsp stages 6001..6006=Lv1..Lv6 ok=yes ; final=48 special=1`；其余 Factorio/Sankey/Mindustry/sample selftest 全部保持 PASS。截图 `cpp/docs/prototype-recipe-book-dsp-special.png`。
+- 尚未实现：用户建议的「制造设备不同等级选择选项卡」。核对数据 DSP 164 个有产出的物品里 160 个有多个候选生产者：如铁块可由电弧熔炉/位面熔炉/负熵熔炉，齿轮可由制造台 Mk.I/Mk.II/Mk.III/重组式制造台，塑料可由化工厂/量子化工厂，矩阵可由矩阵研究站/自演化研究站，铁矿可由采矿机/大型采矿机。下一步应做可切换设备档位/族的 UI 并通过 PlanOptions.forced 或 family 偏好影响规划，而不是继续只靠默认 choose_producer。用户给出的参考网站：https://dsp-calc.pro/ 与 https://factory.ef.yituliu.cn/aef?v=11（尚未分析交互）。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。
