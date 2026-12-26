@@ -51,7 +51,7 @@ inline bool fbcContainsCjk(const QString& s) {
 }
 
 struct PackData {
-    QString key, title, tabTitle;
+    QString key, title, tabTitle, variant, planet;
     QMap<QString, ItemInfo> items;
     QMap<QString, UnitInfo> units;
     QMap<QString, int> category;
@@ -220,7 +220,7 @@ inline fbc::Amounts fbcReadAmounts(const QJsonValue& v) {
     return out;
 }
 
-inline bool fbcLoadPack(const QString& root, const QString& key, PackData& pack, QString* error) {
+inline bool fbcLoadPack(const QString& root, const QString& key, PackData& pack, QString* error, const QString& planetFilter = QString(), const QString& variantKey = QString()) {
     QFile f(QDir(root).filePath(QStringLiteral("packs/%1.json").arg(key)));
     if (!f.open(QIODevice::ReadOnly)) { if (error) *error = QStringLiteral("无法打开 %1").arg(f.fileName()); return false; }
     QJsonParseError pe;
@@ -231,8 +231,12 @@ inline bool fbcLoadPack(const QString& root, const QString& key, PackData& pack,
     }
     QJsonObject rootObj = doc.object();
     pack.key = key;
+    pack.variant = variantKey.isEmpty() ? key : variantKey;
+    pack.planet = planetFilter;
     pack.title = rootObj.value(QStringLiteral("title")).toString(key);
     pack.tabTitle = pack.title;
+    if (planetFilter == QStringLiteral("serpulo")) { pack.title = QStringLiteral("Mindustry 像素工厂 · 塞普罗（Serpulo）"); pack.tabTitle = QStringLiteral("Mindustry · 塞普罗"); }
+    else if (planetFilter == QStringLiteral("erekir")) { pack.title = QStringLiteral("Mindustry 像素工厂 · 埃里克尔（Erekir）"); pack.tabTitle = QStringLiteral("Mindustry · 埃里克尔"); }
     if (key == QStringLiteral("sample")) pack.tabTitle = QStringLiteral("示例");
     if (key == QStringLiteral("cividle") && pack.tabTitle.isEmpty()) pack.tabTitle = QStringLiteral("CivIdle");
     pack.root = root;
@@ -254,6 +258,7 @@ inline bool fbcLoadPack(const QString& root, const QString& key, PackData& pack,
         QJsonObject o = uv.toObject();
         QString id = o.value(QStringLiteral("id")).toString();
         if (id.isEmpty()) continue;
+        if (!planetFilter.isEmpty() && o.value(QStringLiteral("planet")).toString() != planetFilter) continue;
         UnitInfo ui;
         ui.id = id;
         ui.building = o.value(QStringLiteral("building")).toString();
@@ -267,6 +272,18 @@ inline bool fbcLoadPack(const QString& root, const QString& key, PackData& pack,
         rec.construction = fbcReadAmounts(o.value(QStringLiteral("construction")));
         rec.power = o.value(QStringLiteral("power")).toDouble(0.0);
         pack.recipes[id.toStdString()] = rec;
+    }
+    if (!planetFilter.isEmpty()) {
+        // Per-planet virtual pack: keep only items referenced by that planet's recipes/construction costs.
+        QSet<QString> referenced;
+        for (const auto& kv : pack.recipes) {
+            for (const auto& x : kv.second.input) referenced.insert(QString::fromStdString(x.first));
+            for (const auto& x : kv.second.output) referenced.insert(QString::fromStdString(x.first));
+            for (const auto& x : kv.second.construction) referenced.insert(QString::fromStdString(x.first));
+        }
+        for (auto it = pack.items.begin(); it != pack.items.end();) {
+            if (!referenced.contains(it.key())) it = pack.items.erase(it); else ++it;
+        }
     }
     pack.producers = fbc::build_producers(pack.recipes);
     for (const auto& kv : pack.recipes) {

@@ -55,11 +55,20 @@ cmake --build cpp/build/mingw
 - **v0.2 UI 打磨与缺陷修复（goal round 1）**：删去配方书右上角与筛选胶囊重复的五类统计，减少拥挤；暗色主题下打开设置切到「浅色模式」时预览框原先会继承暗色背景导致深色文字不可读，现显式应用浅色预览底；新增建筑/建材为空时隐藏空表并显示居中的友好说明，而不是空白表格；修复「保存 125% 后重启窗口仍按 100% 尺寸创建」的问题，现在启动和应用新缩放时按当前倍率重设窗口并夹紧到实际可用屏幕区域（避免高缩放撑出屏幕）；设置按钮提示快捷键 `Ctrl+,`；结果区技术味过重的标签改为「离线计算 · 即时刷新」；版本徽章更新为原型 0.2。验证：GCC13 编译通过；`--selftest` PASS；离屏截图 100%=1480×920、125% 暗色=1850×1150、DSP 配方书=900×700。
 ### v0.2 仍待做
 
-- Mindustry 两星球混用：`packs/mindustry.json` 仍把 Serpulo 与 Erekir 的配方合在一个包；本轮只在分类上拆出自然物，尚未按星球拆包/标注 `planet`，也未给 UI 做星球切换。
+- ~~Mindustry 两星球混用~~ → **已在 goal round 4 修复**：见下方 v0.4 说明；旧条目仅保留作历史记录。
 - 桑基图尚未迁回 C++/Qt（目前仍只有 KPI/建筑表/建材表）。
 - 各游戏原图标：现有图标来源是 Wiki/官方仓库/客户端提取/自生成 badge；FOUNDRY 116、Satisfactory 全有 Wiki 图、Factorio 17、CivIdle 97、Industry Idle 全部 87、DSP 84、sample 4 仍是生成的 badge 占位，需要后续从各游戏原资源/官方资料补齐。
 - ID 展示目前直接用数据包的物品 id（DSP 为游戏内部数字 id、FOUNDRY `_base_*` 等）；需逐个核对提取脚本是否改写了原游戏标识，再决定显示/映射。
 - 产物与机器只做了大类拆分，机器尚未按冶炼/装配/化工/物流等进一步分类；游戏阶段目标清单目前只补了 DSP，其他游戏需人工/数据补全。
+
+### v0.4 Mindustry 双星球彻底拆分（2026-12-26，goal round 4）
+
+- **数据源依据**：`data/_dl/mindustry_blocks.java` 明确把建筑列表分成 `//crafting`（Serpulo）和 `//crafting - erekir`（Erekir）。之前提取器没有保留这一信息导致两星球配方混在一个包。
+- `tools/extract_mindustry.py`：新增 `EREKIR_BUILDINGS = {silicon-arc-furnace, oxidation-chamber, carbide-crucible, slag-centrifuge, surge-crucible, phase-synthesizer, heat-reactor}`，按 `bid`（建筑 id）判断而非捕获的通用 Java 类名；每个 unit 增加 `planet: serpulo|erekir`。踩坑：第一次按 `cls` 判断导致全部标成 serpulo，已修正并用计数校验。重新生成的 `packs/mindustry.json` 仍 22 物品/18 建筑/18 单元：Serpulo 11 单元、Erekir 7 单元；`tools/check_packs.py mindustry` 仍 OK。
+- C++ `fbcLoadPack` 新增可选 `planetFilter, variantKey`：按 unit 的 `planet` 过滤配方，并把物品表裁剪为该星球配方/建材实际引用的条目。读取 Mindustry 时生成两个独立虚拟包 `mindustry-serpulo`（11 产线、17 物品）与 `mindustry-erekir`（7 产线、12 物品），共用 `icons/mindustry` 资源目录但数据不再混算。
+- 主界面游戏页签从 8 个变为 **9 个**：`Mindustry · 塞普罗`、`Mindustry · 埃里克尔` 各自独立计算/配方书/KPI；不再需要在混合包里猜测星球。截图 `docs/prototype-mindustry-serpulo.png`、`docs/prototype-recipe-book-mindustry-serpulo.png`。
+- 自检：`PACK mindustry-serpulo items=17 units=11 final=6 intermediate=1 natural=10`；`PACK mindustry-erekir items=12 units=7 final=6 intermediate=1 natural=5`；`CHECK mindustry ... splitOk=yes` 验证 E 包不含石墨压机、S 包不含氧化室；S 包无 tungsten/carbide，E 包无 sporePod/plastanium；`PACKS 9`；`SELFTEST PASS`。部署版最小 PATH 复测 PASS，ctest 通过。
+- 仍待核对：Mindustry 两星球共享物品（如 graphite 在 Erekir 数据中无产出线，可能需要共享建筑或官方配方来源）以及完整科技树解锁条件，当前严格按原文件注释分组。
 
 ### v0.3 第一步：开采提示卡片 + 离线资料数据层（2026-12-26，goal round 2）
 

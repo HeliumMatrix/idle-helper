@@ -690,7 +690,7 @@ public:
 
     bool selftest(QString& report) {
         report += QStringLiteral("PACK %1 items=%2 units=%3 final=%4 intermediate=%5 natural=%6 machine=%7 norecipe=%8 localized=%9\n")
-                      .arg(m_pack->key).arg(m_pack->items.size()).arg(m_pack->recipes.size())
+                      .arg(m_pack->variant).arg(m_pack->items.size()).arg(m_pack->recipes.size())
                       .arg(m_pack->countCategory(CatFinal)).arg(m_pack->countCategory(CatIntermediate)).arg(m_pack->countCategory(CatNatural)).arg(m_pack->countCategory(CatMachine)).arg(m_pack->countCategory(CatNoRecipe))
                       .arg(m_pack->localizedCount());
         if (m_pack->key == QStringLiteral("factorio")) {
@@ -1035,8 +1035,24 @@ public:
         if (!dspPage || dspPage->pack()->category.value(QStringLiteral("6001")) != CatFinal || dspPage->pack()->category.value(QStringLiteral("6006")) != CatFinal || dspPage->pack()->category.value(QStringLiteral("5201")) != CatFinal) ok = false;
         PackPage* mdtPage = pageFor(QStringLiteral("mindustry"));
         if (!mdtPage || mdtPage->pack()->category.value(QStringLiteral("copper")) != CatNatural || mdtPage->pack()->category.value(QStringLiteral("sand")) != CatNatural) ok = false;
+        PackPage* erekirPage = nullptr;
+        for (int i = 0; i < m_tabs->count(); ++i) {
+            auto* pp = dynamic_cast<PackPage*>(m_tabs->widget(i));
+            if (pp && pp->pack()->variant == QStringLiteral("mindustry-erekir")) erekirPage = pp;
+        }
+        if (!mdtPage || !erekirPage) ok = false;
+        else {
+            const PackData* sp = mdtPage->pack(); const PackData* ep = erekirPage->pack();
+            const bool planetOk = sp->recipes.size() == 11 && ep->recipes.size() == 7 && sp->items.size() == 17 && ep->items.size() == 12
+                && !sp->recipes.count("oxidation-chamber::HeatProducer") && !ep->recipes.count("graphite-press::GenericCrafter")
+                && !sp->items.contains(QStringLiteral("tungsten")) && !sp->items.contains(QStringLiteral("carbide"))
+                && !ep->items.contains(QStringLiteral("sporePod")) && !ep->items.contains(QStringLiteral("plastanium"))
+                && sp->category.value(QStringLiteral("copper")) == CatNatural && sp->category.value(QStringLiteral("sand")) == CatNatural;
+            report += QStringLiteral("CHECK mindustry serpulo=%1u/%2i erekir=%3u/%4i splitOk=%5\n").arg(uint(sp->recipes.size())).arg(sp->items.size()).arg(uint(ep->recipes.size())).arg(ep->items.size()).arg(planetOk ? QStringLiteral("yes") : QStringLiteral("NO"));
+            if (!planetOk) ok = false;
+        }
         report += QStringLiteral("CHECK foundry steel_mixture=%1 advanced=%2 ; dsp 6001=%3 5201=%4 ; mdt copper=%5 sand=%6\n").arg(foundryPage ? fbcCategoryTitle(foundryPage->pack()->category.value(QStringLiteral("_base_steel_mixture")), true) : QStringLiteral("?")).arg(foundryPage ? fbcCategoryTitle(foundryPage->pack()->category.value(QStringLiteral("_base_advanced_steel_mixture")), true) : QStringLiteral("?")).arg(dspPage ? fbcCategoryTitle(dspPage->pack()->category.value(QStringLiteral("6001")), true) : QStringLiteral("?")).arg(dspPage ? fbcCategoryTitle(dspPage->pack()->category.value(QStringLiteral("5201")), true) : QStringLiteral("?")).arg(mdtPage ? fbcCategoryTitle(mdtPage->pack()->category.value(QStringLiteral("copper")), true) : QStringLiteral("?")).arg(mdtPage ? fbcCategoryTitle(mdtPage->pack()->category.value(QStringLiteral("sand")), true) : QStringLiteral("?"));
-        if (m_tabs->count() != 8) ok = false;
+        if (m_tabs->count() != 9) ok = false;
         report += QStringLiteral("SELFTEST %1\n").arg(ok ? QStringLiteral("PASS") : QStringLiteral("FAIL"));
         return ok;
     }
@@ -1134,6 +1150,19 @@ int main(int argc, char** argv) {
     const QStringList order = {QStringLiteral("foundry"), QStringLiteral("satisfactory"), QStringLiteral("factorio"), QStringLiteral("cividle"), QStringLiteral("industryidle"), QStringLiteral("mindustry"), QStringLiteral("dsp"), QStringLiteral("sample")};
     QVector<PackData> packs;
     for (const QString& key : order) {
+        if (key == QStringLiteral("mindustry")) {
+            // Mindustry v7 has two separate planets/tech trees; never mix Serpulo and Erekir recipes in one planner tab.
+            const QString planets[2] = {QStringLiteral("serpulo"), QStringLiteral("erekir")};
+            for (int j = 0; j < 2; ++j) {
+                PackData p; QString err;
+                if (!fbcLoadPack(root, key, p, &err, planets[j], QStringLiteral("mindustry-") + planets[j])) {
+                    fprintf(stderr, "load pack %s/%s failed: %s\n", key.toUtf8().constData(), planets[j].toUtf8().constData(), err.toUtf8().constData());
+                    return 3;
+                }
+                packs.push_back(p);
+            }
+            continue;
+        }
         PackData p;
         QString err;
         if (!fbcLoadPack(root, key, p, &err)) {

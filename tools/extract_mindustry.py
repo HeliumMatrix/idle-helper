@@ -27,6 +27,13 @@ POWER = re.compile(r'consumePower\(([\d.]+)f?\)')
 LIQUID = re.compile(r'consumeLiquid\(Liquids\.(\w+),\s*([\d.]+)f?\)')
 PAIR = re.compile(r'Items\.(\w+),\s*([\d.]+)')
 
+# Blocks.java 用注释把「crafting」与「crafting - erekir」分开；这里列出会进入配方包的 Erekir 建筑 id（bid），其余默认 Serpulo。
+# 注意正则捕获的 cls 是 Java 类名（GenericCrafter/HeatCrafter 等），不是唯一建筑，必须用 bid 判断。
+EREKIR_BUILDINGS = {
+    'silicon-arc-furnace', 'oxidation-chamber', 'carbide-crucible', 'slag-centrifuge',
+    'surge-crucible', 'phase-synthesizer', 'heat-reactor',
+}
+
 
 def pairs(text):
     return {m.group(1): float(m.group(2)) for m in PAIR.finditer(text or '')}
@@ -74,6 +81,7 @@ def main():
             'construction': cost,
             'power': -float(pw.group(1)) if pw else 0,
             'rate_per_min': per_sec * 60,
+            'planet': 'erekir' if bid in EREKIR_BUILDINGS else 'serpulo',
         })
     pack = {
         'key': 'mindustry',
@@ -82,7 +90,8 @@ def main():
         'features': {'construction': True, 'power': True, 'map': False, 'rate_unit': '每分'},
         'notes': ['数据来自开源仓库 Blocks.java（GPLv3），英文名',
                   '速率按 60 tick = 1 秒换算',
-                  '液体输入按每秒速率 ×60 计入（液体名以 liquid- 开头）'],
+                  '液体输入按每秒速率 ×60 计入（液体名以 liquid- 开头）',
+                  '按 Blocks.java 的 crafting / crafting - erekir 分组标注 planet：serpulo 或 erekir，两星球不再混算'],
         'items': items,
         'buildings': {u['building']: {'zh': u['label_zh']} for u in units},
         'units': units,
