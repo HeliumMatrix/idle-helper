@@ -273,6 +273,11 @@ cmake --build cpp/build/mingw
 - Evospace 原始解析图集只有32px单元格，之前直接保存32px，Qt在125%/160%下放大图标会虚化。`tools/import_evospace_icons.py` 改为用 Pillow `Image.Resampling.NEAREST` 整数最近邻放大到128×128再保存，保持像素风硬边；icons/evospace全部380个重新生成，总大小约541KB，页签 evospace.png 也128px。
 - 验证：380文件全部128×128；重新以 `--pack evospace --scale 125 --screenshot` 离屏渲染成功（46KB PNG），保存 `cpp/docs/prototype-evospace-125.png`；资源变更不改代码，上一轮完整 CTest2/2/selftest PACKS11仍有效。
 
+### v0.37 可复现 Windows 便携发布包（2026-12-26，用户发布请求）
+
+- 用户确认 `cpp-rewrite` 已 push 并要求像之前一样发布下载包。新增 `tools/make_cpp_release.py --version v0.36.0`：从 Release 构建的 `cpp/build/mingw/fbc_qt.exe` 复制为中文 `配平计算器.exe`，打包 `packs/ icons/ knowledge/ docs/ cpp/docs cpp/assets README DISCLAIMER LICENSE CHANGELOG 运行说明.txt`；调用 Qt `windeployqt --release --compiler-runtime --no-opengl-sw --no-system-d3d-compiler` 自包含部署 Qt，显式补 `qoffscreen.dll/qminimal.dll` 与 MinGW `libgcc_s_seh-1/libstdc++-6/libwinpthread-1`；zip level9 与 SHA256SUMS.txt。输出默认在 `../_local/factory-balancing-calculator/release-cpp/` 不污染仓库。
+- 本机产物：`factory-balancing-calculator-v0.36.0-cpp-prototype-win64.zip` 约28.33MB，1642文件、解压49.2MB，sha256 `66d059e286ed1ba25ffe12831d733c205d4d4ffa2ac6c1ae953301ead5072857`；部署版在剥离 Qt/Python 的最小 Windows PATH 下运行 `配平计算器.exe --selftest` 退出0、`PACKS 11`、所有关键 Assertions/SELFTEST PASS，并且 `--pack evospace --scale100 --screenshot` 成功。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。
