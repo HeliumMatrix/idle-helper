@@ -1,0 +1,89 @@
+{
+  "schema": "fbc-device-tiers-v1",
+  "pack": "dsp",
+  "note": "DSP 制造设备族与档位。building 值对应 packs/dsp.json 中 units[].building；未选的族沿用核心自动择优。",
+  "families": [
+    {
+      "key": "smelter",
+      "label": "熔炉",
+      "options": [
+        {
+          "building": "2302",
+          "label": "电弧熔炉"
+        },
+        {
+          "building": "2315",
+          "label": "位面熔炉"
+        },
+        {
+          "building": "2319",
+          "label": "负熵熔炉"
+        }
+      ]
+    },
+    {
+      "key": "assembler",
+      "label": "制造台",
+      "options": [
+        {
+          "building": "2303",
+          "label": "制造台 Mk.I"
+        },
+        {
+          "building": "2304",
+          "label": "制造台 Mk.II"
+        },
+        {
+          "building": "2305",
+          "label": "制造台 Mk.III"
+        },
+        {
+          "building": "2318",
+          "label": "重组式制造台"
+        }
+      ]
+    },
+    {
+      "key": "chemical",
+      "label": "化工厂",
+      "options": [
+        {
+          "building": "2309",
+          "label": "化工厂"
+        },
+        {
+          "building": "2317",
+          "label": "量子化工厂"
+        }
+      ]
+    },
+    {
+      "key": "lab",
+      "label": "研究站",
+      "options": [
+        {
+          "building": "2901",
+          "label": "矩阵研究站"
+        },
+        {
+          "building": "2902",
+          "label": "自演化研究站"
+        }
+      ]
+    },
+    {
+      "key": "mining",
+      "label": "采矿机",
+      "options": [
+        {
+          "building": "2301",
+          "label": "采矿机"
+        },
+        {
+          "building": "2316",
+          "label": "大型采矿机"
+        }
+      ]
+    }
+  ]
+}

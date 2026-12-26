@@ -85,6 +85,11 @@ QFrame#acqCard { background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 
 QLabel#acqTitle { color: #1e3a8a; font-size: {s14}px; font-weight: 700; }
 QLabel#acqBody { color: #475569; font-size: {s12}px; }
 QLabel#acqSource { color: #64748b; font-size: {s11}px; }
+QComboBox { background: #f8fafc; color: #1e293b; border: 1px solid #cbd5e1; border-radius: {s9}px; padding: {s5}px {s9}px; font-size: {s12}px; }
+QComboBox:hover { border-color: #818cf8; }
+QComboBox:focus { border-color: #6366f1; background: #ffffff; }
+QComboBox::drop-down { border: none; width: {s22}px; }
+QComboBox QAbstractItemView { background: #ffffff; color: #1e293b; border: 1px solid #cbd5e1; outline: 0; selection-background-color: #e0e7ff; selection-color: #1e1b4b; }
 )QSS";
     QString css = QString::fromUtf8(tpl);
     QRegularExpression re(QStringLiteral("\\{s(\\d+)\\}"));

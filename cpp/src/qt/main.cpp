@@ -9,6 +9,7 @@
 #include <QApplication>
 #include <QButtonGroup>
 #include <QCheckBox>
+#include <QComboBox>
 #include <QDialog>
 #include <QDoubleSpinBox>
 #include <QFrame>
@@ -557,6 +558,31 @@ public:
         m_expand = new QCheckBox(QStringLiteral("建材也纳入扩建链（最多展开 3 层）"));
         ll->addWidget(m_expand);
         connect(m_expand, &QCheckBox::toggled, this, [this](bool) { runPlan(); });
+        // Optional device-family tier selectors (currently DSP): override only the resources that the selected family can produce.
+        m_families = fbcLoadDeviceFamilies(root, pack->key);
+        if (!m_families.isEmpty()) {
+            ll->addSpacing(S(2));
+            auto* prefTitle = fieldLabel(QStringLiteral("制造设备等级偏好（未选的族自动择优）"));
+            prefTitle->setWordWrap(true);
+            ll->addWidget(prefTitle);
+            for (const DeviceFamily& fam : m_families) {
+                auto* row = new QHBoxLayout;
+                row->setSpacing(S(8));
+                auto* lab = new QLabel(fam.label);
+                lab->setObjectName(QStringLiteral("hint"));
+                lab->setMinimumWidth(S(56));
+                auto* combo = new QComboBox;
+                combo->setCursor(Qt::PointingHandCursor);
+                combo->setToolTip(QStringLiteral("选择该设备族后，可由此族生产的物料会优先用该档设备；其他设备族保持自动，结果表会显示实际使用的产线。"));
+                combo->addItem(QStringLiteral("自动（核心择优）"), QString());
+                for (const DeviceOption& o : fam.options) combo->addItem(o.label, o.building);
+                connect(combo, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](int) { runPlan(); });
+                m_familyCombos.push_back(combo);
+                row->addWidget(lab);
+                row->addWidget(combo, 1);
+                ll->addLayout(row);
+            }
+        }
         ll->addSpacing(S(4));
         auto* divider = new QFrame;
         divider->setObjectName(QStringLiteral("divider"));
@@ -752,6 +778,29 @@ public:
             report += QStringLiteral("FACTORIO acquisition compact=%1 expanded=%2\n").arg(compactOk ? QStringLiteral("ok") : QStringLiteral("FAIL")).arg(expandedOk ? QStringLiteral("ok") : QStringLiteral("FAIL"));
             if (!compactOk || !expandedOk) return false;
         }
+        if (m_pack->key == QStringLiteral("dsp")) {
+            auto findCombo = [&](const QString& key) -> QComboBox* { for (int i = 0; i < m_familyCombos.size() && i < m_families.size(); ++i) if (m_families[i].key == key) return m_familyCombos[i]; return nullptr; };
+            QComboBox* asmCombo = findCombo(QStringLiteral("assembler"));
+            QComboBox* smCombo = findCombo(QStringLiteral("smelter"));
+            if (!asmCombo || !smCombo) return false;
+            const int markIdx = asmCombo->findData(QStringLiteral("2303"));
+            const int negIdx = smCombo->findData(QStringLiteral("2319"));
+            if (markIdx < 0 || negIdx < 0) return false;
+            asmCombo->setCurrentIndex(markIdx);
+            selectTargetForTest(QStringLiteral("1201")); m_qty->setValue(10); runPlan();
+            const bool asmOk = m_last.builds.count("2303::5") > 0 && !m_last.builds.count("2304::5") && !m_last.builds.count("2305::5") && !m_last.builds.count("2318::5");
+            report += QStringLiteral("DSP device tier assembler=Mk.I -> gear producer 2303::5=%1 (Mk.II/III/重组 excluded=%2) buildings=%3\n").arg(asmOk ? QStringLiteral("yes") : QStringLiteral("NO")).arg(asmOk ? QStringLiteral("yes") : QStringLiteral("NO")).arg(m_last.total_buildings());
+            asmCombo->setCurrentIndex(0);
+            smCombo->setCurrentIndex(negIdx);
+            selectTargetForTest(QStringLiteral("1101")); m_qty->setValue(10); runPlan();
+            const bool smOk = m_last.builds.count("2319::1") > 0 && !m_last.builds.count("2302::1") && !m_last.builds.count("2315::1");
+            report += QStringLiteral("DSP device tier smelter=负熵 -> iron ingot producer 2319::1=%1 (电弧/位面 excluded=%2) buildings=%3\n").arg(smOk ? QStringLiteral("yes") : QStringLiteral("NO")).arg(smOk ? QStringLiteral("yes") : QStringLiteral("NO")).arg(m_last.total_buildings());
+            smCombo->setCurrentIndex(0);
+            selectTargetForTest(QStringLiteral("1201")); m_qty->setValue(10); runPlan();
+            const bool autoUsesAlt = m_last.builds.count("2303::5") == 0 && (m_last.builds.count("2304::5") || m_last.builds.count("2305::5") || m_last.builds.count("2318::5"));
+            report += QStringLiteral("DSP device tier reset to auto -> gear uses higher-tier producer=%1\n").arg(autoUsesAlt ? QStringLiteral("yes") : QStringLiteral("no"));
+            if (!asmOk || !smOk) return false;
+        }
         if (m_pack->key == QStringLiteral("sample")) {
             selectTargetForTest(QStringLiteral("gear"));
             m_qty->setValue(10);
@@ -846,7 +895,20 @@ private:
         targets[m_targetId.toStdString()] = m_qty->value();
         fbc::PlanOptions opt;
         opt.expand_materials = m_expand->isChecked();
+        m_forced.clear();
+        for (QComboBox* combo : m_familyCombos) {
+            const QString building = combo->currentData().toString();
+            if (building.isEmpty()) continue;
+            for (const auto& kv : m_pack->producers) {
+                for (const auto& cand : kv.second) {
+                    auto uit = m_pack->units.find(QString::fromStdString(cand));
+                    if (uit != m_pack->units.end() && uit->building == building) { m_forced[kv.first] = cand; break; }
+                }
+            }
+        }
+        if (!m_forced.empty()) opt.forced = &m_forced;
         m_last = fbc::plan(m_pack->recipes, m_pack->producers, targets, opt);
+
         m_hasPlan = true;
         const ItemInfo& inf = m_pack->info(m_targetId);
         QString display = inf.primary().isEmpty() ? m_targetId : inf.primary();
@@ -972,6 +1034,9 @@ private:
     QTabWidget* m_viewTabs = nullptr;
     SankeyWidget* m_sankey = nullptr;
     AcquisitionMap m_acq;
+    QVector<DeviceFamily> m_families;
+    QVector<QComboBox*> m_familyCombos;
+    fbc::Forced m_forced;
     QFrame* m_acqCard = nullptr;
     QLabel* m_acqTitle = nullptr;
     QLabel* m_acqBody = nullptr;

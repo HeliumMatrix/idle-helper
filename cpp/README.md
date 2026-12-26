@@ -99,6 +99,14 @@ cmake --build cpp/build/mingw
 - 新计数 DSP 172 = final 48 + intermediate 81 + natural 7 + machine 35 + norecipe 0 + special 1。自检 `CHECK dsp stages 6001..6006=Lv1..Lv6 ok=yes ; final=48 special=1`；其余 Factorio/Sankey/Mindustry/sample selftest 全部保持 PASS。截图 `cpp/docs/prototype-recipe-book-dsp-special.png`。
 - 尚未实现：用户建议的「制造设备不同等级选择选项卡」。核对数据 DSP 164 个有产出的物品里 160 个有多个候选生产者：如铁块可由电弧熔炉/位面熔炉/负熵熔炉，齿轮可由制造台 Mk.I/Mk.II/Mk.III/重组式制造台，塑料可由化工厂/量子化工厂，矩阵可由矩阵研究站/自演化研究站，铁矿可由采矿机/大型采矿机。下一步应做可切换设备档位/族的 UI 并通过 PlanOptions.forced 或 family 偏好影响规划，而不是继续只靠默认 choose_producer。用户给出的参考网站：https://dsp-calc.pro/ 与 https://factory.ef.yituliu.cn/aef?v=11（尚未分析交互）。
 
+### v0.8 DSP 制造设备等级选择器（2026-12-26，goal round 7）
+
+- 新增 `knowledge/device_tiers/dsp.json`（schema `fbc-device-tiers-v1`）：5 个设备族与档位——熔炉（电弧 2302 / 位面 2315 / 负熵 2319）、制造台（Mk.I 2303 / Mk.II 2304 / Mk.III 2305 / 重组式 2318）、化工厂（化工厂 2309 / 量子化工厂 2317）、研究站（矩阵研究站 2901 / 自演化研究站 2902）、采矿机（采矿机 2301 / 大型采矿机 2316）。
+- `fbcLoadDeviceFamilies` 读取 cfg；DSP 页左侧新增 5 个下拉选择器，默认「自动（核心择优）」，可按设备族分别指定档位，修改立即重算。`runPlan` 根据选项构建 `fbc::Forced`（资源 id → 该族对应产线 unit），传给已有 `PlanOptions.forced`，不影响未选设备族的配方，也不修改核心算法。
+- 自检：制造台选 Mk.I 后规划齿轮 1201×10：`2303::5` 存在、Mk.II/III/重组产线全部排除；熔炉选负熵后规划铁块 1101×10：`2319::1` 存在、电弧/位面排除；两项恢复自动后齿轮重新使用高阶产线。报告 `DSP device tier ...` 全部符合；Factorio/Sankey/Mindustry/sample 既有检查仍 PASS。
+- 界面实测截图 1480×920：DSP 左侧 5 个下拉后主按钮紫色区域 y=787–836 仍在窗口内，未挤出屏幕。截图 `cpp/docs/prototype-dsp-device-tiers.png`。
+- 局限：仅 DSP 配了设备族数据；`plan_best` 的自动局部搜索未在 UI 启用，当前自动仍是核心 `choose_producer` 规则；建材自产展开使用默认选线不受设备偏好影响；尚未分析用户给的 dsp-calc.pro / yituliu 参照站。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。

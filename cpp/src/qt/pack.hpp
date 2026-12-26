@@ -376,6 +376,33 @@ inline AcquisitionMap fbcLoadAcquisition(const QString& root, const QString& pac
     return out;
 }
 
+struct DeviceOption { QString building, label; };
+struct DeviceFamily { QString key, label; QVector<DeviceOption> options; };
+
+inline QVector<DeviceFamily> fbcLoadDeviceFamilies(const QString& root, const QString& packKey) {
+    QVector<DeviceFamily> out;
+    QFile f(QDir(root).filePath(QStringLiteral("knowledge/device_tiers/%1.json").arg(packKey)));
+    if (!f.open(QIODevice::ReadOnly)) return out;
+    QJsonParseError pe;
+    QJsonDocument doc = QJsonDocument::fromJson(f.readAll(), &pe);
+    if (pe.error != QJsonParseError::NoError || !doc.isObject()) return out;
+    QJsonArray arr = doc.object().value(QStringLiteral("families")).toArray();
+    for (const QJsonValue& fv : arr) {
+        QJsonObject fo = fv.toObject();
+        DeviceFamily fam;
+        fam.key = fo.value(QStringLiteral("key")).toString();
+        fam.label = fo.value(QStringLiteral("label")).toString();
+        QJsonArray opts = fo.value(QStringLiteral("options")).toArray();
+        for (const QJsonValue& ov : opts) {
+            QJsonObject oo = ov.toObject();
+            DeviceOption o; o.building = oo.value(QStringLiteral("building")).toString(); o.label = oo.value(QStringLiteral("label")).toString();
+            if (!o.building.isEmpty()) fam.options.push_back(o);
+        }
+        if (!fam.options.isEmpty()) out.push_back(fam);
+    }
+    return out;
+}
+
 inline QString fbcDefaultTarget(const PackData& pack) {
     for (auto it = pack.items.constBegin(); it != pack.items.constEnd(); ++it) {
         if (pack.category.value(it.key()) == CatFinal && it.value().hasZh) return it.key();
