@@ -32,6 +32,7 @@ struct ItemInfo {
     bool zhFromOfficialWiki = false;
     QString sourceCategory;   // optional category label from upstream dataset (e.g. Endfield endfield_category)
     bool isBaseResource = false;
+    int categoryOverride = -1;   // optional explicit per-game category from pack data / knowledge overrides
     QString zhSourceTitle;
     int zhSourceRevision = 0;
     QString primary() const {
@@ -57,6 +58,9 @@ inline bool fbcContainsCjk(const QString& s) {
 
 struct PackData {
     QString key, title, tabTitle, variant, planet;
+    QString group;          // tabs with the same group (planets / recipe books / mods of one game) can merge into one tab
+    QString groupTitle;     // label used for the merged tab
+    QString variantLabel;   // label shown in the merged tab's recipe-book switcher
     QString dataVersion;
     bool hasPowerModel = true;
     bool hasConstructionModel = true;
@@ -95,6 +99,39 @@ struct PackData {
         for (auto it = items.constBegin(); it != items.constEnd(); ++it) if (it.value().hasZh) ++n;
         return n;
     }
+    // Per-game category wording: each game has its own natural resources / facilities / stage goals.
+    QString categoryTitle(int cat) const {
+        const bool mdt = (key == QStringLiteral("mindustry"));
+        const bool endf = (key == QStringLiteral("endfield"));
+        const bool dsp = (key == QStringLiteral("dsp"));
+        const bool foundry = (key == QStringLiteral("foundry"));
+        switch (cat) {
+        case CatFinal:
+            if (dsp) return QStringLiteral("最终产物 / 科研矩阵（阶段目标）");
+            if (foundry) return QStringLiteral("成品 / 最终产物");
+            return QStringLiteral("最终产物 / 阶段目标");
+        case CatIntermediate:
+            if (dsp) return QStringLiteral("中间产物 / 材料与部件");
+            if (foundry) return QStringLiteral("中间产物 / 半成品");
+            return QStringLiteral("中间产物");
+        case CatNatural:
+            if (mdt) return QStringLiteral("自然资源（自然方块）");
+            if (endf) return QStringLiteral("自然资源（野生 / 种植 / 抽取）");
+            if (dsp) return QStringLiteral("自然资源（矿物 / 流体 / 采集物）");
+            if (foundry) return QStringLiteral("自然资源（矿石 / 液体 / 气体）");
+            return QStringLiteral("自然资源");
+        case CatMachine:
+            if (endf) return QStringLiteral("设施与建筑");
+            if (dsp) return QStringLiteral("建筑 / 物流 / 电力设施");
+            if (foundry) return QStringLiteral("建筑与机器");
+            return QStringLiteral("建筑与机器");
+        case CatSpecial:
+            if (dsp) return QStringLiteral("特殊获取（黑雾矩阵，不可合成）");
+            return QStringLiteral("特殊获取（不可合成）");
+        default:
+            return QStringLiteral("暂无配方");
+        }
+    }
 };
 
 inline QString fbcFmtNum(double v) {
@@ -111,10 +148,21 @@ inline QString fbcCategoryTitle(int cat, bool rawIsInput) {
     Q_UNUSED(rawIsInput);
     if (cat == CatFinal) return QStringLiteral("最终产物 / 阶段目标");
     if (cat == CatIntermediate) return QStringLiteral("中间产物");
-    if (cat == CatNatural) return QStringLiteral("自然资源（自然方块）");
+    if (cat == CatNatural) return QStringLiteral("自然资源");
     if (cat == CatMachine) return QStringLiteral("建筑与机器");
     if (cat == CatSpecial) return QStringLiteral("特殊获取（不可合成）");
     return QStringLiteral("暂无配方");
+}
+
+inline int fbcParseCategory(const QString& s) {
+    const QString v = s.trimmed().toLower();
+    if (v == QStringLiteral("final") || v == QStringLiteral("finished")) return CatFinal;
+    if (v == QStringLiteral("intermediate")) return CatIntermediate;
+    if (v == QStringLiteral("natural") || v == QStringLiteral("raw")) return CatNatural;
+    if (v == QStringLiteral("machine") || v == QStringLiteral("building")) return CatMachine;
+    if (v == QStringLiteral("special")) return CatSpecial;
+    if (v == QStringLiteral("norecipe") || v == QStringLiteral("none")) return CatNoRecipe;
+    return -1;
 }
 
 inline bool fbcIsStageTarget(const QString& packKey, const QString& id) {
@@ -278,8 +326,14 @@ inline bool fbcLoadPack(const QString& root, const QString& key, PackData& pack,
     pack.planet = planetFilter;
     pack.title = rootObj.value(QStringLiteral("title")).toString(key);
     pack.tabTitle = pack.title;
-    if (planetFilter == QStringLiteral("serpulo")) { pack.title = QStringLiteral("Mindustry 像素工厂 · 塞普罗（Serpulo）"); pack.tabTitle = QStringLiteral("Mindustry · 塞普罗"); }
-    else if (planetFilter == QStringLiteral("erekir")) { pack.title = QStringLiteral("Mindustry 像素工厂 · 埃里克尔（Erekir）"); pack.tabTitle = QStringLiteral("Mindustry · 埃里克尔"); }
+    pack.group = rootObj.value(QStringLiteral("group")).toString();
+    pack.groupTitle = rootObj.value(QStringLiteral("group_title")).toString();
+    pack.variantLabel = rootObj.value(QStringLiteral("variant_label")).toString();
+    if (planetFilter == QStringLiteral("serpulo")) { pack.title = QStringLiteral("Mindustry 像素工厂 · 塞普罗（Serpulo）"); pack.tabTitle = QStringLiteral("Mindustry · 塞普罗"); pack.group = QStringLiteral("mindustry"); pack.groupTitle = QStringLiteral("Mindustry 像素工厂"); pack.variantLabel = QStringLiteral("塞普罗（Serpulo）"); }
+    else if (planetFilter == QStringLiteral("erekir")) { pack.title = QStringLiteral("Mindustry 像素工厂 · 埃里克尔（Erekir）"); pack.tabTitle = QStringLiteral("Mindustry · 埃里克尔"); pack.group = QStringLiteral("mindustry"); pack.groupTitle = QStringLiteral("Mindustry 像素工厂"); pack.variantLabel = QStringLiteral("埃里克尔（Erekir）"); }
+    if (pack.group.isEmpty()) pack.group = key;
+    if (pack.groupTitle.isEmpty()) pack.groupTitle = pack.title;
+    if (pack.variantLabel.isEmpty()) pack.variantLabel = pack.tabTitle;
     if (key == QStringLiteral("endfield")) pack.tabTitle = QStringLiteral("终末地");
     if (key == QStringLiteral("sample")) pack.tabTitle = QStringLiteral("示例");
     if (key == QStringLiteral("cividle") && pack.tabTitle.isEmpty()) pack.tabTitle = QStringLiteral("CivIdle");
@@ -300,6 +354,7 @@ inline bool fbcLoadPack(const QString& root, const QString& key, PackData& pack,
         info.hasZh = !info.zh.isEmpty() && fbcContainsCjk(info.zh);
         info.sourceCategory = o.value(QStringLiteral("endfield_category")).toString();
         info.isBaseResource = o.value(QStringLiteral("is_base_resource")).toBool(false);
+        info.categoryOverride = fbcParseCategory(o.value(QStringLiteral("category")).toString());
         pack.items.insert(info.id, info);
     }
     // Optional reviewed translation overrides (e.g. official wiki zh pages), kept separate from extraction data.
@@ -369,7 +424,8 @@ inline bool fbcLoadPack(const QString& root, const QString& key, PackData& pack,
         bool used = pack.usedAsInput.contains(id);
         int cat;
         const QString display = it.value().primary();
-        if (fbcIsStageTarget(pack.key, id)) cat = CatFinal;
+        if (it.value().categoryOverride >= 0) cat = it.value().categoryOverride;   // explicit per-game category wins over heuristics
+        else if (fbcIsStageTarget(pack.key, id)) cat = CatFinal;
         else if (pack.key == QStringLiteral("dsp") && id == QStringLiteral("5201")) cat = CatSpecial;  // Dark Fog matrix: no producer in data, special/non-craftable
         else if (pack.key == QStringLiteral("mindustry") && fbcIsMindustryNatural(id)) cat = CatNatural;
         else if (pack.key == QStringLiteral("endfield") && (it.value().sourceCategory == QStringLiteral("natural_resource") || it.value().sourceCategory == QStringLiteral("collection_material"))) cat = CatNatural;  // upstream official category: farmed seeds/crops/liquids plus wild resources
@@ -417,7 +473,12 @@ inline AcquisitionMap fbcLoadAcquisition(const QString& root, const QString& pac
     return out;
 }
 
-struct DeviceOption { QString building, label; };
+struct DeviceOption { QString building, label; double speed = 0.0; double powerKw = 0.0; QString note; QString displayLabel() const {
+        QString s = label;
+        if (speed > 0.0) s += QStringLiteral(" · 速度 ×%1").arg(fbcFmtNum(speed));
+        if (powerKw > 0.0) s += QStringLiteral(" · %1 kW").arg(fbcFmtNum(powerKw));
+        return s;
+    } };
 struct DeviceFamily { QString key, label; QVector<DeviceOption> options; };
 
 inline QVector<DeviceFamily> fbcLoadDeviceFamilies(const QString& root, const QString& packKey) {
@@ -437,6 +498,7 @@ inline QVector<DeviceFamily> fbcLoadDeviceFamilies(const QString& root, const QS
         for (const QJsonValue& ov : opts) {
             QJsonObject oo = ov.toObject();
             DeviceOption o; o.building = oo.value(QStringLiteral("building")).toString(); o.label = oo.value(QStringLiteral("label")).toString();
+            o.speed = oo.value(QStringLiteral("speed")).toDouble(0.0); o.powerKw = oo.value(QStringLiteral("power_kw")).toDouble(0.0); o.note = oo.value(QStringLiteral("note")).toString();
             if (!o.building.isEmpty()) fam.options.push_back(o);
         }
         if (!fam.options.isEmpty()) out.push_back(fam);

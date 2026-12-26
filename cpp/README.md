@@ -285,6 +285,23 @@ cmake --build cpp/build/mingw
 - SFX 行为：首次运行校验载荷 SHA256、解压到带哈希的独立缓存目录并写 `.ready`，之后直接复用；支持 `--extract-only`（仅解压不启动，便于验证）、`--where`，其余参数透传原样给 `配平计算器.exe`；防目录穿越检查沿用旧版。
 - 实测：本机 SFX `--extract-only` 退出0，缓存 `cpp-portable-1cb913c5baa6` 共1643文件含 Qt qwindows/qoffscreen DLL与主 exe；以仅 Windows 系统 PATH、无 Qt/Python 启动缓存内 exe `--selftest`：退出0、PACKS11、SELFTEST PASS。最终 zip/sfx 的 SHA256 以 Release 附件 SHA256SUMS.txt 为准（避免包内文档自引用漂移）。
 
+### v0.39 用户实测反馈批量落地（2026-12-26，本地提交，未发布）
+
+- **标题与示例**：`packs/foundry.json` 标题改为「FOUNDRY 铸造厂」；示例数据包 `sample.json` 不再作为游戏页签出现，只保留为离屏自检的隐藏回归夹具（启动根目录哨兵仍存在）。
+- **DSP 真实物品/建筑图标**：新增 `tools/import_dsp_icons.py` 与快照 `data/_dl/dsp_calc_icons/Vanilla/`，从同一 MulanPSL-2.0 上游 dsp-calc 的 `icon/Vanilla` 导入全部 172 个物品 + 35 个建筑的彩色 80×80 游戏图标，替换 88 个白色线稿 sprite 与 84 个文字徽章；详见 `docs/DSP_DATA.md`。
+- **DSP 电力建模与速度纠正**：`tools/extract_dsp.py` 从 `items[].Speed / WorkEnergyPerTick` 读取机器速度与额定耗电（kW=×60/1000），`features.power=true`，`units[].power` 为负 kW；重组式制造台/自演化研究站按上游 Speed 纠正为 3×（旧硬编码 2/1，148 个 unit 速率更新）。建筑造价上游缺失，仍诚实显示 —。实测「宇宙矩阵(白糖) 6006×100」：424 座、-1,369,200 kW、副产物净富余 0（联产氢被内部消耗完）、建材卡为 —，写入自检 `DSP plan 6006 ...`。
+- **设备等级与合成速率**：`DeviceOption` 支持 `speed / power_kw / note`；DSP 五族下拉每项显示速度倍率与额定 kW，并加「合成速率说明」提示；新增 `knowledge/device_tiers/foundry.json`（装配机 I/II/III 速度 1/1.5/2），自检 `DEVICE_TIERS foundry ... ok=yes`。
+- **页签手势**：新增 `FbcTabBar/FbcTabWidget`。移除滚动小箭头；短拖/滑动切换相邻页签；按住约 1 秒时在指针处绘制环形蓄力条（满环打勾变绿），蓄满后拖动才重排页签。自检 `TABS gesture: swipeChangesCurrent=yes holdMs=1000 ringArmed=yes holdDragReorders=yes`。
+- **同游戏多配方书合并**：新增 `PackHost` 堆叠宿主与页签下方「配方书 / 星球」下拉框。默认 Mindustry 塞普罗/埃里克尔合并为一个页签，在其中切换、各自保留状态；`设置 → 外观与缩放` 新增「允许全部拆分显示」默认关闭（QSettings `splitPacks`）。数据包可用可选 `group / group_title / variant_label` 让 Mod 等加入同组。自检 `PACK_GROUPS defaultMerged: tabs=9 rawPages=10 ... ok` 与 `splitSetting: tabs=10 ... ok`。
+- **设置重构**：新增 `PreferencesDialog`（旧 SettingsDialog 保留未用）。三个分页：外观与缩放（主题/缩放/预览/页签分组）、快捷键与操作（全部快捷键可编辑、清空即禁用、重名先到先得；操作方式说明）、关于（逐按钮解释主界面功能、计算口径与限制）。所有快捷键集中到 MainWindow，`rebuildShortcuts()` 支持禁用/自定义并即时生效。自检 `SETTINGS tabs=3 aboutGlossary=ok`、`SHORTCUTS customizable ... ok`。
+- **滚轮防误触**：Qt 下拉框/数值框/滑杆默认响应滚轮并非有意功能；新增 `WheelGuard` 吞掉数量框、全部设备下拉框、配方书切换下拉与设置缩放滑杆的滚轮事件。自检 `WHEEL guard: qtyUnchanged=yes deviceComboUnchanged=yes sliderUnchanged=yes ok`。
+- **配方书图标网格**：RecipeBookDialog 增加「列表视图 / 图标网格」切换（48px 图标、112px 网格单元、QSettings `recipeBookView` 记住选择；搜索/分类胶囊共用筛选；未汉化仍标琥珀色）；CLI 新增 `--book-view grid`。自检 `BOOK view toggle: listItems=172 gridItems=172 ... ok`。
+- **明细视图层级排列**：建筑表按从目标向下游的深度排序（◎目标层 → ↳ 上游第 N 层，用全角空格缩进），同层再按数量降序；建材自产线排在主链之后；提示文字改为「按上下游层级排列」。新增 `unitDepths()` 仅用于展示不改核心算法。自检 `DETAIL hierarchy sample gear x10: order=assembler::gear > smelter::plate > mine::ore result=ok`。
+- **分类与文案**：`PackData::categoryTitle()` 为 DSP/FOUNDRY/Endfield/Mindustry 等提供各自的分类名称（如 DSP 科研矩阵阶段目标、黑雾特殊获取，FOUNDRY 矿石/液体/气体自然资源），配方书分组标题沿用；物品数据可选 `category` 字段显式覆盖启发式（`final/intermediate/natural/machine/norecipe/special`）。
+- **视觉清理**：移除左侧配置卡中无说明的 `QFrame#divider` 横线；副产物口径提示更明确为「净富余」；底部过时文案更新。
+- **验证**：GCC13/Qt6.8.3 构建通过；CTest **2/2 passed**（core、offscreen Qt selftest 全部旧断言 + 上述新断言 PASS，约 11s）；`python tools/check_packs.py dsp` OK；旧版 `python -m unittest discover -s tests -q` **113 tests OK**；离屏渲染 DSP 主界面、DSP 图标网格配方书、Mindustry 合并页签、DSP 桑基图均成功。
+- **尚未完成（用户反馈的后续项）**：更多游戏的汉化与社区汉化包核对；更多游戏获取提示/本地安装游戏语言资料挖掘；FOUNDRY/CivIdle/IndustryIdle/Factorio 的剩余徽章图标；更细的每游戏独立分类数据（本轮仅设施+标题+显式覆盖，未逐物品审计）；DSP 建筑造价上游缺失；Evospace/Endfield 等更多设备族的档位选择；未打包/推送/发布。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。

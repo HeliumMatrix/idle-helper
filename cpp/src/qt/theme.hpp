@@ -65,6 +65,10 @@ QTreeWidget { background: transparent; border: none; outline: 0; font-size: {s13
 QTreeWidget::item { padding: {s6}px {s4}px; border-radius: {s8}px; }
 QTreeWidget::item:selected { background: #e0e7ff; color: #1e1b4b; }
 QTreeWidget::item:hover:!selected { background: #f8fafc; }
+QListWidget#recipeGrid { background: transparent; border: none; outline: 0; font-size: {s12}px; }
+QListWidget#recipeGrid::item { color: #1e293b; border: 1px solid transparent; border-radius: {s12}px; padding: {s6}px {s2}px; }
+QListWidget#recipeGrid::item:hover { background: #f8fafc; border-color: #e2e8f0; }
+QListWidget#recipeGrid::item:selected { background: #e0e7ff; border-color: #818cf8; color: #1e1b4b; }
 QHeaderView::section:first { padding-left: {s8}px; }
 QScrollBar:vertical { background: transparent; width: {s10}px; margin: 0; }
 QScrollBar::handle:vertical { background: #cbd5e1; border-radius: {s5}px; min-height: {s30}px; }

@@ -1,7 +1,7 @@
 {
   "schema": "fbc-device-tiers-v1",
   "pack": "dsp",
-  "note": "DSP 制造设备族与档位。building 值对应 packs/dsp.json 中 units[].building；未选的族沿用核心自动择优。",
+  "note": "DSP 制造设备族与档位。building 对应 packs/dsp.json units[].building；speed = 上游 items[].Speed（相对基准速度倍率），power_kw = WorkEnergyPerTick×60/1000 额定耗电。未选的族沿用核心自动择优。",
   "families": [
     {
       "key": "smelter",
@@ -9,15 +9,21 @@
       "options": [
         {
           "building": "2302",
-          "label": "电弧熔炉"
+          "label": "电弧熔炉",
+          "speed": 1,
+          "power_kw": 360
         },
         {
           "building": "2315",
-          "label": "位面熔炉"
+          "label": "位面熔炉",
+          "speed": 2,
+          "power_kw": 1440
         },
         {
           "building": "2319",
-          "label": "负熵熔炉"
+          "label": "负熵熔炉",
+          "speed": 3,
+          "power_kw": 2880
         }
       ]
     },
@@ -27,19 +33,27 @@
       "options": [
         {
           "building": "2303",
-          "label": "制造台 Mk.I"
+          "label": "制造台 Mk.I",
+          "speed": 0.75,
+          "power_kw": 270
         },
         {
           "building": "2304",
-          "label": "制造台 Mk.II"
+          "label": "制造台 Mk.II",
+          "speed": 1,
+          "power_kw": 540
         },
         {
           "building": "2305",
-          "label": "制造台 Mk.III"
+          "label": "制造台 Mk.III",
+          "speed": 1.5,
+          "power_kw": 1080
         },
         {
           "building": "2318",
-          "label": "重组式制造台"
+          "label": "重组式制造台",
+          "speed": 3,
+          "power_kw": 2700
         }
       ]
     },
@@ -49,11 +63,15 @@
       "options": [
         {
           "building": "2309",
-          "label": "化工厂"
+          "label": "化工厂",
+          "speed": 1,
+          "power_kw": 720
         },
         {
           "building": "2317",
-          "label": "量子化工厂"
+          "label": "量子化工厂",
+          "speed": 2,
+          "power_kw": 2160
         }
       ]
     },
@@ -63,11 +81,15 @@
       "options": [
         {
           "building": "2901",
-          "label": "矩阵研究站"
+          "label": "矩阵研究站",
+          "speed": 1,
+          "power_kw": 480
         },
         {
           "building": "2902",
-          "label": "自演化研究站"
+          "label": "自演化研究站",
+          "speed": 3,
+          "power_kw": 1920
         }
       ]
     },
@@ -77,11 +99,15 @@
       "options": [
         {
           "building": "2301",
-          "label": "采矿机"
+          "label": "采矿机",
+          "speed": 0.5,
+          "power_kw": 420
         },
         {
           "building": "2316",
-          "label": "大型采矿机"
+          "label": "大型采矿机",
+          "speed": 1,
+          "power_kw": 2940
         }
       ]
     }

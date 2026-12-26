@@ -7,7 +7,8 @@
     dsp_vanilla.json   （recipes + items）
     dsp_buildings.json （建筑名与 itemId 对照）
 
-已知简化：机器速度按 1 计；增产剂（Proliferator）未纳入；建筑造价未收录。
+已建模：机器速度与额定耗电取自 Vanilla.json items[].Speed / WorkEnergyPerTick（kW = ×60/1000）。
+仍未建模：增产剂（Proliferator）未参与核心计划；建筑造价上游未提供，继续显示 — 而不是 0。
 """
 import json
 import os
@@ -70,6 +71,11 @@ def main():
     for fid, name in fallback.items():
         bld_names.setdefault(fid, name)
 
+    # Building power/speed metadata: WorkEnergyPerTick is energy per 60Hz tick; ×60/1000 gives kW.
+    item_meta = {}
+    for it in vanilla.get('items') or []:
+        item_meta[int(it['ID'])] = it
+
     items, units = {}, []
     for rec in vanilla.get('recipes') or []:
         t = float(rec.get('TimeSpend') or 0)
@@ -91,7 +97,10 @@ def main():
             # 不能进正常产线图，否则规划器会直接"变"出成品
             if fac in (0, 1):
                 continue
-            per_min = 3600.0 / t * MACHINE_SPEED.get(fac, 1.0)
+            meta = item_meta.get(fac, {})
+            speed = float(meta.get('Speed') or MACHINE_SPEED.get(fac, 1.0))
+            power_kw = round(float(meta.get('WorkEnergyPerTick') or 0.0) * 60.0 / 1000.0, 6)
+            per_min = 3600.0 / t * speed
             ins_m = {str(k): round(v * per_min, 6) for k, v in ins.items()}
             outs_m = {str(k): round(v * per_min, 6) for k, v in outs.items()}
             for k in list(ins_m) + list(outs_m):
@@ -105,7 +114,10 @@ def main():
                 'input': ins_m,
                 'output': outs_m,
                 'construction': {},
-                'power': 0,
+                # Rated equipment consumption (kW); core power = negative = consuming. Generators/grid losses are not modeled.
+                'power': (-power_kw if power_kw > 0.0 else 0.0),
+                'rated_power_kw': power_kw,
+                'machine_speed': speed,
                 # 可喷增产剂的等级：0 = 不能喷（采矿/无中生有配方）
                 'proliferate_level': int(rec.get('Proliferator') or 0),
             })
@@ -114,14 +126,18 @@ def main():
         'key': 'dsp',
         'title': '戴森球计划 DSP',
         'title_en': 'DSP',
-        'features': {'construction': False, 'power': False, 'map': False,
+        'features': {'construction': False, 'power': True, 'map': False,
                      'rate_unit': '每分'},
-        'notes': ['数据来自 dsp-calc 开源数据集（MulanPSL-2.0）',
-                  '机器速度按档位：Mk.I 0.75 / Mk.II 1 / Mk.III 1.5 / 重组 2；'
+        'notes': ['数据来自 dsp-calc 开源数据集（MulanPSL-2.0）；物品/建筑图标来自同一上游 icon/Vanilla 图标集',
+                  '机器速度取自上游 items[].Speed：制造台 Mk.I 0.75 / Mk.II 1 / Mk.III 1.5 / 重组 3；'
                   '电弧 1 / 位面 2 / 负熵 3；化工 1 / 量子化工 2',
-                  '增产剂通过界面「增益」下拉模拟（生产/速度两种模式）；建筑造价未收录'],
+                  '电力已建模：仅计生产设备的额定耗电（WorkEnergyPerTick×60/1000 kW，自耗为负）；发电设备、电网与待机损耗未建模',
+                  '建材造价上游未提供，继续显示 —；副产物为额定产能下的理论富余量，不计入供给'],
         'items': items,
-        'buildings': {str(k): {'zh': v} for k, v in sorted(bld_names.items())},
+        'buildings': {str(k): {'zh': v,
+                              **({'power_kw': round(float(item_meta[int(k)].get('WorkEnergyPerTick') or 0.0) * 60.0 / 1000.0, 6)} if int(k) in item_meta and 'WorkEnergyPerTick' in item_meta[int(k)] else {}),
+                              **({'speed': float(item_meta[int(k)].get('Speed'))} if int(k) in item_meta and item_meta[int(k)].get('Speed') is not None else {})}
+                      for k, v in sorted(bld_names.items())},
         'units': units,
         'goals': {},
         # 增产剂：生产模式只加产出，速度模式输入输出同时放大

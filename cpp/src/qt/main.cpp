@@ -14,13 +14,21 @@
 #include <QCloseEvent>
 #include <QDialog>
 #include <QDoubleSpinBox>
+#include <QElapsedTimer>
+#include <QEvent>
 #include <QFrame>
+#include <QGridLayout>
+#include <QKeySequenceEdit>
+#include <QListWidget>
+#include <QStackedWidget>
+#include <QWheelEvent>
 #include <QHeaderView>
 #include <QHBoxLayout>
 #include <QVBoxLayout>
 #include <QLabel>
 #include <QLineEdit>
 #include <QMainWindow>
+#include <QMouseEvent>
 #include <QSignalBlocker>
 #include <QMessageBox>
 #include <QPushButton>
@@ -35,6 +43,7 @@
 #include <QTabBar>
 #include <QTabWidget>
 #include <QTableWidget>
+#include <QThread>
 #include <QTimer>
 #include <QTreeWidget>
 #include <QFile>
@@ -42,10 +51,26 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <memory>
 #include <vector>
 
 static double gScale = 1.0;
 static int S(double v) { return qMax(1, int(std::lround(v * gScale))); }
+
+// Qt's QComboBox / spin boxes / sliders change their value on a wheel event by default (a toolkit behaviour, not an
+// intentional feature here). Swallow wheel events on value selectors so scrolling the page can never silently alter
+// the target quantity, device tier or UI scale.
+class WheelGuard : public QObject {
+public:
+    explicit WheelGuard(QObject* parent = nullptr) : QObject(parent) {}
+protected:
+    bool eventFilter(QObject* watched, QEvent* event) override {
+        Q_UNUSED(watched);
+        if (event->type() == QEvent::Wheel) return true;
+        return QObject::eventFilter(watched, event);
+    }
+};
+static void fbcBlockWheel(QWidget* w) { if (w) w->installEventFilter(new WheelGuard(w)); }
 
 static QString joinAmounts(const PackData& pack, const fbc::Amounts& m) {
     QStringList parts;
@@ -133,7 +158,19 @@ public:
         m_search->setPlaceholderText(QStringLiteral("搜索中文名、英文名或物品 id…"));
         m_search->setClearButtonEnabled(true);
         searchRow->addWidget(m_search, 1);
-
+        m_listBtn = new QPushButton(QStringLiteral("列表视图"));
+        m_gridBtn = new QPushButton(QStringLiteral("图标网格"));
+        m_viewGroup = new QButtonGroup(this);
+        m_viewGroup->setExclusive(true);
+        for (int i = 0; i < 2; ++i) {
+            auto* b = i == 0 ? m_listBtn : m_gridBtn;
+            b->setObjectName(QStringLiteral("ghostButton"));
+            b->setCheckable(true);
+            b->setCursor(Qt::PointingHandCursor);
+            b->setToolTip(i == 0 ? QStringLiteral("按分类树显示名称、ID 与汉化状态（列表视图）") : QStringLiteral("用小图标网格快速辨认物品（图标网格视图）；仍可用上方搜索与分类胶囊筛选"));
+            m_viewGroup->addButton(b, i);
+            searchRow->addWidget(b);
+        }
         lay->addLayout(searchRow);
 
         auto* filterRow = new QHBoxLayout;
@@ -180,6 +217,22 @@ public:
         m_tree->setColumnWidth(2, S(175));
         lay->addWidget(m_tree, 1);
 
+        m_grid = new QListWidget;
+        m_grid->setObjectName(QStringLiteral("recipeGrid"));
+        m_grid->setViewMode(QListView::IconMode);
+        m_grid->setResizeMode(QListView::Adjust);
+        m_grid->setMovement(QListView::Static);
+        m_grid->setUniformItemSizes(true);
+        m_grid->setWordWrap(true);
+        m_grid->setIconSize(QSize(S(48), S(48)));
+        m_grid->setGridSize(QSize(S(112), S(112)));
+        m_grid->setSpacing(S(2));
+        m_grid->setSelectionMode(QAbstractItemView::SingleSelection);
+        m_grid->setEditTriggers(QAbstractItemView::NoEditTriggers);
+        m_grid->setFocusPolicy(Qt::StrongFocus);
+        m_grid->hide();
+        lay->addWidget(m_grid, 1);
+
         for (int c = 0; c < 6; ++c) {
             m_parent[c] = new QTreeWidgetItem(m_tree);
             m_parent[c]->setFlags(Qt::ItemIsEnabled);
@@ -221,6 +274,14 @@ public:
             child->setData(0, Qt::UserRole + 1, cat);
             child->setIcon(0, fbcItemIcon(*pack, id, S(36)));
             child->setSizeHint(0, QSize(0, S(46)));
+            auto* gItem = new QListWidgetItem(fbcItemIcon(*pack, id, S(48)), it.value().primary(), m_grid);
+            gItem->setData(Qt::UserRole, id);
+            gItem->setData(Qt::UserRole + 1, cat);
+            gItem->setTextAlignment(Qt::AlignHCenter | Qt::AlignTop);
+            gItem->setSizeHint(QSize(S(108), S(108)));
+            gItem->setToolTip(QStringLiteral("%1\nID：%2 · %3").arg(it.value().primary(), id, pack->categoryTitle(cat)));
+            if (!it.value().hasZh) gItem->setForeground(QColor(fbcC(QStringLiteral("#b45309"), QStringLiteral("#fbbf24"))));
+            m_gridItems.insert(id, gItem);
             order[cat].push_back(child);
         }
         for (int c = 0; c < 6; ++c) {
@@ -256,12 +317,17 @@ public:
         });
         connect(m_tree, &QTreeWidget::itemSelectionChanged, this, [this]() {
             auto* item = m_tree->currentItem();
-            QString id = item ? item->data(0, Qt::UserRole).toString() : QString();
-            m_ok->setEnabled(!id.isEmpty());
-            if (!id.isEmpty()) {
-                const ItemInfo& inf = m_pack->info(id);
-                m_selectedInfo->setText(QStringLiteral("已选：%1  ·  %2").arg(inf.primary(), id));
-            }
+            previewSelection(item ? item->data(0, Qt::UserRole).toString() : QString());
+        });
+        connect(m_grid, &QListWidget::currentItemChanged, this, [this](QListWidgetItem* cur, QListWidgetItem*) {
+            previewSelection(cur ? cur->data(Qt::UserRole).toString() : QString());
+        });
+        connect(m_grid, &QListWidget::itemDoubleClicked, this, [this](QListWidgetItem* gi) {
+            if (gi && !gi->data(Qt::UserRole).toString().isEmpty()) acceptSelection();
+        });
+        connect(m_viewGroup, &QButtonGroup::idClicked, this, [this](int id) {
+            setViewMode(id);
+            QSettings().setValue(QStringLiteral("recipeBookView"), m_view == 1 ? QStringLiteral("grid") : QStringLiteral("list"));
         });
         connect(m_search, &QLineEdit::textChanged, this, [this](const QString&) { applyFilter(); });
         connect(group, &QButtonGroup::idClicked, this, [this](int id) { m_group = id; applyFilter(); });
@@ -278,14 +344,41 @@ public:
                 }
             }
         }
+        setViewMode(QSettings().value(QStringLiteral("recipeBookView"), QStringLiteral("list")).toString() == QStringLiteral("grid") ? 1 : 0);
     }
     QString selectedId() const { return m_selected; }
+    int viewMode() const { return m_view; }
+    void setViewMode(int mode) {
+        m_view = (mode == 1) ? 1 : 0;
+        if (m_listBtn) m_listBtn->setChecked(m_view == 0);
+        if (m_gridBtn) m_gridBtn->setChecked(m_view == 1);
+        if (m_grid) m_grid->setVisible(m_view == 1);
+        if (m_tree) m_tree->setVisible(m_view == 0);
+        if (!m_currentId.isEmpty()) {
+            if (m_view == 1) {
+                if (auto* gi = m_gridItems.value(m_currentId)) { m_grid->setCurrentItem(gi); m_grid->scrollToItem(gi, QAbstractItemView::PositionAtCenter); }
+            } else {
+                for (auto* child : m_children) if (child->data(0, Qt::UserRole).toString() == m_currentId) { m_tree->setCurrentItem(child); m_tree->scrollToItem(child, QAbstractItemView::PositionAtCenter); break; }
+            }
+        }
+    }
+    int visibleGridCount() const { int n = 0; for (auto it = m_gridItems.constBegin(); it != m_gridItems.constEnd(); ++it) if (!it.value()->isHidden()) ++n; return n; }
+    int visibleTreeLeafCount() const { int n = 0; for (auto* child : m_children) if (!child->isHidden()) ++n; return n; }
+    QListWidget* gridWidget() const { return m_grid; }
+    QTreeWidget* treeWidget() const { return m_tree; }
 
 private:
+    void previewSelection(const QString& id) {
+        if (id.isEmpty() && !m_currentId.isEmpty()) return;   // clearing the now-hidden view must not drop the active selection
+        m_currentId = id;
+        m_ok->setEnabled(!id.isEmpty());
+        if (!id.isEmpty()) {
+            const ItemInfo& inf = m_pack->info(id);
+            m_selectedInfo->setText(QStringLiteral("已选：%1  ·  %2").arg(inf.primary(), id));
+        }
+    }
     void acceptSelection() {
-        auto* item = m_tree->currentItem();
-        if (!item) return;
-        QString id = item->data(0, Qt::UserRole).toString();
+        const QString id = m_currentId;
         if (id.isEmpty()) return;
         m_selected = id;
         accept();
@@ -299,13 +392,12 @@ private:
             bool match = needle.isEmpty() || child->text(0).contains(needle, Qt::CaseInsensitive) || child->text(1).contains(needle, Qt::CaseInsensitive) || ii.en.contains(needle, Qt::CaseInsensitive) || ii.zh.contains(needle, Qt::CaseInsensitive);
             bool show = match && (m_group == -1 || m_group == cat);
             child->setHidden(!show);
+            if (auto* gi = m_gridItems.value(child->data(0, Qt::UserRole).toString())) gi->setHidden(!show);
             if (show) ++visible[cat];
         }
-        const QString naturalTitle = m_pack->key == QStringLiteral("mindustry") ? QStringLiteral("自然资源（自然方块）") : (m_pack->key == QStringLiteral("endfield") ? QStringLiteral("自然资源（野生 / 种植 / 抽取）") : QStringLiteral("自然资源"));
-        const QString titles[6] = {QStringLiteral("最终产物 / 阶段目标"), QStringLiteral("中间产物"), naturalTitle, QStringLiteral("建筑与机器"), QStringLiteral("暂无配方"), QStringLiteral("特殊获取（不可合成）")};
         for (int c = 0; c < 6; ++c) {
             m_parent[c]->setHidden(visible[c] == 0);
-            m_parent[c]->setText(0, QStringLiteral("%1（%2）").arg(titles[c]).arg(visible[c]));
+            m_parent[c]->setText(0, QStringLiteral("%1（%2）").arg(m_pack->categoryTitle(c)).arg(visible[c]));
             if (!needle.isEmpty() || m_group != -1) m_parent[c]->setExpanded(true);
             else m_parent[c]->setExpanded(c == CatFinal || c == CatIntermediate);
         }
@@ -317,7 +409,14 @@ private:
     QVector<QTreeWidgetItem*> m_children;
     QLabel* m_selectedInfo = nullptr;
     QPushButton* m_ok = nullptr;
+    QListWidget* m_grid = nullptr;
+    QHash<QString, QListWidgetItem*> m_gridItems;
+    QPushButton* m_listBtn = nullptr;
+    QPushButton* m_gridBtn = nullptr;
+    QButtonGroup* m_viewGroup = nullptr;
+    QString m_currentId;
     QString m_selected;
+    int m_view = 0;
     int m_group = -1;
 };
 
@@ -469,6 +568,311 @@ private:
     bool m_dark = false;
 };
 
+
+// ---------------------------------------------------------------- Preferences (appearance / shortcuts & controls / about)
+struct ShortcutSpec { QString id, label, defaultSeq, explain; };
+static QVector<ShortcutSpec> fbcShortcutSpecs() {
+    QVector<ShortcutSpec> v;
+    v.push_back({QStringLiteral("settings.open"), QStringLiteral("打开设置"), QStringLiteral("Ctrl+,"), QStringLiteral("任何时候打开本设置窗口")});
+    v.push_back({QStringLiteral("recipe.open"), QStringLiteral("打开配方书"), QStringLiteral("Ctrl+F"), QStringLiteral("在当前游戏页打开物品选择，用名称 / ID 搜索")});
+    v.push_back({QStringLiteral("summary.copy"), QStringLiteral("复制方案摘要"), QStringLiteral("Ctrl+Shift+C"), QStringLiteral("把当前页的配平结果复制为纯文本，便于粘贴到聊天或笔记")});
+    v.push_back({QStringLiteral("page.reset"), QStringLiteral("恢复本页默认"), QStringLiteral("Ctrl+Shift+R"), QStringLiteral("只重置当前游戏页的目标、数量、选项与设备档位")});
+    for (int i = 0; i < 10; ++i) {
+        const int n = (i + 1) % 10;
+        v.push_back({QStringLiteral("tab.%1").arg(i), QStringLiteral("切换到第 %1 个页签").arg(i + 1), QStringLiteral("Alt+%1").arg(n), QStringLiteral("按当前页签顺序切换；合并显示时隐藏的星球不计入")});
+    }
+    return v;
+}
+static QMap<QString, QString> fbcLoadShortcutMap() {
+    QSettings st;
+    QMap<QString, QString> m;
+    for (const ShortcutSpec& s : fbcShortcutSpecs()) {
+        const QString key = QStringLiteral("shortcuts/%1").arg(s.id);
+        m.insert(s.id, st.contains(key) ? st.value(key).toString() : s.defaultSeq);   // empty string = explicitly disabled
+    }
+    return m;
+}
+static void fbcSaveShortcutMap(const QMap<QString, QString>& m) {
+    QSettings st;
+    for (auto it = m.constBegin(); it != m.constEnd(); ++it) st.setValue(QStringLiteral("shortcuts/%1").arg(it.key()), it.value());
+}
+
+class PreferencesDialog : public QDialog {
+public:
+    PreferencesDialog(double initialScale, bool initialDark, bool initialSplit, const QMap<QString, QString>& shortcuts, QWidget* parent = nullptr)
+        : QDialog(parent), m_dark(initialDark), m_shortcuts(shortcuts) {
+        setWindowTitle(QStringLiteral("设置"));
+        setModal(true);
+        setFixedWidth(S(700));
+        auto* root = new QVBoxLayout(this);
+        root->setContentsMargins(S(24), S(22), S(24), S(20));
+        root->setSpacing(S(12));
+        auto* title = new QLabel(QStringLiteral("设置"));
+        title->setStyleSheet(QStringLiteral("color:%1;font-size:%2px;font-weight:800;").arg(fbcC(QStringLiteral("#0f172a"), QStringLiteral("#f1f5f9"))).arg(S(24)));
+        root->addWidget(title);
+        auto* tabs = new QTabWidget;
+        tabs->setObjectName(QStringLiteral("prefsTabs"));
+        tabs->setDocumentMode(true);
+
+        // ---------------- Tab 1: appearance, scale and tab grouping
+        auto* look = new QWidget;
+        auto* lay = new QVBoxLayout(look);
+        lay->setContentsMargins(S(4), S(12), S(4), S(4));
+        lay->setSpacing(S(10));
+        auto* appearanceCard = new QFrame;
+        appearanceCard->setObjectName(QStringLiteral("card"));
+        auto* ac = new QVBoxLayout(appearanceCard);
+        ac->setContentsMargins(S(18), S(14), S(18), S(16));
+        ac->setSpacing(S(8));
+        ac->addWidget(sectionTitle(QStringLiteral("外观主题")));
+        auto* themeDesc = new QLabel(QStringLiteral("浅色适合白天；夜间模式会同步调整界面、表格、图标底色与标题栏，应用后立即生效并记住。"));
+        themeDesc->setObjectName(QStringLiteral("hint"));
+        themeDesc->setWordWrap(true);
+        ac->addWidget(themeDesc);
+        auto* themeRow = new QHBoxLayout;
+        themeRow->setSpacing(S(8));
+        m_themeLight = new QPushButton(QStringLiteral("浅色模式"));
+        m_themeDark = new QPushButton(QStringLiteral("夜间模式"));
+        for (auto* b : {m_themeLight, m_themeDark}) { b->setObjectName(QStringLiteral("ghostButton")); b->setCheckable(true); b->setCursor(Qt::PointingHandCursor); }
+        m_themeLight->setChecked(!initialDark);
+        m_themeDark->setChecked(initialDark);
+        themeRow->addWidget(m_themeLight);
+        themeRow->addWidget(m_themeDark);
+        themeRow->addStretch(1);
+        ac->addLayout(themeRow);
+        lay->addWidget(appearanceCard);
+
+        auto* scaleCard = new QFrame;
+        scaleCard->setObjectName(QStringLiteral("card"));
+        auto* sc = new QVBoxLayout(scaleCard);
+        sc->setContentsMargins(S(18), S(14), S(18), S(16));
+        sc->setSpacing(S(8));
+        auto* scaleHead = new QHBoxLayout;
+        scaleHead->addWidget(sectionTitle(QStringLiteral("界面缩放")));
+        scaleHead->addStretch(1);
+        m_valueLabel = new QLabel(QStringLiteral("%1%").arg(qRound(initialScale * 100)));
+        m_valueLabel->setStyleSheet(QStringLiteral("color:%1;font-size:%2px;font-weight:800;").arg(fbcC(QStringLiteral("#4338ca"), QStringLiteral("#a5b4fc"))).arg(S(18)));
+        scaleHead->addWidget(m_valueLabel);
+        sc->addLayout(scaleHead);
+        auto* desc = new QLabel(QStringLiteral("统一调整字体、图标、间距与控件尺寸；只在设置中手动调整。鼠标滚轮不会改动这里的滑杆或主界面的数量/设备下拉框（防止滚动页面时误改）。"));
+        desc->setObjectName(QStringLiteral("hint"));
+        desc->setWordWrap(true);
+        sc->addWidget(desc);
+        m_slider = new QSlider(Qt::Horizontal);
+        m_slider->setObjectName(QStringLiteral("scaleSlider"));
+        m_slider->setRange(80, 160);
+        m_slider->setSingleStep(5);
+        m_slider->setPageStep(10);
+        m_slider->setValue(qRound(initialScale * 100));
+        m_slider->setTickInterval(10);
+        m_slider->setTickPosition(QSlider::TicksBelow);
+        fbcBlockWheel(m_slider);
+        sc->addWidget(m_slider);
+        auto* scaleRow = new QHBoxLayout;
+        scaleRow->setSpacing(S(8));
+        const int presets[] = {80, 90, 100, 110, 125, 150};
+        for (int p : presets) {
+            auto* b = new QPushButton(QStringLiteral("%1%").arg(p));
+            b->setObjectName(QStringLiteral("presetButton"));
+            b->setCursor(Qt::PointingHandCursor);
+            connect(b, &QPushButton::clicked, this, [this, p]() { m_slider->setValue(p); });
+            scaleRow->addWidget(b);
+        }
+        scaleRow->addStretch(1);
+        sc->addLayout(scaleRow);
+        m_previewBox = new QFrame;
+        m_previewBox->setObjectName(QStringLiteral("previewBox"));
+        auto* pv = new QVBoxLayout(m_previewBox);
+        pv->setContentsMargins(S(16), S(12), S(16), S(12));
+        m_preview = new QLabel(QStringLiteral("配平结果预览 · 新增 6 座建筑 · 建材 70\n齿轮 ×10  →  装配机 ×2、熔炉 ×2、矿机 ×2"));
+        m_preview->setWordWrap(true);
+        pv->addWidget(m_preview);
+        sc->addWidget(m_previewBox);
+        lay->addWidget(scaleCard);
+
+        auto* tabCard = new QFrame;
+        tabCard->setObjectName(QStringLiteral("card"));
+        auto* tc = new QVBoxLayout(tabCard);
+        tc->setContentsMargins(S(18), S(14), S(18), S(16));
+        tc->setSpacing(S(8));
+        tc->addWidget(sectionTitle(QStringLiteral("配方书 / 页签分组")));
+        m_split = new QCheckBox(QStringLiteral("允许全部拆分显示（多星球、多配方书、同游戏 Mod 各自独立成页签）"));
+        m_split->setChecked(initialSplit);
+        tc->addWidget(m_split);
+        auto* splitDesc = new QLabel(QStringLiteral("默认关闭：同属一个游戏的多个配方书会合并为一个页签，在页签下方的「配方书」下拉框中切换（例如 Mindustry 的塞普罗 / 埃里克尔）。开启后拆成独立页签。Mod 可在数据包中声明 group / group_title 以加入同一分组。"));
+        splitDesc->setObjectName(QStringLiteral("hint"));
+        splitDesc->setWordWrap(true);
+        tc->addWidget(splitDesc);
+        lay->addWidget(tabCard);
+        lay->addStretch(1);
+        tabs->addTab(look, QStringLiteral("外观与缩放"));
+
+        // ---------------- Tab 2: shortcuts and controls
+        auto* hot = new QWidget;
+        auto* hl = new QVBoxLayout(hot);
+        hl->setContentsMargins(S(4), S(12), S(4), S(4));
+        hl->setSpacing(S(8));
+        auto* hotHint = new QLabel(QStringLiteral("快捷键可自定义：点输入框后直接按下新的组合键；点右侧「×」清空即禁用该快捷键。若多个动作写成同一组合键，按下列顺序先到先得。"));
+        hotHint->setObjectName(QStringLiteral("hint"));
+        hotHint->setWordWrap(true);
+        hl->addWidget(hotHint);
+        auto* hotScroll = new QScrollArea;
+        hotScroll->setWidgetResizable(true);
+        hotScroll->setFrameShape(QFrame::NoFrame);
+        hotScroll->setStyleSheet(QStringLiteral("QScrollArea{background:transparent;} QScrollArea > QWidget > QWidget{background:transparent;}"));
+        hotScroll->setMaximumHeight(S(360));
+        auto* hotBody = new QWidget;
+        auto* grid = new QGridLayout(hotBody);
+        grid->setContentsMargins(0, 0, S(8), 0);
+        grid->setHorizontalSpacing(S(10));
+        grid->setVerticalSpacing(S(6));
+        int row = 0;
+        for (const ShortcutSpec& spec : fbcShortcutSpecs()) {
+            auto* lab = new QLabel(spec.label);
+            lab->setToolTip(spec.explain);
+            auto* ed = new QKeySequenceEdit(QKeySequence(m_shortcuts.value(spec.id)));
+            ed->setObjectName(QStringLiteral("key_%1").arg(spec.id));
+            ed->setMaximumSequenceLength(1);
+            ed->setToolTip(QStringLiteral("%1 · 默认 %2").arg(spec.explain, spec.defaultSeq));
+            auto* clearBtn = new QPushButton(QStringLiteral("×"));
+            clearBtn->setObjectName(QStringLiteral("presetButton"));
+            clearBtn->setFixedWidth(S(30));
+            clearBtn->setCursor(Qt::PointingHandCursor);
+            clearBtn->setToolTip(QStringLiteral("清除并禁用此快捷键"));
+            connect(clearBtn, &QPushButton::clicked, ed, &QKeySequenceEdit::clear);
+            grid->addWidget(lab, row, 0);
+            grid->addWidget(ed, row, 1);
+            grid->addWidget(clearBtn, row, 2);
+            m_keyEditors.push_back({spec.id, ed});
+            ++row;
+        }
+        grid->setColumnStretch(0, 1);
+        grid->setColumnStretch(1, 2);
+        hotScroll->setWidget(hotBody);
+        hl->addWidget(hotScroll, 1);
+        auto* opsTitle = sectionTitle(QStringLiteral("操作方式"));
+        hl->addWidget(opsTitle);
+        auto* ops = new QLabel(QStringLiteral("· 选目标：点左侧「目标物品」按钮打开配方书，双击或选中后确认；配方书右上可切换「列表视图 / 图标网格」。\n· 改数量：直接输入，或用 10 / 60 / 100 / 1000 快捷按钮，约 0.2 秒后自动重算；也可按 Enter 或点「生成配平方案」。\n· 页签：短距离按住拖动＝左右滑动浏览页签；在某个页签上按住超过 1 秒，待环形蓄力条转满后再拖才调整顺序。\n· 鼠标滚轮：只用于滚动列表/页面；不会改变数量、设备档位、缩放滑杆等选择控件的值。"));
+        ops->setObjectName(QStringLiteral("hint"));
+        ops->setWordWrap(true);
+        ops->setTextInteractionFlags(Qt::TextSelectableByMouse);
+        hl->addWidget(ops);
+        tabs->addTab(hot, QStringLiteral("快捷键与操作"));
+
+        // ---------------- Tab 3: about / button glossary
+        auto* about = new QWidget;
+        auto* al = new QVBoxLayout(about);
+        al->setContentsMargins(S(4), S(12), S(4), S(4));
+        auto* aboutScroll = new QScrollArea;
+        aboutScroll->setWidgetResizable(true);
+        aboutScroll->setFrameShape(QFrame::NoFrame);
+        aboutScroll->setStyleSheet(QStringLiteral("QScrollArea{background:transparent;} QScrollArea > QWidget > QWidget{background:transparent;}"));
+        auto* aboutLabel = new QLabel;
+        aboutLabel->setObjectName(QStringLiteral("aboutText"));
+        aboutLabel->setWordWrap(true);
+        aboutLabel->setTextFormat(Qt::PlainText);
+        aboutLabel->setTextInteractionFlags(Qt::TextSelectableByMouse);
+        aboutLabel->setText(QStringLiteral(
+            "配平计算器 · Factory Balancing Calculator\n"
+            "C++ / Qt 6 原生版 · 多游戏离线配平原型\n\n"
+            "它做什么：选一个目标物品和每周期想要的数量，程序用内置配方数据算出需要新建哪些机器、各自几座、总耗电/发电、净富余副产物，以及建造这些机器需要的建材。全部在本机离线计算，只读数据包，不读取或修改游戏存档与进程。\n\n"
+            "主界面按钮说明\n"
+            "· 设置：打开本窗口，调整主题、界面缩放、页签合并方式与快捷键。\n"
+            "· 数据来源：查看当前游戏数据包的版本、规模、中文化比例、上游来源、许可与计算口径。\n"
+            "· 目标物品（左侧带图标的按钮）：打开配方书挑选要规划的物品；配方书里可搜索、按分类筛选、切换列表/图标网格。\n"
+            "· 快捷 10 / 60 / 100 / 1000：把目标数量设为对应数值并立即重算。\n"
+            "· 建材也纳入扩建链：除机器本身的建造材料外，还把生产这些建材所需的机器也算进来（最多展开 3 层）；不勾选时只列建材需求数量。\n"
+            "· 制造设备等级偏好：可选设备族（如熔炉、制造台）指定档位；选项后标注相对速度倍率与额定功率，未选的设备族由核心自动择优。\n"
+            "· 生成配平方案：立即按当前目标、数量与选项重新计算；数量修改后通常会自动刷新。\n"
+            "· 复制方案摘要：把目标、建筑清单、电力、建材与副产物复制成纯文本。\n"
+            "· 恢复本页默认：只把当前游戏页恢复为默认目标、数量 10、关闭建材展开、设备档位回到自动，不影响其它游戏页。\n"
+            "· 明细视图 / 流向图（桑基）：明细用表格列出建筑与建材；流向图用节点与连线展示原料→中间产物→最终产物的上下游关系，连线宽度代表额定流量。\n"
+            "· 获取提示（出现时）：说明方案里需要采集/抽取的天然原料怎么获得；有核对过的离线资料才展开详情与来源，资料缺失时如实标注待补全。\n"
+            "· 展开详情 / 收起详情：切换获取提示的精简与详细说明。\n"
+            "· 建筑表的「新增」列：该产线需要新增的座数；带提示的条目可能是为生产建材而新增的自产线。\n\n"
+            "口径与限制\n"
+            "· 副产物只统计扣掉本方案内部消耗后的净富余，不计入供给。\n"
+            "· 电力为正表示净发电、为负表示净耗电；数据包未建模电力或建筑造价时显示「—」而不是误导性的 0。\n"
+            "· 汉化只采用数据源自带中文或经核对的官方 Wiki 中文；缺少译名保留原文并标黄，不做自动机翻。\n"
+            "· 图标版权归各游戏开发商所有，仅用于本地非官方工具的识别展示；来源与许可见数据来源与仓库文档。"));
+        aboutScroll->setWidget(aboutLabel);
+        al->addWidget(aboutScroll, 1);
+        tabs->addTab(about, QStringLiteral("关于"));
+        root->addWidget(tabs, 1);
+
+        auto* note = new QLabel(QStringLiteral("所有偏好保存在本机 QSettings（FactoryBalancingCalculator），点「应用」后立即生效并在下次启动自动恢复。"));
+        note->setObjectName(QStringLiteral("hint"));
+        note->setWordWrap(true);
+        root->addWidget(note);
+        auto* btnRow = new QHBoxLayout;
+        auto* reset = new QPushButton(QStringLiteral("恢复默认"));
+        reset->setObjectName(QStringLiteral("dialogButton"));
+        reset->setCursor(Qt::PointingHandCursor);
+        reset->setToolTip(QStringLiteral("把本窗口所有选项恢复为默认值（浅色、100%、合并页签、默认快捷键），仍需点「应用」才会保存"));
+        auto* cancel = new QPushButton(QStringLiteral("取消"));
+        cancel->setObjectName(QStringLiteral("dialogButton"));
+        cancel->setCursor(Qt::PointingHandCursor);
+        auto* ok = new QPushButton(QStringLiteral("应用"));
+        ok->setObjectName(QStringLiteral("dialogPrimary"));
+        ok->setCursor(Qt::PointingHandCursor);
+        btnRow->addWidget(reset);
+        btnRow->addStretch(1);
+        btnRow->addWidget(cancel);
+        btnRow->addWidget(ok);
+        root->addLayout(btnRow);
+
+        m_themeGroup = new QButtonGroup(this);
+        m_themeGroup->setExclusive(true);
+        m_themeGroup->addButton(m_themeLight, 0);
+        m_themeGroup->addButton(m_themeDark, 1);
+        connect(m_themeGroup, &QButtonGroup::idClicked, this, [this](int id) { m_dark = (id == 1); updatePreview(m_slider->value()); });
+        connect(m_slider, &QSlider::valueChanged, this, [this](int v) { updatePreview(v); });
+        connect(reset, &QPushButton::clicked, this, [this]() {
+            m_slider->setValue(100); m_themeLight->setChecked(true); m_dark = false; m_split->setChecked(false);
+            const QVector<ShortcutSpec> specs = fbcShortcutSpecs();
+            for (auto& pair : m_keyEditors) {
+                for (const ShortcutSpec& s : specs) if (s.id == pair.first) pair.second->setKeySequence(QKeySequence(s.defaultSeq));
+            }
+            updatePreview(m_slider->value());
+        });
+        connect(cancel, &QPushButton::clicked, this, &QDialog::reject);
+        connect(ok, &QPushButton::clicked, this, &QDialog::accept);
+        updatePreview(m_slider->value());
+    }
+    double scale() const { return m_slider->value() / 100.0; }
+    bool darkTheme() const { return m_dark; }
+    bool splitPacks() const { return m_split->isChecked(); }
+    QMap<QString, QString> shortcutMap() const {
+        QMap<QString, QString> m;
+        for (const auto& pair : m_keyEditors) m.insert(pair.first, pair.second->keySequence().toString(QKeySequence::PortableText));
+        return m;
+    }
+
+private:
+    void updatePreview(int percent) {
+        m_valueLabel->setText(QStringLiteral("%1%").arg(percent));
+        int base = qRound(16.0 * percent / 100.0);
+        if (m_dark) {
+            m_previewBox->setStyleSheet(QStringLiteral("QFrame#previewBox{background:#0f172a;border:1px dashed #475569;border-radius:%1px;}").arg(S(12)));
+            m_preview->setStyleSheet(QStringLiteral("color:#f1f5f9;font-size:%1px;font-weight:600;line-height:140%;").arg(base));
+        } else {
+            m_previewBox->setStyleSheet(QStringLiteral("QFrame#previewBox{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:%1px;}").arg(S(12)));
+            m_preview->setStyleSheet(QStringLiteral("color:#0f172a;font-size:%1px;font-weight:600;line-height:140%;").arg(base));
+        }
+    }
+    QSlider* m_slider = nullptr;
+    QLabel* m_valueLabel = nullptr;
+    QLabel* m_preview = nullptr;
+    QFrame* m_previewBox = nullptr;
+    QPushButton* m_themeLight = nullptr;
+    QPushButton* m_themeDark = nullptr;
+    QButtonGroup* m_themeGroup = nullptr;
+    QCheckBox* m_split = nullptr;
+    QVector<QPair<QString, QKeySequenceEdit*>> m_keyEditors;
+    QMap<QString, QString> m_shortcuts;
+    bool m_dark = false;
+};
+
 // ---------------------------------------------------------------- Pack page
 class PackPage : public QWidget {
 public:
@@ -545,6 +949,7 @@ public:
         m_qty->setValue(10.0);
         m_qty->setButtonSymbols(QAbstractSpinBox::NoButtons);
         m_qty->setKeyboardTracking(false);
+        fbcBlockWheel(m_qty);
         qtyRow->addWidget(m_qty, 1);
         auto* qtySide = new QLabel(QStringLiteral("件 / 周期"));
         qtySide->setObjectName(QStringLiteral("hint"));
@@ -588,7 +993,12 @@ public:
                 combo->setCursor(Qt::PointingHandCursor);
                 combo->setToolTip(QStringLiteral("选择该设备族后，可由此族生产的物料会优先用该档设备；其他设备族保持自动，结果表会显示实际使用的产线。"));
                 combo->addItem(QStringLiteral("自动（核心择优）"), QString());
-                for (const DeviceOption& o : fam.options) combo->addItem(o.label, o.building);
+                for (const DeviceOption& o : fam.options) {
+                    combo->addItem(o.displayLabel(), o.building);
+                    if (!o.note.isEmpty()) combo->setItemData(combo->count() - 1, o.note, Qt::ToolTipRole);
+                }
+                combo->setToolTip(QStringLiteral("每项标注该机器的合成速度倍率与额定功率；倍率越高单座产出越快。鼠标滚轮不会改动此选择。"));
+                fbcBlockWheel(combo);
                 connect(combo, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](int) { runPlan(); });
                 m_familyCombos.push_back(combo);
                 row->addWidget(lab);
@@ -596,11 +1006,14 @@ public:
                 ll->addLayout(row);
             }
         }
+        if (!m_families.isEmpty()) {
+            auto* rateHint = new QLabel(QStringLiteral("合成速率说明：选项后的「速度 ×N」是该机器相对基准的合成速度倍率，「kW」是额定耗电；未列出的设备族按核心规则自动择优。"));
+            rateHint->setObjectName(QStringLiteral("hint"));
+            rateHint->setWordWrap(true);
+            ll->addWidget(rateHint);
+        }
         ll->addSpacing(S(4));
-        auto* divider = new QFrame;
-        divider->setObjectName(QStringLiteral("divider"));
-        ll->addWidget(divider);
-        auto* note = new QLabel(QStringLiteral("计算口径：副产物不计入供给；结果由 C++ 核心实时计算，完全离线，不读取游戏进程或存档。"));
+        auto* note = new QLabel(QStringLiteral("计算口径：副产物仅统计扣掉本方案内部消耗后的净富余，不计入供给；结果由 C++ 核心实时计算，完全离线，不读取游戏进程或存档。"));
         note->setObjectName(QStringLiteral("hint"));
         note->setWordWrap(true);
         ll->addWidget(note);
@@ -646,14 +1059,6 @@ public:
         resetDefaultsBtn->setCursor(Qt::PointingHandCursor);
         resetDefaultsBtn->setToolTip(QStringLiteral("恢复本页默认目标、数量 10、关闭建材展开，并把本游戏设备档位全部恢复自动（Ctrl+Shift+R）"));
         connect(resetDefaultsBtn, &QPushButton::clicked, this, [this]() { resetPageDefaults(); });
-        auto* copySc = new QShortcut(QKeySequence(QStringLiteral("Ctrl+Shift+C")), this);
-        copySc->setObjectName(QStringLiteral("shortcutCopySummary"));
-        copySc->setContext(Qt::WidgetWithChildrenShortcut);
-        connect(copySc, &QShortcut::activated, this, [this]() { QApplication::clipboard()->setText(summaryText()); });
-        auto* resetSc = new QShortcut(QKeySequence(QStringLiteral("Ctrl+Shift+R")), this);
-        resetSc->setObjectName(QStringLiteral("shortcutResetDefaults"));
-        resetSc->setContext(Qt::WidgetWithChildrenShortcut);
-        connect(resetSc, &QShortcut::activated, this, [this]() { resetPageDefaults(); });
         headRow->addWidget(resetDefaultsBtn);
 
         auto* engineTag = new QLabel(QStringLiteral("离线计算  ·  即时刷新"));
@@ -850,6 +1255,31 @@ public:
     void showFlow() { if (m_viewTabs) m_viewTabs->setCurrentIndex(1); }
     SankeyWidget* sankey() const { return m_sankey; }
     void selectTargetForTest(const QString& id) { setTarget(id, false); runPlan(); }
+    QStringList buildingOrderForTest() const {
+        QStringList out;
+        for (int r = 0; m_buildTable && r < m_buildTable->rowCount(); ++r) if (auto* it = m_buildTable->item(r, 0)) out << it->data(Qt::UserRole).toString();
+        return out;
+    }
+    QHash<QString, int> buildingDepthsForTest() const { return unitDepths(); }
+    void planForTest(const QString& id, double qty) { { QSignalBlocker blocker(m_qty); m_qty->setValue(qty); } selectTargetForTest(id); }
+    QString powerCardTextForTest() const { return m_cardPower->valueText(); }
+    QString materialCardTextForTest() const { return m_cardMaterials->valueText(); }
+    QString devicePreferenceLabel(const QString& familyKey) const {
+        for (int i = 0; i < m_familyCombos.size() && i < m_families.size(); ++i) if (m_families[i].key == familyKey) return m_familyCombos[i]->currentText();
+        return QString();
+    }
+    bool wheelGuardForTest() {
+        auto sendWheel = [](QWidget* w) {
+            const QPointF local(w->width() / 2.0, w->height() / 2.0);
+            QWheelEvent ev(local, w->mapToGlobal(local.toPoint()), QPoint(), QPoint(0, -120), Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
+            QApplication::sendEvent(w, &ev);
+        };
+        const double before = m_qty->value();
+        sendWheel(m_qty);
+        if (std::fabs(m_qty->value() - before) > 1e-12) return false;
+        for (QComboBox* c : m_familyCombos) { const int idx = c->currentIndex(); sendWheel(c); if (c->currentIndex() != idx) return false; }
+        return true;
+    }
 
     bool selftest(QString& report) {
         report += QStringLiteral("PACK %1 items=%2 units=%3 final=%4 intermediate=%5 natural=%6 machine=%7 norecipe=%8 localized=%9\n")
@@ -950,15 +1380,49 @@ public:
             const bool sumOk = sum.contains(QStringLiteral("【配平计算器 · 方案摘要】")) && sum.contains(QStringLiteral("目标：齿轮 ×10 /周期")) && sum.contains(QStringLiteral("新增建筑：6 座")) && sum.contains(QStringLiteral("净新增电力：-70")) && sum.contains(QStringLiteral("建材需求：70 件")) && sum.contains(QStringLiteral("建筑清单：")) && sum.contains(QStringLiteral("×2 座"));
             report += QStringLiteral("SUMMARY sample plain-text: chars=%1 checks=%2\n").arg(sum.size()).arg(sumOk ? QStringLiteral("ok") : QStringLiteral("FAIL"));
             if (!sumOk) return false;
-            auto* cs = findChild<QShortcut*>(QStringLiteral("shortcutCopySummary"));
-            auto* rs = findChild<QShortcut*>(QStringLiteral("shortcutResetDefaults"));
-            const bool actionScOk = cs && cs->key() == QKeySequence(QStringLiteral("Ctrl+Shift+C")) && rs && rs->key() == QKeySequence(QStringLiteral("Ctrl+Shift+R"));
-            if (m_pack->variant == QStringLiteral("sample")) { report += QStringLiteral("SHORTCUTS page actions: copy=Ctrl+Shift+C reset=Ctrl+Shift+R ok=%1\n").arg(actionScOk ? QStringLiteral("yes") : QStringLiteral("NO")); if (!actionScOk) return false; }
+            m_expand->setChecked(false);
         }
         return true;
     }
 
 private:
+    // Depth of each built unit from the requested product: 0 = directly produces the target, 1 = supplies an input of layer 0, ...
+    // Extra self-supplied building-material lines are placed below the main lines. Used only for presentation ordering.
+    QHash<QString, int> unitDepths() const {
+        QHash<QString, int> depth;
+        QHash<QString, int> bestResLevel;
+        const fbc::Forced* forced = m_forced.empty() ? nullptr : &m_forced;
+        std::function<void(const QString&, int)> walk = [&](const QString& res, int level) {
+            auto seen = bestResLevel.find(res);
+            if (seen != bestResLevel.end() && seen.value() <= level) return;
+            bestResLevel.insert(res, level);
+            if (level > 64) return;
+            fbc::ProducerChoice b = fbc::choose_producer(m_pack->recipes, m_pack->producers, res.toStdString(), forced);
+            if (b.unit.empty()) return;
+            const QString uid = QString::fromStdString(b.unit);
+            auto rit = m_pack->recipes.find(b.unit);
+            if (rit == m_pack->recipes.end()) return;
+            auto dit = depth.find(uid);
+            if (dit == depth.end() || level < dit.value()) depth.insert(uid, level);
+            for (const auto& inp : rit->second.input) walk(QString::fromStdString(inp.first), level + 1);
+        };
+        walk(m_targetId, 0);
+        int maxMain = 0;
+        for (auto it = depth.constBegin(); it != depth.constEnd(); ++it) maxMain = qMax(maxMain, it.value());
+        for (const auto& kv : m_last.extra_builds) {
+            const QString uid = QString::fromStdString(kv.first);
+            if (!depth.contains(uid)) depth.insert(uid, maxMain + 1);
+            auto rit = m_pack->recipes.find(kv.first);
+            if (rit == m_pack->recipes.end()) continue;
+            for (const auto& inp : rit->second.input) {
+                fbc::ProducerChoice b = fbc::choose_producer(m_pack->recipes, m_pack->producers, inp.first, nullptr);
+                if (b.unit.empty()) continue;
+                const QString up = QString::fromStdString(b.unit);
+                if (!depth.contains(up)) depth.insert(up, maxMain + 2);
+            }
+        }
+        return depth;
+    }
     void configureTable(QTableWidget* t) {
         t->verticalHeader()->setVisible(false);
         t->verticalHeader()->setDefaultSectionSize(S(50));
@@ -1067,6 +1531,7 @@ public:
         lines << QStringLiteral("完整许可、再分发条件与图标来源见仓库 DISCLAIMER.md 与 docs/。");
         return lines.join(QLatin1Char('\n'));
     }
+    QString summaryForCopy() const { return summaryText(); }
 private:
     QString summaryText() const {
         if (!m_hasPlan) return QString();
@@ -1186,20 +1651,28 @@ private:
         fbc::Counts all = m_last.all_builds();
         std::vector<std::pair<std::string, long long>> rows;
         for (const auto& kv : all) if (kv.second != 0) rows.push_back(kv);
-        std::sort(rows.begin(), rows.end(), [](const std::pair<std::string, long long>& a, const std::pair<std::string, long long>& b) {
+        const QHash<QString, int> depths = unitDepths();
+        std::sort(rows.begin(), rows.end(), [&depths](const std::pair<std::string, long long>& a, const std::pair<std::string, long long>& b) {
+            const int da = depths.value(QString::fromStdString(a.first), 9999), db = depths.value(QString::fromStdString(b.first), 9999);
+            if (da != db) return da < db;   // target layer first, then upstream inputs layer by layer
             if (a.second != b.second) return a.second > b.second;
             return a.first < b.first;
         });
         m_buildTable->setRowCount(int(rows.size()));
         m_buildTable->setVisible(!rows.empty());
         m_buildEmpty->setVisible(rows.empty());
-        m_buildCountHint->setText(rows.empty() ? QStringLiteral("无需新建") : QStringLiteral("%1 种产线").arg(qint64(rows.size())));
+        m_buildCountHint->setText(rows.empty() ? QStringLiteral("无需新建") : QStringLiteral("%1 种产线 · 按上下游层级排列").arg(qint64(rows.size())));
         for (int r = 0; r < int(rows.size()); ++r) {
             const QString uid = QString::fromStdString(rows[r].first);
             const fbc::Recipe& rec = m_pack->recipes.at(rows[r].first);
-            auto* nameItem = new QTableWidgetItem(m_pack->unitName(uid));
+            const int depth = depths.value(uid, 9999);
+            QString shownName = m_pack->unitName(uid);
+            if (depth == 0) shownName = QStringLiteral("◎ ") + shownName;
+            else if (depth < 9999) shownName = QString(depth, QChar(0x2003)) + QStringLiteral("↳ ") + shownName;
+            auto* nameItem = new QTableWidgetItem(shownName);
             nameItem->setIcon(fbcItemIcon(*m_pack, uid, S(32)));
-            nameItem->setToolTip(uid);
+            nameItem->setData(Qt::UserRole, uid);
+            nameItem->setToolTip(QStringLiteral("%1\n%2").arg(uid, depth == 0 ? QStringLiteral("目标层：直接生产目标产物") : (depth < 9999 ? QStringLiteral("上游第 %1 层：为目标层供应投入").arg(depth) : QStringLiteral("其它配套产线"))));
             m_buildTable->setItem(r, 0, nameItem);
             m_buildTable->setItem(r, 1, new QTableWidgetItem(joinAmounts(*m_pack, rec.output)));
             m_buildTable->setItem(r, 2, new QTableWidgetItem(joinAmounts(*m_pack, rec.input)));
@@ -1290,11 +1763,177 @@ private:
     bool m_hasPlan = false;
 };
 
+
+
+// ---------------------------------------------------------------- Game tab bar: swipe to browse, press-and-hold (ring charges 1s) then drag to reorder
+class FbcTabBar : public QTabBar {
+public:
+    explicit FbcTabBar(QWidget* parent = nullptr) : QTabBar(parent) {
+        setMovable(false);
+        setExpanding(false);
+        setDrawBase(false);
+        setElideMode(Qt::ElideNone);
+        setFocusPolicy(Qt::NoFocus);
+        m_anim = new QTimer(this);
+        m_anim->setInterval(16);
+        connect(m_anim, &QTimer::timeout, this, [this]() { progress(); });
+    }
+    std::function<void(int, int)> onReorder;
+    bool chargeForTest(int elapsedMs) {
+        if (m_pressIndex < 0) return false;
+        m_charge = qMin(1.0, elapsedMs / 1000.0);
+        if (elapsedMs >= 1000) { m_armed = true; m_charge = 1.0; }
+        update();
+        return m_armed;
+    }
+    bool armedForTest() const { return m_armed; }
+    bool swipedForTest() const { return m_swiped; }
+
+protected:
+    void mousePressEvent(QMouseEvent* e) override {
+        QTabBar::mousePressEvent(e);
+        if (e->button() == Qt::LeftButton) {
+            const int idx = tabAt(e->pos());
+            if (idx >= 0) {
+                m_pressIndex = idx;
+                m_pressPos = e->pos();
+                m_lastSwipeX = m_pressPos.x();
+                m_charge = 0.0; m_armed = false; m_swiped = false; m_charging = true;
+                m_clock.restart();
+                m_anim->start();
+                update();
+            }
+        }
+    }
+    void mouseMoveEvent(QMouseEvent* e) override {
+        if (m_pressIndex < 0 || !(e->buttons() & Qt::LeftButton)) { QTabBar::mouseMoveEvent(e); return; }
+        const QPoint p = e->pos();
+        if (m_armed) {
+            const int target = tabAt(p);
+            if (target >= 0 && target != m_pressIndex) {
+                const int from = m_pressIndex;
+                m_pressIndex = target;
+                if (onReorder) onReorder(from, target);
+            }
+            e->accept();
+            return;
+        }
+        const int dx = p.x() - m_pressPos.x(), dy = p.y() - m_pressPos.y();
+        if (!m_swiped && std::abs(dx) + std::abs(dy) > S(12)) {
+            m_swiped = true; m_charging = false; m_charge = 0.0; m_anim->stop();
+            update();
+        }
+        if (m_swiped) {
+            const int step = S(48);
+            const int delta = p.x() - m_lastSwipeX;
+            if (std::abs(delta) >= step) {
+                const int dir = delta < 0 ? 1 : -1;
+                const int ni = currentIndex() + dir;
+                if (ni >= 0 && ni < count()) { setCurrentIndex(ni); m_lastSwipeX = p.x(); }
+                else m_lastSwipeX += dir * step;
+            }
+        }
+        e->accept();
+    }
+    void mouseReleaseEvent(QMouseEvent* e) override {
+        if (m_pressIndex >= 0) {
+            const bool gesture = m_swiped || m_armed;
+            m_anim->stop();
+            m_charging = false; m_armed = false; m_swiped = false; m_pressIndex = -1; m_charge = 0.0;
+            update();
+            if (gesture) { e->accept(); return; }
+        }
+        QTabBar::mouseReleaseEvent(e);
+    }
+    void paintEvent(QPaintEvent* e) override {
+        QTabBar::paintEvent(e);
+        if (!(m_charging || m_armed) || m_charge <= 0.0) return;
+        QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing, true);
+        const QPoint c = m_pressPos;
+        const int r = S(15);
+        p.setPen(Qt::NoPen);
+        p.setBrush(QColor(15, 23, 42, 190));
+        p.drawEllipse(c, r + S(4), r + S(4));
+        QPen back(QColor(148, 163, 184, 160));
+        back.setWidthF(S(3));
+        p.setPen(back);
+        p.setBrush(Qt::NoBrush);
+        p.drawEllipse(c, r, r);
+        QPen prog(m_armed ? QColor(QStringLiteral("#10b981")) : QColor(fbcC(QStringLiteral("#818cf8"), QStringLiteral("#a5b4fc"))));
+        prog.setWidthF(S(3));
+        prog.setCapStyle(Qt::RoundCap);
+        p.setPen(prog);
+        const QRectF arcRect(c.x() - r, c.y() - r, 2.0 * r, 2.0 * r);
+        p.drawArc(arcRect, 90 * 16, -int(m_charge * 360.0 * 16.0));
+        if (m_armed) {
+            QPen tick(Qt::white);
+            tick.setWidthF(S(2));
+            p.setPen(tick);
+            const int t = r / 2;
+            p.drawLine(c.x() - t, c.y(), c.x() - t / 4, c.y() + t * 3 / 4);
+            p.drawLine(c.x() - t / 4, c.y() + t * 3 / 4, c.x() + t, c.y() - t / 2);
+        }
+    }
+
+private:
+    void progress() {
+        if (m_pressIndex < 0 || !m_charging || m_armed) return;
+        const double ms = double(m_clock.elapsed());
+        m_charge = qMin(1.0, ms / 1000.0);
+        if (ms >= 1000.0) { m_armed = true; m_charge = 1.0; m_anim->stop(); }
+        update();
+    }
+    QTimer* m_anim = nullptr;
+    QElapsedTimer m_clock;
+    int m_pressIndex = -1;
+    QPoint m_pressPos;
+    int m_lastSwipeX = 0;
+    double m_charge = 0.0;
+    bool m_charging = false, m_armed = false, m_swiped = false;
+};
+class FbcTabWidget : public QTabWidget {
+public:
+    explicit FbcTabWidget(QWidget* parent = nullptr) : QTabWidget(parent) { setTabBar(new FbcTabBar(this)); }
+};
+
+// ---------------------------------------------------------------- Tab host (one game; may hold several recipe books / planets)
+class PackHost : public QWidget {
+public:
+    explicit PackHost(QWidget* parent = nullptr) : QWidget(parent) {
+        auto* lay = new QVBoxLayout(this);
+        lay->setContentsMargins(0, 0, 0, 0);
+        lay->setSpacing(0);
+        m_stack = new QStackedWidget(this);
+        lay->addWidget(m_stack);
+    }
+    void addPage(PackPage* page, const QString& label) {
+        m_pages.push_back(page);
+        m_labels << label;
+        m_stack->addWidget(page);
+    }
+    int count() const { return m_pages.size(); }
+    PackPage* page(int i) const { return (i >= 0 && i < m_pages.size()) ? m_pages[i] : nullptr; }
+    const QVector<PackPage*>& pages() const { return m_pages; }
+    QString label(int i) const { return (i >= 0 && i < m_labels.size()) ? m_labels[i] : QString(); }
+    QString variant(int i) const { PackPage* p = page(i); return p ? p->pack()->variant : QString(); }
+    int currentIndex() const { return m_stack->currentIndex(); }
+    void setCurrentIndex(int i) { if (i >= 0 && i < m_pages.size()) m_stack->setCurrentIndex(i); }
+    PackPage* currentPage() const { return page(currentIndex()); }
+    int indexOfVariant(const QString& v) const { for (int i = 0; i < m_pages.size(); ++i) if (variant(i) == v) return i; return -1; }
+private:
+    QVector<PackPage*> m_pages;
+    QStringList m_labels;
+    QStackedWidget* m_stack = nullptr;
+};
+
 // ---------------------------------------------------------------- Main window
 class MainWindow : public QMainWindow {
 public:
     MainWindow(const QString& root, const QVector<PackData>& packs, double scale, bool dark, bool restoreUiState = false, QWidget* parent = nullptr)
         : QMainWindow(parent), m_root(root), m_packs(packs), m_scale(scale), m_dark(dark), m_restoreUiState(restoreUiState) {
+        m_shortcuts = fbcLoadShortcutMap();
+        { QSettings st; m_splitPacks = st.value(QStringLiteral("splitPacks"), false).toBool(); }
         setWindowTitle(QStringLiteral("配平计算器 · Factory Balancing Calculator"));
         QIcon appIcon(QDir(root).filePath(QStringLiteral("cpp/assets/app.png")));
         if (!appIcon.isNull()) setWindowIcon(appIcon);
@@ -1344,36 +1983,51 @@ public:
             box.exec();
         });
         hl->addWidget(sourceBtn, 0, Qt::AlignVCenter);
-        auto* settingsShortcut = new QShortcut(QKeySequence(QStringLiteral("Ctrl+,")), this);
-        connect(settingsShortcut, &QShortcut::activated, this, [this]() { openSettings(); });
-        auto* findShortcut = new QShortcut(QKeySequence(QKeySequence::Find), this);
-        findShortcut->setObjectName(QStringLiteral("shortcutFind"));
-        findShortcut->setContext(Qt::WindowShortcut);
-        connect(findShortcut, &QShortcut::activated, this, [this]() { if (auto* p = dynamic_cast<PackPage*>(m_tabs->currentWidget())) showRecipeBook(p->pack()->key, QString()); });
         lay->addWidget(hero);
 
-        m_tabs = new QTabWidget;
-        m_tabs->setMovable(true);          // native animated drag-to-reorder tabs with visual sliding feedback
+        // Recipe-book switcher for merged tabs (planets / recipe books / mods of the same game). Hidden when a tab has only one variant.
+        m_groupBar = new QWidget;
+        auto* gbl = new QHBoxLayout(m_groupBar);
+        gbl->setContentsMargins(S(4), 0, S(4), 0);
+        gbl->setSpacing(S(10));
+        auto* gLabel = new QLabel(QStringLiteral("配方书 / 星球："));
+        gLabel->setObjectName(QStringLiteral("fieldLabel"));
+        gbl->addWidget(gLabel);
+        m_groupCombo = new QComboBox;
+        m_groupCombo->setObjectName(QStringLiteral("groupSwitcher"));
+        m_groupCombo->setCursor(Qt::PointingHandCursor);
+        m_groupCombo->setMinimumWidth(S(220));
+        m_groupCombo->setToolTip(QStringLiteral("在同一个游戏的多个配方书之间切换；各配方书独立保存目标、数量与设备偏好。可在「设置 → 外观与缩放」开启全部拆分显示。"));
+        fbcBlockWheel(m_groupCombo);
+        gbl->addWidget(m_groupCombo);
+        m_groupHint = new QLabel;
+        m_groupHint->setObjectName(QStringLiteral("hint"));
+        m_groupHint->setWordWrap(true);
+        gbl->addWidget(m_groupHint, 1);
+        m_groupBar->hide();
+        lay->addWidget(m_groupBar);
+        connect(m_groupCombo, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](int i) {
+            if (m_syncingGroup) return;
+            if (PackHost* h = currentHost()) h->setCurrentIndex(i);
+        });
+
+        m_tabs = new FbcTabWidget;
         m_tabs->setDocumentMode(true);
-        m_tabs->setUsesScrollButtons(true);   // with 10 game tabs, narrow/minimized windows must expose arrow buttons instead of clipping tabs
+        m_tabs->setUsesScrollButtons(false);   // no tiny arrows: drag/swipe horizontally to browse tabs, hold 1s with the ring to reorder
         m_tabs->setElideMode(Qt::ElideNone);
-        m_tabs->tabBar()->setExpanding(false);
-        m_tabs->tabBar()->setDrawBase(false);
         m_tabs->setFocusPolicy(Qt::NoFocus);
-        for (int i = 0; i < 10; ++i) {
-            auto* hop = new QShortcut(QKeySequence(QStringLiteral("Alt+%1").arg((i + 1) % 10)), this);
-            hop->setObjectName(QStringLiteral("shortcutTab%1").arg(i));
-            connect(hop, &QShortcut::activated, this, [this, i]() { if (i < m_tabs->count()) m_tabs->setCurrentIndex(i); });
-        }
+        if (auto* bar = dynamic_cast<FbcTabBar*>(m_tabs->tabBar())) bar->onReorder = [this](int from, int to) { reorderHost(from, to); };
+        connect(m_tabs, &QTabWidget::currentChanged, this, [this](int) { syncGroupBar(); });
         lay->addWidget(m_tabs, 1);
 
-        auto* footer = new QLabel(QStringLiteral("配平内核：C++11/14 可编译、零第三方依赖  ·  UI：Qt 6 Widgets  ·  当前为原型：暂未实现存档导入、增益/插件、库存表格与桑基图"));
+        auto* footer = new QLabel(QStringLiteral("配平内核：纯标准 C++ 零第三方依赖  ·  UI：Qt 6 Widgets  ·  离线原型：存档导入、蓝图与施工单导出等旧版功能尚未全部迁入"));
         footer->setObjectName(QStringLiteral("hint"));
         footer->setAlignment(Qt::AlignCenter);
         lay->addWidget(footer);
         setCentralWidget(central);
-        const int savedIndex = loadSession();
-        applyScale(m_scale, savedIndex);
+        const QString savedVariant = loadSession();
+        applyScale(m_scale, savedVariant);
+        rebuildShortcuts();
         if (m_restoreUiState) {
             QSettings st;
             const QByteArray geo = st.value(QStringLiteral("windowGeometry")).toByteArray();
@@ -1385,27 +2039,110 @@ public:
         }
     }
 
+    PackHost* hostAt(int i) const { return (i >= 0 && i < m_tabs->count()) ? dynamic_cast<PackHost*>(m_tabs->widget(i)) : nullptr; }
+    PackHost* currentHost() const { return dynamic_cast<PackHost*>(m_tabs->currentWidget()); }
+    PackPage* currentPage() const { PackHost* h = currentHost(); return h ? h->currentPage() : nullptr; }
+    QString currentVariant() const { PackPage* p = currentPage(); return p ? p->pack()->variant : QString(); }
+    QVector<PackPage*> allPages() const {
+        QVector<PackPage*> out;
+        for (int i = 0; i < m_tabs->count(); ++i) if (PackHost* h = hostAt(i)) for (PackPage* p : h->pages()) out.push_back(p);
+        return out;
+    }
+    PackPage* pageForVariant(const QString& variant) const {
+        for (PackPage* p : allPages()) if (p->pack()->variant == variant) return p;
+        return nullptr;
+    }
     PackPage* pageFor(const QString& key) const {
-        for (int i = 0; i < m_tabs->count(); ++i) {
-            auto* p = dynamic_cast<PackPage*>(m_tabs->widget(i));
-            if (p && p->pack()->key == key) return p;
-        }
+        for (PackPage* p : allPages()) if (p->pack()->key == key || p->pack()->variant == key) return p;
         return nullptr;
     }
     int pageIndex(const QString& key) const {
-        for (int i = 0; i < m_tabs->count(); ++i) {
-            auto* p = dynamic_cast<PackPage*>(m_tabs->widget(i));
-            if (p && p->pack()->key == key) return i;
-        }
+        for (int i = 0; i < m_tabs->count(); ++i) if (PackHost* h = hostAt(i)) for (PackPage* p : h->pages()) if (p->pack()->key == key || p->pack()->variant == key) return i;
         return -1;
     }
-    void selectPack(const QString& key) { int i = pageIndex(key); if (i >= 0) m_tabs->setCurrentIndex(i); }
-    void showFlowFor(const QString& key) { PackPage* p = key.isEmpty() ? nullptr : pageFor(key); if (!p) p = dynamic_cast<PackPage*>(m_tabs->currentWidget()); if (p) p->showFlow(); }
+    void selectPack(const QString& key) {
+        for (int i = 0; i < m_tabs->count(); ++i) {
+            PackHost* h = hostAt(i);
+            if (!h) continue;
+            for (int j = 0; j < h->count(); ++j) {
+                PackPage* p = h->page(j);
+                if (p && (p->pack()->key == key || p->pack()->variant == key)) {
+                    h->setCurrentIndex(j);
+                    m_tabs->setCurrentIndex(i);
+                    syncGroupBar();
+                    return;
+                }
+            }
+        }
+    }
+    void showFlowFor(const QString& key) { PackPage* p = key.isEmpty() ? nullptr : pageFor(key); if (!p) p = currentPage(); if (p) p->showFlow(); }
     void showRecipeBook(const QString& key, const QString& initial) {
-        PackPage* page = pageFor(key);
+        PackPage* page = key.isEmpty() ? currentPage() : pageFor(key);
         if (!page) return;
         RecipeBookDialog dlg(page->pack(), initial, this);
         dlg.exec();
+    }
+    void syncGroupBar() {
+        if (!m_groupBar || !m_groupCombo) return;
+        PackHost* h = currentHost();
+        if (!h || h->count() <= 1) { m_groupBar->hide(); return; }
+        m_syncingGroup = true;
+        m_groupCombo->clear();
+        for (int i = 0; i < h->count(); ++i) m_groupCombo->addItem(h->label(i));
+        m_groupCombo->setCurrentIndex(h->currentIndex());
+        m_syncingGroup = false;
+        m_groupHint->setText(QStringLiteral("当前游戏包含 %1 个配方书；切换只改变正在查看的配方书，各自的目标、数量与设备偏好独立保存。").arg(h->count()));
+        m_groupBar->show();
+    }
+    void reorderHost(int from, int to) {
+        if (from == to || from < 0 || to < 0 || from >= m_tabs->count() || to >= m_tabs->count()) return;
+        QWidget* w = m_tabs->widget(from);
+        const QIcon ic = m_tabs->tabIcon(from);
+        const QString title = m_tabs->tabText(from);
+        const QString tip = m_tabs->tabToolTip(from);
+        const bool wasCurrent = m_tabs->currentIndex() == from;
+        { QSignalBlocker block(m_tabs);
+          m_tabs->removeTab(from);
+          m_tabs->insertTab(to, w, ic, title);
+          m_tabs->setTabToolTip(to, tip);
+          if (wasCurrent) m_tabs->setCurrentIndex(to);
+        }
+        syncGroupBar();
+    }
+    void rebuildShortcuts() {
+        if (m_shortcuts.isEmpty()) m_shortcuts = fbcLoadShortcutMap();
+        QSet<QString> used;
+        for (const ShortcutSpec& spec : fbcShortcutSpecs()) {
+            QShortcut* sc = m_shortcutObjs.value(spec.id);
+            if (!sc) {
+                QString obj;
+                if (spec.id == QStringLiteral("settings.open")) obj = QStringLiteral("shortcutSettings");
+                else if (spec.id == QStringLiteral("recipe.open")) obj = QStringLiteral("shortcutFind");
+                else if (spec.id == QStringLiteral("summary.copy")) obj = QStringLiteral("shortcutCopySummary");
+                else if (spec.id == QStringLiteral("page.reset")) obj = QStringLiteral("shortcutResetDefaults");
+                else if (spec.id.startsWith(QStringLiteral("tab."))) obj = QStringLiteral("shortcutTab%1").arg(spec.id.mid(4));
+                sc = new QShortcut(this);
+                sc->setObjectName(obj);
+                sc->setContext(Qt::WindowShortcut);
+                const QString id = spec.id;
+                connect(sc, &QShortcut::activated, this, [this, id]() { triggerShortcut(id); });
+                m_shortcutObjs.insert(spec.id, sc);
+            }
+            const QString seqText = m_shortcuts.contains(spec.id) ? m_shortcuts.value(spec.id) : spec.defaultSeq;
+            const QKeySequence seq(seqText);
+            const QString norm = seq.isEmpty() ? QString() : seq.toString(QKeySequence::PortableText);
+            if (norm.isEmpty() || used.contains(norm)) { sc->setKey(QKeySequence()); sc->setEnabled(false); }
+            else { used.insert(norm); sc->setKey(seq); sc->setEnabled(true); }
+        }
+    }
+    void triggerShortcut(const QString& id) {
+        if (id == QStringLiteral("settings.open")) { openSettings(); return; }
+        PackPage* p = currentPage();
+        if (!p) return;
+        if (id == QStringLiteral("recipe.open")) { showRecipeBook(p->pack()->variant, QString()); return; }
+        if (id == QStringLiteral("summary.copy")) { QApplication::clipboard()->setText(p->summaryForCopy()); return; }
+        if (id == QStringLiteral("page.reset")) { p->resetPageDefaults(); return; }
+        if (id.startsWith(QStringLiteral("tab."))) { const int i = id.mid(4).toInt(); if (i >= 0 && i < m_tabs->count()) m_tabs->setCurrentIndex(i); }
     }
     QString heroTitleText() const { return windowTitle(); }
     bool runSelftest(QString& report) {
@@ -1417,26 +2154,33 @@ public:
         for (int i = 0; i < 10; ++i) if (auto* hop = findChild<QShortcut*>(QStringLiteral("shortcutTab%1").arg(i))) if (hop->key() == QKeySequence(QStringLiteral("Alt+%1").arg((i + 1) % 10))) ++hopsOk;
         report += QStringLiteral("SHORTCUTS find=%1 tabHops=%2/10\n").arg(shortcutsOk ? QStringLiteral("Ctrl+F") : QStringLiteral("FAIL")).arg(hopsOk);
         if (!shortcutsOk || hopsOk != 10) ok = false;
-        for (int i = 0; i < m_tabs->count(); ++i) {
-            auto* p = dynamic_cast<PackPage*>(m_tabs->widget(i));
-            if (!p) continue;
-            ok = p->selftest(report) && ok;
-        }
+        for (PackPage* p : allPages()) ok = p->selftest(report) && ok;
+        // The synthetic "示例" pack is no longer shown as a game tab; it stays as a hidden regression fixture for the UI selftest.
+        PackData samplePack; QString sampleErr;
+        const bool sampleLoaded = fbcLoadPack(m_root, QStringLiteral("sample"), samplePack, &sampleErr);
+        std::unique_ptr<PackPage> sampleOnly;
+        if (sampleLoaded) sampleOnly.reset(new PackPage(m_root, &samplePack, this));
+        PackPage* samplePage = sampleOnly.get();
+        const bool sampleVisible = pageFor(QStringLiteral("sample")) != nullptr;
+        const bool sampleCounts = samplePage && samplePage->pack()->countCategory(CatFinal) == 2 && samplePage->pack()->countCategory(CatIntermediate) == 2 && samplePage->pack()->countCategory(CatNatural) == 0 && samplePage->pack()->countCategory(CatMachine) == 0 && samplePage->pack()->countCategory(CatNoRecipe) == 0;
+        if (!sampleCounts || sampleVisible) ok = false;
+        if (samplePage && !samplePage->selftest(report)) ok = false;
+        const QStringList hier = samplePage ? samplePage->buildingOrderForTest() : QStringList();
+        const bool hierOk = hier.size() == 3 && hier.value(0) == QStringLiteral("assembler::gear") && hier.value(1) == QStringLiteral("smelter::plate") && hier.value(2) == QStringLiteral("mine::ore");
+        report += QStringLiteral("SAMPLE fixture: shownAsTab=%1 countsOk=%2 selftestOk=%3\n").arg(sampleVisible ? QStringLiteral("yes") : QStringLiteral("no")).arg(sampleCounts ? QStringLiteral("yes") : QStringLiteral("no")).arg(samplePage && sampleCounts ? QStringLiteral("ok") : QStringLiteral("FAIL"));
+        report += QStringLiteral("DETAIL hierarchy sample gear x10: order=%1 result=%2\n").arg(hier.join(QStringLiteral(" > ")), hierOk ? QStringLiteral("ok") : QStringLiteral("FAIL"));
+        if (!hierOk) ok = false;
         PackPage* foundryPage = pageFor(QStringLiteral("foundry"));
-        PackPage* samplePage = pageFor(QStringLiteral("sample"));
         if (!foundryPage || foundryPage->pack()->recipes.size() != 887 || foundryPage->pack()->items.size() != 541) ok = false;
+        if (!foundryPage || foundryPage->pack()->title != QStringLiteral("FOUNDRY 铸造厂")) ok = false;
+        report += QStringLiteral("FOUNDRY title=%1\n").arg(foundryPage ? foundryPage->pack()->title : QStringLiteral("?"));
         if (!foundryPage || foundryPage->pack()->countCategory(CatNatural) <= 0 || foundryPage->pack()->countCategory(CatMachine) <= 0 || foundryPage->pack()->countCategory(CatNoRecipe) <= 0) ok = false;
         if (foundryPage && (foundryPage->pack()->category.value(QStringLiteral("_base_steel_mixture")) != CatIntermediate || foundryPage->pack()->category.value(QStringLiteral("_base_advanced_steel_mixture")) != CatIntermediate)) ok = false;
-        if (!samplePage || samplePage->pack()->countCategory(CatFinal) != 2 || samplePage->pack()->countCategory(CatIntermediate) != 2 || samplePage->pack()->countCategory(CatNatural) != 0 || samplePage->pack()->countCategory(CatMachine) != 0 || samplePage->pack()->countCategory(CatNoRecipe) != 0) ok = false;
         PackPage* dspPage = pageFor(QStringLiteral("dsp"));
         if (!dspPage || dspPage->pack()->category.value(QStringLiteral("6001")) != CatFinal || dspPage->pack()->category.value(QStringLiteral("6006")) != CatFinal || dspPage->pack()->category.value(QStringLiteral("5201")) != CatSpecial || fbcStageLevel(QStringLiteral("dsp"), QStringLiteral("6001")) != 1 || fbcStageLevel(QStringLiteral("dsp"), QStringLiteral("6006")) != 6 || fbcStageLevel(QStringLiteral("dsp"), QStringLiteral("5201")) != 0) ok = false;
         PackPage* mdtPage = pageFor(QStringLiteral("mindustry"));
         if (!mdtPage || mdtPage->pack()->category.value(QStringLiteral("copper")) != CatNatural || mdtPage->pack()->category.value(QStringLiteral("sand")) != CatNatural) ok = false;
-        PackPage* erekirPage = nullptr;
-        for (int i = 0; i < m_tabs->count(); ++i) {
-            auto* pp = dynamic_cast<PackPage*>(m_tabs->widget(i));
-            if (pp && pp->pack()->variant == QStringLiteral("mindustry-erekir")) erekirPage = pp;
-        }
+        PackPage* erekirPage = pageForVariant(QStringLiteral("mindustry-erekir"));
         if (!mdtPage || !erekirPage) ok = false;
         else {
             const PackData* sp = mdtPage->pack(); const PackData* ep = erekirPage->pack();
@@ -1454,15 +2198,47 @@ public:
             report += QStringLiteral("CHECK dsp stages 6001..6006=Lv1..Lv6 ok=%1 ; final=%2 special=%3 (5201 Dark Fog non-craftable excluded from stage targets)\n").arg(stagesOk ? QStringLiteral("yes") : QStringLiteral("NO")).arg(dspPage->pack()->countCategory(CatFinal)).arg(dspPage->pack()->countCategory(CatSpecial));
             if (!stagesOk) ok = false;
         }
+        {
+            // Default: one tab per game; Mindustry's two planets share one tab and switch recipe book inside it.
+            selectPack(QStringLiteral("mindustry-erekir"));
+            PackHost* mh = currentHost();
+            const bool mergedOk = m_tabs->count() == 9 && mh && mh->count() == 2 && currentVariant() == QStringLiteral("mindustry-erekir") && !m_groupBar->isHidden() && m_groupCombo->count() == 2 && m_groupCombo->currentText().contains(QStringLiteral("埃里克尔"));
+            report += QStringLiteral("PACK_GROUPS defaultMerged: tabs=%1 rawPages=%2 mindustryRecipes=%3 switcherShown=%4 current=%5 mergedOk=%6\n").arg(m_tabs->count()).arg(allPages().size()).arg(mh ? mh->count() : -1).arg(!m_groupBar->isHidden() ? QStringLiteral("yes") : QStringLiteral("no")).arg(currentVariant()).arg(mergedOk ? QStringLiteral("ok") : QStringLiteral("FAIL"));
+            m_splitPacks = true;
+            applyScale(m_scale, QStringLiteral("mindustry-erekir"));
+            const bool splitOk = m_tabs->count() == 10 && allPages().size() == 10 && pageForVariant(QStringLiteral("mindustry-serpulo")) && pageForVariant(QStringLiteral("mindustry-erekir")) && currentVariant() == QStringLiteral("mindustry-erekir") && m_groupBar->isHidden();
+            report += QStringLiteral("PACK_GROUPS splitSetting: tabs=%1 rawPages=%2 switcherHidden=%3 current=%4 splitOk=%5\n").arg(m_tabs->count()).arg(allPages().size()).arg(m_groupBar->isHidden() ? QStringLiteral("yes") : QStringLiteral("no")).arg(currentVariant()).arg(splitOk ? QStringLiteral("ok") : QStringLiteral("FAIL"));
+            m_splitPacks = false;
+            applyScale(m_scale, QStringLiteral("mindustry-erekir"));
+            const bool backOk = m_tabs->count() == 9 && currentHost() && currentHost()->count() == 2 && currentVariant() == QStringLiteral("mindustry-erekir") && !m_groupBar->isHidden();
+            if (!mergedOk || !splitOk || !backOk) ok = false;
+            // applyScale rebuilt every page: never keep using pointers into the previous generation.
+            foundryPage = pageFor(QStringLiteral("foundry"));
+            dspPage = pageFor(QStringLiteral("dsp"));
+            mdtPage = pageFor(QStringLiteral("mindustry"));
+            erekirPage = pageForVariant(QStringLiteral("mindustry-erekir"));
+        }
+        {
+            // FOUNDRY now gets device tiers as well; options carry game speed multipliers.
+            bool tierOk = false; QString tierText;
+            if (foundryPage) {
+                const bool setOk = foundryPage->setDevicePreference(QStringLiteral("assembler"), QStringLiteral("_base_assembler_i"));
+                foundryPage->selectTargetForTest(QStringLiteral("_base_assembler_i"));
+                tierText = foundryPage->devicePreferenceLabel(QStringLiteral("assembler"));
+                tierOk = setOk && !tierText.isEmpty() && tierText.contains(QStringLiteral("×1"));
+            }
+            report += QStringLiteral("DEVICE_TIERS foundry assembler option=\"%1\" ok=%2\n").arg(tierText, tierOk ? QStringLiteral("yes") : QStringLiteral("NO"));
+            if (!tierOk) ok = false;
+        }
         if (dspPage) {
             // Theme/scale rebuilds must not throw away user's target/quantity/options/device-tier preferences.
             dspPage->selectTargetForTest(QStringLiteral("1201"));
             dspPage->setDevicePreference(QStringLiteral("assembler"), QStringLiteral("2303"));
-            const double keepScale = m_scale; const int keepIdx = m_tabs->currentIndex();
-            applyScale(1.1, keepIdx);
+            const double keepScale = m_scale;
+            applyScale(1.1, QStringLiteral("dsp"));
             PackPage* rebuilt = pageFor(QStringLiteral("dsp"));
             const bool retained = rebuilt && rebuilt->targetId() == QStringLiteral("1201") && rebuilt->deviceBuilding(QStringLiteral("assembler")) == QStringLiteral("2303") && std::fabs(rebuilt->quantity() - 10.0) < 1e-9 && !rebuilt->expandMaterials();
-            applyScale(keepScale, keepIdx);
+            applyScale(keepScale, QStringLiteral("dsp"));
             PackPage* again = pageFor(QStringLiteral("dsp"));
             const bool retainedAgain = again && again->targetId() == QStringLiteral("1201") && again->deviceBuilding(QStringLiteral("assembler")) == QStringLiteral("2303");
             report += QStringLiteral("STATE retention across UI rebuild: target=%1 device=%2 retainedAfterScale=%3 retainedAfterRestore=%4\n").arg(again ? again->targetId() : QStringLiteral("?")).arg(again ? again->deviceBuilding(QStringLiteral("assembler")) : QStringLiteral("?")).arg(retained ? QStringLiteral("ok") : QStringLiteral("FAIL")).arg(retainedAgain ? QStringLiteral("ok") : QStringLiteral("FAIL"));
@@ -1476,9 +2252,9 @@ public:
             m_tabs->setCurrentIndex(pageIndex(QStringLiteral("dsp")));
             persistSession();
             m_pageStates.clear();
-            const int loadedIdx = loadSession();
+            const QString loadedVariant = loadSession();
             const PackPage::PageState sd = m_pageStates.value(QStringLiteral("dsp"));
-            const bool sessionOk = loadedIdx == pageIndex(QStringLiteral("dsp")) && sd.target == QStringLiteral("1201") && sd.deviceBuildings.size() > 1 && sd.deviceBuildings.at(1) == QStringLiteral("2303") && std::fabs(sd.qty - 10.0) < 1e-9 && !sd.expandMaterials;
+            const bool sessionOk = loadedVariant == QStringLiteral("dsp") && sd.target == QStringLiteral("1201") && sd.deviceBuildings.size() > 1 && sd.deviceBuildings.at(1) == QStringLiteral("2303") && std::fabs(sd.qty - 10.0) < 1e-9 && !sd.expandMaterials;
             if (hadOld) st.setValue(QStringLiteral("sessionStateV1"), oldVal); else st.remove(QStringLiteral("sessionStateV1"));
             st.sync();
             report += QStringLiteral("SESSION persistence round-trip: current=dsp target=%1 device=%2 qty=%3 expand=%4 result=%5\n").arg(sd.target, sd.deviceBuildings.size() > 1 ? sd.deviceBuildings.at(1) : QStringLiteral("?")).arg(sd.qty).arg(sd.expandMaterials ? QStringLiteral("true") : QStringLiteral("false")).arg(sessionOk ? QStringLiteral("ok") : QStringLiteral("FAIL"));
@@ -1513,6 +2289,94 @@ public:
             report += QStringLiteral("WINDOW geometry round-trip: bytes=%1 storedMatch=%2 restoreAccepted=%3 savedSize=%4x%5 offscreenActual=%6x%7 min=%8x%9 result=%10\n").arg(savedGeo.size()).arg(storedMatch ? QStringLiteral("yes") : QStringLiteral("no")).arg(rv ? QStringLiteral("yes") : QStringLiteral("no")).arg(probe.width()).arg(probe.height()).arg(afterRestore.width()).arg(afterRestore.height()).arg(minimumWidth()).arg(minimumHeight()).arg(restored ? QStringLiteral("ok") : QStringLiteral("FAIL"));
             if (!restored) ok = false;
         }
+        if (dspPage) {
+            // User-reported case: DSP 100 "白糖" (宇宙矩阵) must show modeled equipment power; unmodeled construction must stay honest dash.
+            dspPage->resetPageDefaults();
+            dspPage->planForTest(QStringLiteral("6006"), 100.0);
+            const fbc::PlanResult& r = dspPage->lastResult();
+            const bool dspEnergyOk = r.total_buildings() == 424 && std::fabs(r.power + 1369200.0) < 1e-3 && dspPage->powerCardTextForTest() == QStringLiteral("-1369200") && dspPage->materialCardTextForTest() == QStringLiteral("—") && dspPage->pack()->hasPowerModel && !dspPage->pack()->hasConstructionModel;
+            report += QStringLiteral("DSP plan 6006 宇宙矩阵(白糖) x100: buildings=%1 power=%2 kW cardPower=%3 cardMaterials=%4 netByproducts=%5 result=%6\n").arg(r.total_buildings()).arg(fbcFmtNum(r.power), dspPage->powerCardTextForTest(), dspPage->materialCardTextForTest()).arg(r.byproducts.size()).arg(dspEnergyOk ? QStringLiteral("ok") : QStringLiteral("FAIL"));
+            if (!dspEnergyOk) ok = false;
+        }
+        {
+            const bool pageWheelOk = dspPage ? dspPage->wheelGuardForTest() : false;
+            PreferencesDialog prefs(m_scale, m_dark, m_splitPacks, m_shortcuts, this);
+            auto* slider = prefs.findChild<QSlider*>(QStringLiteral("scaleSlider"));
+            const int before = slider ? slider->value() : -1;
+            if (slider) {
+                const QPointF local(slider->width() / 2.0, slider->height() / 2.0);
+                QWheelEvent ev(local, slider->mapToGlobal(local.toPoint()), QPoint(), QPoint(0, -120), Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
+                QApplication::sendEvent(slider, &ev);
+            }
+            const bool sliderOk = slider && slider->value() == before;
+            auto* tabs = prefs.findChild<QTabWidget*>(QStringLiteral("prefsTabs"));
+            auto* about = prefs.findChild<QLabel*>(QStringLiteral("aboutText"));
+            const bool prefsOk = tabs && tabs->count() == 3 && about && about->text().contains(QStringLiteral("主界面按钮说明")) && about->text().contains(QStringLiteral("复制方案摘要"));
+            report += QStringLiteral("WHEEL guard: qtyUnchanged=%1 deviceComboUnchanged=%2 sliderUnchanged=%3 result=%4\n").arg(pageWheelOk ? QStringLiteral("yes") : QStringLiteral("no")).arg(pageWheelOk ? QStringLiteral("yes") : QStringLiteral("no"), sliderOk ? QStringLiteral("yes") : QStringLiteral("no")).arg(pageWheelOk && sliderOk ? QStringLiteral("ok") : QStringLiteral("FAIL"));
+            report += QStringLiteral("SETTINGS tabs=3 aboutGlossary=%1 result=%2\n").arg(prefsOk ? QStringLiteral("ok") : QStringLiteral("FAIL")).arg(prefsOk ? QStringLiteral("ok") : QStringLiteral("FAIL"));
+            if (!pageWheelOk || !sliderOk || !prefsOk) ok = false;
+        }
+        {
+            const QMap<QString, QString> saved = m_shortcuts;
+            QMap<QString, QString> custom = saved;
+            custom.insert(QStringLiteral("summary.copy"), QStringLiteral("Ctrl+Alt+C"));
+            custom.insert(QStringLiteral("settings.open"), QString());
+            m_shortcuts = custom;
+            rebuildShortcuts();
+            auto* cs = findChild<QShortcut*>(QStringLiteral("shortcutCopySummary"));
+            auto* ss = findChild<QShortcut*>(QStringLiteral("shortcutSettings"));
+            bool scOk = cs && ss && cs->isEnabled() && cs->key() == QKeySequence(QStringLiteral("Ctrl+Alt+C")) && !ss->isEnabled();
+            m_shortcuts = saved;
+            rebuildShortcuts();
+            auto* cs2 = findChild<QShortcut*>(QStringLiteral("shortcutCopySummary"));
+            scOk = scOk && cs2 && cs2->isEnabled() && cs2->key() == QKeySequence(QStringLiteral("Ctrl+Shift+C"));
+            report += QStringLiteral("SHORTCUTS customizable: disableSettings=yes customCopy=Ctrl+Alt+C restoreDefaults=yes result=%1\n").arg(scOk ? QStringLiteral("ok") : QStringLiteral("FAIL"));
+            if (!scOk) ok = false;
+        }
+        if (dspPage) {
+            RecipeBookDialog book(dspPage->pack(), QString(), this);
+            const int listN = book.visibleTreeLeafCount();
+            const bool listOk = !book.treeWidget()->isHidden() && book.gridWidget()->isHidden() && book.viewMode() == 0;
+            book.setViewMode(1);
+            const int gridN = book.visibleGridCount();
+            const bool gridOk = book.treeWidget()->isHidden() && !book.gridWidget()->isHidden() && book.viewMode() == 1;
+            book.setViewMode(0);
+            const bool backOk = !book.treeWidget()->isHidden() && book.gridWidget()->isHidden();
+            const bool bookOk = listOk && gridOk && backOk && listN == int(dspPage->pack()->items.size()) && gridN == listN;
+            report += QStringLiteral("BOOK view toggle: listItems=%1 gridItems=%2 listVisible=%3 gridVisible=%4 backToList=%5 result=%6\n").arg(listN).arg(gridN).arg(listOk ? QStringLiteral("yes") : QStringLiteral("no"), gridOk ? QStringLiteral("yes") : QStringLiteral("no"), backOk ? QStringLiteral("yes") : QStringLiteral("no")).arg(bookOk ? QStringLiteral("ok") : QStringLiteral("FAIL"));
+            if (!bookOk) ok = false;
+        }
+        {
+            // Tab gestures: dragging without holding swipes/browses current tab; holding 1s arms the ring and a following drag reorders.
+            auto* bar = dynamic_cast<FbcTabBar*>(m_tabs->tabBar());
+            bool swipeOk = false, armOk = false, reorderOk = false;
+            if (bar && m_tabs->count() >= 2) {
+                auto sendMouse = [&](QEvent::Type t, const QPoint& p, Qt::MouseButton btn, Qt::MouseButtons btns) {
+                    QMouseEvent ev(t, QPointF(p), QPointF(bar->mapToGlobal(p)), btn, btns, Qt::NoModifier);
+                    QApplication::sendEvent(bar, &ev);
+                };
+                const QString firstTitle = m_tabs->tabText(0), secondTitle = m_tabs->tabText(1);
+                // swipe/browse: no hold, immediate move to the left selects the next tab without reordering
+                m_tabs->setCurrentIndex(0);
+                QPoint p0 = bar->tabRect(0).center();
+                sendMouse(QEvent::MouseButtonPress, p0, Qt::LeftButton, Qt::LeftButton);
+                sendMouse(QEvent::MouseMove, p0 - QPoint(S(60), 0), Qt::NoButton, Qt::LeftButton);
+                swipeOk = bar->swipedForTest() && !bar->armedForTest() && m_tabs->currentIndex() == 1 && m_tabs->tabText(0) == firstTitle;
+                sendMouse(QEvent::MouseButtonRelease, p0 - QPoint(S(60), 0), Qt::LeftButton, Qt::NoButton);
+                // long-press: ring arms at 1000 ms, then dragging over the next tab reorders
+                m_tabs->setCurrentIndex(0);
+                p0 = bar->tabRect(0).center();
+                QPoint p1 = bar->tabRect(1).center();
+                sendMouse(QEvent::MouseButtonPress, p0, Qt::LeftButton, Qt::LeftButton);
+                armOk = bar->chargeForTest(1000) && bar->armedForTest();
+                sendMouse(QEvent::MouseMove, p1, Qt::NoButton, Qt::LeftButton);
+                reorderOk = m_tabs->tabText(0) == secondTitle && m_tabs->tabText(1) == firstTitle;
+                sendMouse(QEvent::MouseButtonRelease, p1, Qt::LeftButton, Qt::NoButton);
+                if (reorderOk) { reorderHost(1, 0); reorderOk = m_tabs->tabText(0) == firstTitle && m_tabs->tabText(1) == secondTitle; }
+            }
+            report += QStringLiteral("TABS gesture: swipeChangesCurrent=%1 holdMs=1000 ringArmed=%2 holdDragReorders=%3 result=%4\n").arg(swipeOk ? QStringLiteral("yes") : QStringLiteral("no"), armOk ? QStringLiteral("yes") : QStringLiteral("no"), reorderOk ? QStringLiteral("yes") : QStringLiteral("no")).arg(swipeOk && armOk && reorderOk ? QStringLiteral("ok") : QStringLiteral("FAIL"));
+            if (!swipeOk || !armOk || !reorderOk) ok = false;
+        }
         if (PackPage* dspReset = pageFor(QStringLiteral("dsp"))) {
             dspReset->selectTargetForTest(QStringLiteral("1201"));
             dspReset->setDevicePreference(QStringLiteral("assembler"), QStringLiteral("2303"));
@@ -1525,29 +2389,34 @@ public:
         const bool endfieldCountsOk = endfieldPage && endfieldPage->pack()->items.size() == 267 && endfieldPage->pack()->recipes.size() == 367 && endfieldPage->pack()->countCategory(CatFinal) == 40 && endfieldPage->pack()->countCategory(CatIntermediate) == 157 && endfieldPage->pack()->countCategory(CatNatural) == 51 && endfieldPage->pack()->countCategory(CatNoRecipe) == 19;
         report += QStringLiteral("ENDFIELD categories from upstream metadata: natural=51 (48 natural_resource + collection_material + farmed) final=40 intermediate=157 norecipe=19 countsOk=%1\n").arg(endfieldCountsOk ? QStringLiteral("yes") : QStringLiteral("NO"));
         if (!endfieldCountsOk) ok = false;
-        if (m_tabs->count() < 10) ok = false;  // built-ins = 10 tabs; optional drop-in extras may add more
+        if (m_tabs->count() < 9) ok = false;  // 9 built-in game tabs in merged mode (Mindustry planets share one); optional drop-in extras may add more
         report += QStringLiteral("SELFTEST %1\n").arg(ok ? QStringLiteral("PASS") : QStringLiteral("FAIL"));
         return ok;
     }
 
 private:
     void openSettings() {
-        SettingsDialog dlg(m_scale, m_dark, this);
+        PreferencesDialog dlg(m_scale, m_dark, m_splitPacks, m_shortcuts, this);
         if (dlg.exec() == QDialog::Accepted) {
             double ns = dlg.scale();
             bool nd = dlg.darkTheme();
+            bool nsp = dlg.splitPacks();
+            QMap<QString, QString> nkeys = dlg.shortcutMap();
             QSettings st;
             st.setValue(QStringLiteral("uiScale"), ns);
             st.setValue(QStringLiteral("theme"), nd ? QStringLiteral("dark") : QStringLiteral("light"));
-            int idx = m_tabs->currentIndex();
+            st.setValue(QStringLiteral("splitPacks"), nsp);
+            fbcSaveShortcutMap(nkeys);
             m_dark = nd;
-            applyScale(ns, idx);
+            m_splitPacks = nsp;
+            m_shortcuts = nkeys;
+            const QString keep = currentVariant();
+            applyScale(ns, keep);
+            rebuildShortcuts();
         }
     }
     void captureCurrentPages() {
-        for (int i = 0; i < m_tabs->count(); ++i) {
-            auto* p = dynamic_cast<PackPage*>(m_tabs->widget(i));
-            if (!p) continue;
+        for (PackPage* p : allPages()) {
             PackPage::PageState st; p->captureState(st); m_pageStates.insert(p->pack()->variant, st);
         }
     }
@@ -1565,19 +2434,18 @@ private:
         }
         QJsonObject root;
         root.insert(QStringLiteral("pages"), pagesObj);
-        auto* cur = dynamic_cast<PackPage*>(m_tabs->currentWidget());
-        root.insert(QStringLiteral("currentVariant"), cur ? cur->pack()->variant : QString());
+        root.insert(QStringLiteral("currentVariant"), currentVariant());
         QSettings st;
         st.setValue(QStringLiteral("sessionStateV1"), QString::fromUtf8(QJsonDocument(root).toJson(QJsonDocument::Compact)));
         if (m_restoreUiState) st.setValue(QStringLiteral("windowGeometry"), saveGeometry());
     }
-    int loadSession() {
+    QString loadSession() {
         QSettings st;
         const QString raw = st.value(QStringLiteral("sessionStateV1")).toString();
-        if (raw.isEmpty()) return -1;
+        if (raw.isEmpty()) return QString();
         QJsonParseError pe;
         QJsonDocument doc = QJsonDocument::fromJson(raw.toUtf8(), &pe);
-        if (pe.error != QJsonParseError::NoError || !doc.isObject()) return -1;
+        if (pe.error != QJsonParseError::NoError || !doc.isObject()) return QString();
         QJsonObject root = doc.object();
         QJsonObject pagesObj = root.value(QStringLiteral("pages")).toObject();
         for (auto it = pagesObj.constBegin(); it != pagesObj.constEnd(); ++it) {
@@ -1591,40 +2459,75 @@ private:
             m_pageStates.insert(it.key(), ps);
         }
         const QString curVariant = root.value(QStringLiteral("currentVariant")).toString();
-        for (int i = 0; i < m_packs.size(); ++i) if (m_packs[i].variant == curVariant) return i;
-        return -1;
+        for (int i = 0; i < m_packs.size(); ++i) if (m_packs[i].variant == curVariant) return curVariant;
+        return QString();
     }
     void closeEvent(QCloseEvent* event) override {
         persistSession();
         QMainWindow::closeEvent(event);
     }
 
-    void applyScale(double scale, int keepIndex) {
+    void applyScale(double scale, const QString& keepVariant = QString()) {
         double oldScale = gScale;
         bool firstBuild = (m_tabs->count() == 0);
+        const QString want = !keepVariant.isEmpty() ? keepVariant : currentVariant();
         if (!firstBuild) {
-            // Switching theme or UI scale rebuilds pages; keep target, quantity, options and device-tier preferences.
-            for (int i = 0; i < m_tabs->count(); ++i) {
-                auto* oldPage = dynamic_cast<PackPage*>(m_tabs->widget(i));
-                if (!oldPage) continue;
-                PackPage::PageState st; oldPage->captureState(st); m_pageStates.insert(oldPage->pack()->variant, st);
-            }
+            // Switching theme / UI scale / grouping rebuilds pages; keep target, quantity, options and device-tier preferences.
+            captureCurrentPages();
         }
         m_scale = qBound(0.8, scale, 1.6);
         gScale = m_scale;
         fbcApplyTheme(m_scale, m_dark);
         m_tabs->clear();
         m_tabs->setIconSize(QSize(S(24), S(24)));
+        // Packs sharing a group (Mindustry planets, recipe books, mods of one game) become one tab with a recipe-book switcher
+        // unless the user enabled split display. Each variant still owns an independent PackPage and state.
+        QStringList groupOrder;
+        QHash<QString, QVector<const PackData*>> groups;
         for (const PackData& p : m_packs) {
-            auto saved = m_pageStates.constFind(p.variant);
-            auto* page = saved == m_pageStates.constEnd()
-                ? new PackPage(m_root, &p, this)
-                : new PackPage(m_root, &p, this, saved->target, saved->qty, saved->expandMaterials, saved->deviceBuildings);
-            int idx = m_tabs->addTab(page, fbcGameIcon(m_root, p.key, S(26)), p.tabTitle);
-            m_tabs->setTabToolTip(idx, p.title);
+            if (!groups.contains(p.group)) groupOrder << p.group;
+            groups[p.group].push_back(&p);
         }
-        if (keepIndex >= 0 && keepIndex < m_tabs->count()) m_tabs->setCurrentIndex(keepIndex);
-        else m_tabs->setCurrentIndex(0);
+        int wantHost = -1, wantSub = 0;
+        auto makePage = [&](const PackData* p) -> PackPage* {
+            auto saved = m_pageStates.constFind(p->variant);
+            return saved == m_pageStates.constEnd()
+                ? new PackPage(m_root, p, this)
+                : new PackPage(m_root, p, this, saved->target, saved->qty, saved->expandMaterials, saved->deviceBuildings);
+        };
+        for (const QString& g : groupOrder) {
+            const QVector<const PackData*>& members = groups[g];
+            const bool merge = !m_splitPacks && members.size() > 1;
+            if (merge) {
+                auto* host = new PackHost;
+                for (int j = 0; j < members.size(); ++j) {
+                    const PackData* p = members[j];
+                    PackPage* page = makePage(p);
+                    host->addPage(page, p->variantLabel.isEmpty() ? p->tabTitle : p->variantLabel);
+                    if (p->variant == want) { wantHost = m_tabs->count(); wantSub = j; }
+                }
+                const PackData* first = members.first();
+                int idx = m_tabs->addTab(host, fbcGameIcon(m_root, first->key, S(26)), first->groupTitle);
+                m_tabs->setTabToolTip(idx, first->groupTitle + QStringLiteral(" · 可在页签下方的「配方书 / 星球」下拉框切换（设置里可改为全部拆分显示）"));
+            } else {
+                for (const PackData* p : members) {
+                    auto* host = new PackHost;
+                    PackPage* page = makePage(p);
+                    host->addPage(page, p->variantLabel.isEmpty() ? p->tabTitle : p->variantLabel);
+                    int idx = m_tabs->addTab(host, fbcGameIcon(m_root, p->key, S(26)), p->tabTitle);
+                    m_tabs->setTabToolTip(idx, p->title);
+                    if (p->variant == want) { wantHost = idx; wantSub = 0; }
+                }
+            }
+        }
+        if (wantHost >= 0 && wantHost < m_tabs->count()) {
+            m_tabs->setCurrentIndex(wantHost);
+            if (PackHost* h = hostAt(wantHost)) h->setCurrentIndex(wantSub);
+        } else {
+            m_tabs->setCurrentIndex(0);
+            if (PackHost* h = hostAt(0)) h->setCurrentIndex(0);
+        }
+        syncGroupBar();
         // Resize the top-level window only on startup or when the scale actually changes; clamp to the real screen so 125%–160% does not overflow a 1920px display.
         if (firstBuild || std::fabs(oldScale - m_scale) > 1e-9) {
             int prefW = S(1480), prefH = S(920), minW = S(1120), minH = S(720);
@@ -1647,14 +2550,24 @@ private:
     double m_scale = 1.0;
     bool m_dark = false;
     bool m_restoreUiState = false;  // only real interactive launch saves/restores window geometry (keeps selftest/screenshots deterministic)
+    bool m_splitPacks = false;      // settings: allow every recipe book / planet / mod variant to be shown as its own tab
+    bool m_syncingGroup = false;
     QHash<QString, PackPage::PageState> m_pageStates;
+    QMap<QString, QString> m_shortcuts;
+    QHash<QString, QShortcut*> m_shortcutObjs;
     QTabWidget* m_tabs = nullptr;
+    QWidget* m_groupBar = nullptr;
+    QComboBox* m_groupCombo = nullptr;
+    QLabel* m_groupHint = nullptr;
 };
 
 static QStringList fbcPackOrder(const QString& root) {
     // Curated built-ins keep stable tab order; any additional valid packs/<key>.json is discovered without recompiling.
-    QStringList order = {QStringLiteral("foundry"), QStringLiteral("satisfactory"), QStringLiteral("factorio"), QStringLiteral("endfield"), QStringLiteral("cividle"), QStringLiteral("industryidle"), QStringLiteral("mindustry"), QStringLiteral("dsp"), QStringLiteral("sample")};
-    const QSet<QString> builtin(order.cbegin(), order.cend());
+    // "sample" is kept only as a hidden regression fixture for --selftest; it is not a user-facing game tab.
+    QStringList order = {QStringLiteral("foundry"), QStringLiteral("satisfactory"), QStringLiteral("factorio"), QStringLiteral("endfield"), QStringLiteral("cividle"), QStringLiteral("industryidle"), QStringLiteral("mindustry"), QStringLiteral("dsp")};
+    QStringList reserved = order;
+    reserved << QStringLiteral("sample");   // fixture stays on disk for selftest but is never auto-discovered as a game tab
+    const QSet<QString> builtin(reserved.cbegin(), reserved.cend());
     QStringList extras;
     QDir dir(QDir(root).filePath(QStringLiteral("packs")));
     for (const QString& name : dir.entryList({QStringLiteral("*.json")}, QDir::Files, QDir::Name)) {
@@ -1686,7 +2599,7 @@ int main(int argc, char** argv) {
     QCoreApplication::setOrganizationName(QStringLiteral("FactoryBalancingCalculator"));
     QCoreApplication::setApplicationName(QStringLiteral("FactoryBalancingCalculatorQtPrototype"));
 
-    QString explicitRoot, screenshotPath, dialogScreenshotPath, reportPath, packKey, viewName;
+    QString explicitRoot, screenshotPath, dialogScreenshotPath, reportPath, packKey, viewName, bookViewName;
     double forcedScale = -1.0;
     int forcedDark = -1;
     bool selftest = false;
@@ -1699,6 +2612,7 @@ int main(int argc, char** argv) {
         else if (args[i] == QStringLiteral("--scale") && i + 1 < args.size()) forcedScale = args[++i].toDouble() / 100.0;
         else if (args[i] == QStringLiteral("--theme") && i + 1 < args.size()) forcedDark = (args[++i].toLower() == QStringLiteral("dark")) ? 1 : 0;
         else if (args[i] == QStringLiteral("--view") && i + 1 < args.size()) viewName = args[++i].toLower();
+        else if (args[i] == QStringLiteral("--book-view") && i + 1 < args.size()) bookViewName = args[++i].toLower();
         else if (args[i] == QStringLiteral("--pack") && i + 1 < args.size()) packKey = args[++i];
         else if (args[i] == QStringLiteral("--report") && i + 1 < args.size()) reportPath = args[++i];
     }
@@ -1781,6 +2695,7 @@ int main(int argc, char** argv) {
             PackPage* page = win.pageFor(packKey.isEmpty() ? QStringLiteral("foundry") : packKey);
             if (!page) { app.quit(); return; }
             auto* dlg = new RecipeBookDialog(page->pack(), QString(), &win);
+            if (bookViewName == QStringLiteral("grid")) dlg->setViewMode(1);
             dlg->show();
             QTimer::singleShot(900, dlg, [dlg, &app, dialogScreenshotPath]() {
                 dlg->grab().save(dialogScreenshotPath);

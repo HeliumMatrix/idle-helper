@@ -39,6 +39,11 @@
 - `配平计算器-完整版-Windows-x64-自解压.exe`：同一完整便携版的自解压封装（无安装行为），双击后自动解到 `%LOCALAPPDATA%\Programs\IdleHelper\portable-<哈希>` 并启动，无需额外解压软件。启动器源码见仓库说明/作者本地，功能仅为解压 zip 并运行主程序。
 - 仓库内保留提取/转换脚本与原始资料，供复现、审计与社区修正；完整版与源码同步维护。
 
+### DSP 图标与数据补充（2026-12-26）
+
+- `icons/dsp/` 中的物品与建筑图标来自开源项目 antian369/dsp-calc 的 `icon/Vanilla` 图标集（MulanPSL-2.0，快照 commit ef52e2b8f596）；游戏美术版权归 Youthcat Studio / 《戴森球计划》所有，仅用于本地非官方工具的识别展示，不主张任何美术权利。
+- DSP 机器速度与额定耗电换算口径、覆盖范围、未建模项见 `docs/DSP_DATA.md`。
+
 ## 5. 相关文档
 
 - `docs/THIRD_PARTY.md`、`docs/OPEN_SOURCE.md`、`docs/DATA_SOURCES.md`、`docs/PACK_FORMAT.md`、`docs/icon_provenance.json`。

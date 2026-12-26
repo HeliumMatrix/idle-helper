@@ -1,0 +1,28 @@
+{
+  "schema": "fbc-device-tiers-v1",
+  "pack": "foundry",
+  "note": "FOUNDRY 装配机档位。速度倍率来自游戏数据/现有数据包说明：装配机 I/II/III = 1 / 1.5 / 2（只影响每分钟产出，不改变配方比例）。未选择时核心自动择优。",
+  "families": [
+    {
+      "key": "assembler",
+      "label": "装配机",
+      "options": [
+        {
+          "building": "_base_assembler_i",
+          "label": "装配机 I",
+          "speed": 1
+        },
+        {
+          "building": "_base_assembler_ii",
+          "label": "装配机 II",
+          "speed": 1.5
+        },
+        {
+          "building": "_base_assembler_iii",
+          "label": "装配机 III",
+          "speed": 2
+        }
+      ]
+    }
+  ]
+}
