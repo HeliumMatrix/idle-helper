@@ -197,6 +197,12 @@ cmake --build cpp/build/mingw
 - 兼容保护：仅真实交互启动启用 `m_restoreUiState`，离屏/截图/selftest 不读取也不写入几何状态；恢复后若因换显示器/分辨率变化小于当前 `minimumWidth/minimumHeight` 会钳回合法最小尺寸；Qt `restoreGeometry` 自己处理坐标系/多屏可用区域校正。
 - 自检新增 `WINDOW geometry round-trip: bytes=66 storedMatch=yes restoreAccepted=yes savedSize=1497x931 offscreenActual=1120x774 min=1120x720 result=ok`（测试先备份真实 QSettings 的 windowGeometry/sessionStateV1 再还原）。说明：离屏平台虚拟屏幕仅 800×800，会按可用屏幕钳制到 min 宽度附近；验证重点是持久化字节完整、restoreGeometry 接受且结果不低于最小尺寸，真实桌面会按用户屏幕恢复位置。部署版最小PATH、ctest及全部旧回归通过。
 
+### v0.24 启动/重建单次规划优化（2026-12-26，goal round 23，高效）
+
+- 新目标加入「高效」后检查启动路径：此前保存过会话时，启动或切换主题/缩放重建页面，每个 `PackPage` 先构造默认目标并 `runPlan()` 一次，随后 `restoreState()` 再改目标/设备/数量并 `runPlan()` 第二次；10 个页面都会重复算与重绘图标/表格。
+- 优化：`PackPage` 构造函数新增可选 saved 参数（target/qty/expand/devices）。在构造末尾、首次 `runPlan()` 之前用 `QSignalBlocker` 一次性设置 DSP 设备下拉、建材展开勾选、数量并采用已保存且仍存在的目标，只做一次首次规划；`MainWindow::applyScale` 创建页面时直接把 `m_pageStates` 状态传入构造，不再构造后调用 `restoreState()`。无保存状态时仍用默认目标/数量10；`restoreState` 保留作兼容接口。
+- 验证：GCC13 编译通过；状态保持 `STATE retention ... retainedAfterScale=ok retainedAfterRestore=ok`、会话 `SESSION persistence ... ok`、窗口 `WINDOW geometry ... ok`、部署版最小PATH selftest与全部旧回归/ctest全部通过，证明单次初始化仍完整保留用户目标和 DSP Mk.I 档位。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。

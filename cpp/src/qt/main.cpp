@@ -21,6 +21,7 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QMainWindow>
+#include <QSignalBlocker>
 #include <QMessageBox>
 #include <QPushButton>
 #include <QSettings>
@@ -471,7 +472,8 @@ private:
 // ---------------------------------------------------------------- Pack page
 class PackPage : public QWidget {
 public:
-    PackPage(const QString& root, const PackData* pack, QWidget* parent = nullptr)
+    PackPage(const QString& root, const PackData* pack, QWidget* parent = nullptr,
+             const QString& savedTarget = QString(), double savedQty = 0.0, bool savedExpand = false, const QStringList& savedDevices = QStringList())
         : QWidget(parent), m_root(root), m_pack(pack) {
         m_acq = fbcLoadAcquisition(root, pack->key);
         m_acqCard = new QFrame;
@@ -769,7 +771,16 @@ public:
         rootLay->addWidget(left);
         rootLay->addLayout(right, 1);
 
-        QString init = fbcDefaultTarget(*pack);
+        // Restore saved target/quantity/options/device preferences before the first (and only) plan at construction.
+        for (int i = 0; i < m_familyCombos.size(); ++i) {
+            const QString want = i < savedDevices.size() ? savedDevices[i] : QString();
+            const int idx = m_familyCombos[i]->findData(want);
+            QSignalBlocker blocker(m_familyCombos[i]);
+            m_familyCombos[i]->setCurrentIndex(idx >= 0 ? idx : 0);
+        }
+        { QSignalBlocker blocker(m_expand); m_expand->setChecked(savedExpand); }
+        if (savedQty > 0.0) { QSignalBlocker blocker(m_qty); m_qty->setValue(savedQty); }
+        QString init = (!savedTarget.isEmpty() && pack->items.contains(savedTarget)) ? savedTarget : fbcDefaultTarget(*pack);
         if (!init.isEmpty()) setTarget(init, false);
         connect(m_targetButton, &QPushButton::clicked, this, [this]() { openBook(); });
         runPlan();
@@ -1507,9 +1518,10 @@ private:
         m_tabs->clear();
         m_tabs->setIconSize(QSize(S(24), S(24)));
         for (const PackData& p : m_packs) {
-            auto* page = new PackPage(m_root, &p, this);
             auto saved = m_pageStates.constFind(p.variant);
-            if (saved != m_pageStates.constEnd()) page->restoreState(saved.value());
+            auto* page = saved == m_pageStates.constEnd()
+                ? new PackPage(m_root, &p, this)
+                : new PackPage(m_root, &p, this, saved->target, saved->qty, saved->expandMaterials, saved->deviceBuildings);
             int idx = m_tabs->addTab(page, fbcGameIcon(m_root, p.key, S(26)), p.tabTitle);
             m_tabs->setTabToolTip(idx, p.title);
         }
