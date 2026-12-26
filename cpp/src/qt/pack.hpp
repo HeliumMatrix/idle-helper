@@ -57,6 +57,8 @@ inline bool fbcContainsCjk(const QString& s) {
 
 struct PackData {
     QString key, title, tabTitle, variant, planet;
+    QString dataVersion;
+    QStringList notes;   // upstream provenance / scope notes shown in the in-app data-source dialog
     QMap<QString, ItemInfo> items;
     QMap<QString, UnitInfo> units;
     QMap<QString, int> category;
@@ -280,6 +282,8 @@ inline bool fbcLoadPack(const QString& root, const QString& key, PackData& pack,
     if (key == QStringLiteral("sample")) pack.tabTitle = QStringLiteral("示例");
     if (key == QStringLiteral("cividle") && pack.tabTitle.isEmpty()) pack.tabTitle = QStringLiteral("CivIdle");
     pack.root = root;
+    pack.dataVersion = rootObj.value(QStringLiteral("data_version")).toString();
+    for (const QJsonValue& nv : rootObj.value(QStringLiteral("notes")).toArray()) { const QString n = nv.toString(); if (!n.isEmpty()) pack.notes << n; }
 
     QJsonObject itemsObj = rootObj.value(QStringLiteral("items")).toObject();
     for (auto it = itemsObj.constBegin(); it != itemsObj.constEnd(); ++it) {

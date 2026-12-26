@@ -208,6 +208,12 @@ cmake --build cpp/build/mingw
 - 会话状态现在会跨重启记住目标/数量/选项/设备档位，但用户想回到干净起点时没有快捷入口。结果标题行新增轻量「恢复本页默认」按钮：清空 DSP 各设备族为自动、勾选「建材也纳入扩建链」为 false、数量恢复 10、目标恢复 `fbcDefaultTarget`，然后重新规划；只影响当前游戏页签。
 - 实现 `PackPage::resetPageDefaults()`（public，QSignalBlocker 批量设置后仅 runPlan 一次）。自检新增 `RESET page defaults: target=1131 deviceAuto=yes qty=10 expand=false result=ok`（DSP 默认目标1131），部署版最小PATH、ctest及全部旧回归（状态保持/会话/窗口/摘要/游戏）通过；截图 `cpp/docs/prototype-reset-defaults.png`。
 
+### v0.26 界面内查看数据来源与覆盖（2026-12-26，goal round 25）
+
+- 之前 packs JSON 的 `notes/data_version` 只在文件里，用户界面看不到；多游戏/多来源后透明度重要。`PackData` 新增 `dataVersion/notes`，`fbcLoadPack` 读取可选字段（旧包缺字段安全为空）。
+- 主界面顶部新增轻量「数据来源」按钮：按当前游戏页签弹出 `QMessageBox`，展示数据包标识、规模（物品/产线/配方）、中文化覆盖 N/M、未汉化保留原文不做机翻、数据版本、通用计算口径、该包 notes 来源/范围说明；无 notes 的旧包显示明确兜底提示查看 README/DISCLAIMER/docs；详细信息另列离线源码与文档路径。
+- 自检新增 `SOURCE dialog text: carriesVersion=yes attribution=yes localizedCoverage=yes ok=yes`（Endfield 显示数据版本1.7、rmxlinux/EndfieldData 归属、267物品、中文化267/267）；部署版最小PATH、ctest及全部旧回归通过；刷新 `cpp/docs/prototype-endfield.png`。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。

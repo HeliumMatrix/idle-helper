@@ -899,7 +899,10 @@ public:
             const QString efSummary = summaryText();
             const bool efSumOk = efSummary.contains(QStringLiteral("游戏：终末地 Endfield")) && efSummary.contains(QStringLiteral("预计设备耗电：5（仅计设施耗电，暂未计发电）")) && efSummary.contains(QStringLiteral("建材造价：暂未收录建筑造价数据")) && efSummary.contains(QStringLiteral("建筑清单："));
             report += QStringLiteral("ENDFIELD summary-text semantics honest=%1\n").arg(efSumOk ? QStringLiteral("yes") : QStringLiteral("NO"));
-            if (!kpiHonest || !efSumOk) return false;
+            const QString srcInfo = sourceInfoText();
+            const bool srcOk = srcInfo.contains(QStringLiteral("数据版本：1.7")) && srcInfo.contains(QStringLiteral("rmxlinux/EndfieldData")) && srcInfo.contains(QStringLiteral("267 个物品")) && srcInfo.contains(QStringLiteral("中文化 267/267"));
+            report += QStringLiteral("SOURCE dialog text: carriesVersion=%1 attribution=%2 localizedCoverage=%3 ok=%4\n").arg(srcInfo.contains(QStringLiteral("1.7")) ? QStringLiteral("yes") : QStringLiteral("NO")).arg(srcInfo.contains(QStringLiteral("EndfieldData")) ? QStringLiteral("yes") : QStringLiteral("NO")).arg(srcInfo.contains(QStringLiteral("中文化 267/267")) ? QStringLiteral("yes") : QStringLiteral("NO")).arg(srcOk ? QStringLiteral("yes") : QStringLiteral("NO"));
+            if (!kpiHonest || !efSumOk || !srcOk) return false;
             if (!planOk) return false;
         }
         if (m_pack->key == QStringLiteral("sample")) {
@@ -1018,6 +1021,24 @@ public:
         const QString init = fbcDefaultTarget(*m_pack);
         if (!init.isEmpty()) setTarget(init, false);
         runPlan();
+    }
+public:
+    QString sourceInfoText() const {
+        QStringList lines;
+        lines << QStringLiteral("【%1】").arg(m_pack->title);
+        lines << QStringLiteral("数据包标识：%1").arg(m_pack->variant.isEmpty() ? m_pack->key : m_pack->variant);
+        lines << QStringLiteral("规模：%1 个物品 · %2 条产线单元 · %3 条配方 · 中文化 %4/%5").arg(m_pack->items.size()).arg(m_pack->units.size()).arg(m_pack->recipes.size()).arg(m_pack->localizedCount()).arg(m_pack->items.size());
+        if (m_pack->localizedCount() < m_pack->items.size()) lines << QStringLiteral("未汉化条目保留原文并标黄，不做自动机翻。");
+        if (!m_pack->dataVersion.isEmpty()) lines << QStringLiteral("数据版本：%1").arg(m_pack->dataVersion);
+        lines << QStringLiteral("计算口径：副产物不计入供给；结果由内置 C++ 核心离线计算，不读取游戏进程或存档。");
+        if (!m_pack->notes.isEmpty()) {
+            lines << QStringLiteral("数据来源与范围：");
+            for (const QString& n : m_pack->notes) lines << QStringLiteral("· %1").arg(n);
+        } else {
+            lines << QStringLiteral("数据来源与许可：此数据包未附带 notes 元数据，请查阅仓库 README / DISCLAIMER / docs 数据来源文档。");
+        }
+        lines << QStringLiteral("完整许可、再分发条件与图标来源见仓库 DISCLAIMER.md 与 docs/。");
+        return lines.join(QLatin1Char('\n'));
     }
 private:
     QString summaryText() const {
@@ -1271,6 +1292,21 @@ public:
         hl->addWidget(settingsBtn, 0, Qt::AlignVCenter);
         settingsBtn->setToolTip(QStringLiteral("打开统一设置（Ctrl+,）"));
         connect(settingsBtn, &QPushButton::clicked, this, [this]() { openSettings(); });
+        auto* sourceBtn = new QPushButton(QStringLiteral("数据来源"));
+        sourceBtn->setObjectName(QStringLiteral("heroButton"));
+        sourceBtn->setCursor(Qt::PointingHandCursor);
+        sourceBtn->setToolTip(QStringLiteral("查看当前游戏数据包的版本、规模、中文化覆盖与来源/许可说明"));
+        connect(sourceBtn, &QPushButton::clicked, this, [this]() {
+            auto* p = dynamic_cast<PackPage*>(m_tabs->currentWidget());
+            if (!p) return;
+            QMessageBox box(this);
+            box.setWindowTitle(QStringLiteral("数据来源与计算口径 · %1").arg(p->pack()->title));
+            box.setIcon(QMessageBox::Information);
+            box.setText(p->sourceInfoText());
+            box.setDetailedText(QStringLiteral("离线源码：cpp/src/core.hpp（规划核心） · cpp/src/qt/pack.hpp（数据包兼容加载）\n仓库文档：README.md · DISCLAIMER.md · docs/OFFLINE_KNOWLEDGE.md · docs/ENDFIELD_DATA.md · docs/EXPANSION_RESEARCH.md"));
+            box.exec();
+        });
+        hl->addWidget(sourceBtn, 0, Qt::AlignVCenter);
         auto* settingsShortcut = new QShortcut(QKeySequence(QStringLiteral("Ctrl+,")), this);
         connect(settingsShortcut, &QShortcut::activated, this, [this]() { openSettings(); });
         auto* findShortcut = new QShortcut(QKeySequence(QKeySequence::Find), this);
