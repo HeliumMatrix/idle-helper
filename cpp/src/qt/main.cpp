@@ -19,6 +19,10 @@
 #include <QMainWindow>
 #include <QPushButton>
 #include <QSettings>
+#include <QScreen>
+#include <QGuiApplication>
+#include <QShortcut>
+#include <QKeySequence>
 #include <QSlider>
 #include <QSplitter>
 #include <QTabBar>
@@ -116,10 +120,6 @@ public:
         m_search->setClearButtonEnabled(true);
         searchRow->addWidget(m_search, 1);
 
-        auto* countInfo = new QLabel(QStringLiteral("最终产物 %1  ·  中间产物 %2  ·  自然资源 %3  ·  建筑与机器 %4  ·  暂无配方 %5")
-                                         .arg(pack->countCategory(CatFinal)).arg(pack->countCategory(CatIntermediate)).arg(pack->countCategory(CatNatural)).arg(pack->countCategory(CatMachine)).arg(pack->countCategory(CatNoRecipe)));
-        countInfo->setObjectName(QStringLiteral("hint"));
-        searchRow->addWidget(countInfo);
         lay->addLayout(searchRow);
 
         auto* filterRow = new QHBoxLayout;
@@ -427,7 +427,7 @@ private:
             m_previewBox->setStyleSheet(QStringLiteral("QFrame#previewBox{background:#0f172a;border:1px dashed #475569;border-radius:%1px;}").arg(S(12)));
             m_preview->setStyleSheet(QStringLiteral("color:#f1f5f9;font-size:%1px;font-weight:600;line-height:140%;").arg(base));
         } else {
-            m_previewBox->setStyleSheet(QString());
+            m_previewBox->setStyleSheet(QStringLiteral("QFrame#previewBox{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:%1px;}").arg(S(12)));
             m_preview->setStyleSheet(QStringLiteral("color:#0f172a;font-size:%1px;font-weight:600;line-height:140%;").arg(base));
         }
     }
@@ -546,7 +546,7 @@ public:
         m_resultTitle->setObjectName(QStringLiteral("resultTitle"));
         headRow->addWidget(m_resultTitle);
         headRow->addStretch(1);
-        auto* engineTag = new QLabel(QStringLiteral("C++ 核心  ·  Qt 6 原生界面  ·  离线"));
+        auto* engineTag = new QLabel(QStringLiteral("离线计算  ·  即时刷新"));
         engineTag->setObjectName(QStringLiteral("hint"));
         headRow->addWidget(engineTag);
         right->addLayout(headRow);
@@ -594,6 +594,12 @@ public:
         m_buildTable->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Fixed);
         m_buildTable->setColumnWidth(3, S(76));
         bl->addWidget(m_buildTable, 1);
+        m_buildEmpty = new QLabel(QStringLiteral("没有需要新建的产线\n该目标可能没有产出配方，或已有建筑已经足够。"));
+        m_buildEmpty->setObjectName(QStringLiteral("hint"));
+        m_buildEmpty->setAlignment(Qt::AlignCenter);
+        m_buildEmpty->setWordWrap(true);
+        m_buildEmpty->hide();
+        bl->addWidget(m_buildEmpty, 1);
 
         auto* rightColWidget = new QWidget;
         auto* rcl = new QVBoxLayout(rightColWidget);
@@ -618,6 +624,12 @@ public:
         m_materialTable->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Fixed);
         m_materialTable->setColumnWidth(1, S(96));
         ml->addWidget(m_materialTable, 1);
+        m_materialEmpty = new QLabel(QStringLiteral("无需额外建材\n库存或已有建筑已经覆盖了本次扩建。"));
+        m_materialEmpty->setObjectName(QStringLiteral("hint"));
+        m_materialEmpty->setAlignment(Qt::AlignCenter);
+        m_materialEmpty->setWordWrap(true);
+        m_materialEmpty->hide();
+        ml->addWidget(m_materialEmpty, 1);
         rcl->addWidget(matCard, 1);
         m_byproductLabel = new QLabel;
         m_byproductLabel->setObjectName(QStringLiteral("statusOk"));
@@ -735,6 +747,8 @@ private:
             return a.first < b.first;
         });
         m_buildTable->setRowCount(int(rows.size()));
+        m_buildTable->setVisible(!rows.empty());
+        m_buildEmpty->setVisible(rows.empty());
         m_buildCountHint->setText(rows.empty() ? QStringLiteral("无需新建") : QStringLiteral("%1 种产线").arg(qint64(rows.size())));
         for (int r = 0; r < int(rows.size()); ++r) {
             const QString uid = QString::fromStdString(rows[r].first);
@@ -763,6 +777,8 @@ private:
             return a.first < b.first;
         });
         m_materialTable->setRowCount(int(mats.size()));
+        m_materialTable->setVisible(!mats.empty());
+        m_materialEmpty->setVisible(mats.empty());
         m_materialHint->setText(mats.empty() ? QStringLiteral("无需额外建材") : QStringLiteral("%1 种建材").arg(qint64(mats.size())));
         for (int r = 0; r < int(mats.size()); ++r) {
             const QString id = QString::fromStdString(mats[r].first);
@@ -808,6 +824,8 @@ private:
     QTableWidget* m_materialTable = nullptr;
     QLabel* m_buildCountHint = nullptr;
     QLabel* m_materialHint = nullptr;
+    QLabel* m_buildEmpty = nullptr;
+    QLabel* m_materialEmpty = nullptr;
     QLabel* m_byproductLabel = nullptr;
     fbc::PlanResult m_last;
     bool m_hasPlan = false;
@@ -843,14 +861,17 @@ public:
         titleCol->addWidget(title);
         titleCol->addWidget(sub);
         hl->addLayout(titleCol, 1);
-        auto* badge = new QLabel(QStringLiteral("C++ / Qt 6 原型 0.1"));
+        auto* badge = new QLabel(QStringLiteral("C++ / Qt 6 原型 0.2"));
         badge->setObjectName(QStringLiteral("versionBadge"));
         hl->addWidget(badge, 0, Qt::AlignVCenter);
         auto* settingsBtn = new QPushButton(QStringLiteral("设置"));
         settingsBtn->setObjectName(QStringLiteral("heroButton"));
         settingsBtn->setCursor(Qt::PointingHandCursor);
         hl->addWidget(settingsBtn, 0, Qt::AlignVCenter);
+        settingsBtn->setToolTip(QStringLiteral("打开统一设置（Ctrl+,）"));
         connect(settingsBtn, &QPushButton::clicked, this, [this]() { openSettings(); });
+        auto* settingsShortcut = new QShortcut(QKeySequence(QStringLiteral("Ctrl+,")), this);
+        connect(settingsShortcut, &QShortcut::activated, this, [this]() { openSettings(); });
         lay->addWidget(hero);
 
         m_tabs = new QTabWidget;
@@ -868,8 +889,6 @@ public:
         footer->setAlignment(Qt::AlignCenter);
         lay->addWidget(footer);
         setCentralWidget(central);
-        resize(S(1480), S(920));
-        setMinimumSize(S(1120), S(720));
         applyScale(m_scale, -1);
     }
 
@@ -934,6 +953,8 @@ private:
         }
     }
     void applyScale(double scale, int keepIndex) {
+        double oldScale = gScale;
+        bool firstBuild = (m_tabs->count() == 0);
         m_scale = qBound(0.8, scale, 1.6);
         gScale = m_scale;
         fbcApplyTheme(m_scale, m_dark);
@@ -946,6 +967,21 @@ private:
         }
         if (keepIndex >= 0 && keepIndex < m_tabs->count()) m_tabs->setCurrentIndex(keepIndex);
         else m_tabs->setCurrentIndex(0);
+        // Resize the top-level window only on startup or when the scale actually changes; clamp to the real screen so 125%–160% does not overflow a 1920px display.
+        if (firstBuild || std::fabs(oldScale - m_scale) > 1e-9) {
+            int prefW = S(1480), prefH = S(920), minW = S(1120), minH = S(720);
+            if (QScreen* scr = QGuiApplication::primaryScreen()) {
+                QRect avail = scr->availableGeometry();
+                if (avail.width() >= 1024 && avail.height() >= 700) {
+                    prefW = qMin(prefW, qMax(S(640), avail.width() - S(24)));
+                    prefH = qMin(prefH, qMax(S(480), avail.height() - S(24)));
+                    minW = qMin(minW, avail.width());
+                    minH = qMin(minH, avail.height());
+                }
+            }
+            setMinimumSize(minW, minH);
+            resize(prefW, prefH);
+        }
     }
 
     QString m_root;
