@@ -801,6 +801,12 @@ public:
             report += QStringLiteral("DSP device tier reset to auto -> gear uses higher-tier producer=%1\n").arg(autoUsesAlt ? QStringLiteral("yes") : QStringLiteral("no"));
             if (!asmOk || !smOk) return false;
         }
+        if (m_pack->key == QStringLiteral("mindustry") && m_pack->planet == QStringLiteral("serpulo")) {
+            selectTargetForTest(QStringLiteral("copper")); m_qty->setValue(10); runPlan();
+            const bool pendingShown = !m_acqCard->isHidden() && m_acqTitle->text().contains(QStringLiteral("待补全")) && m_acqToggle->isHidden() && m_warning->isHidden() && m_acqCompactLines.size() == 1;
+            report += QStringLiteral("MIND natural-resource pending hint: card=%1 title=\"%2\" toggleHidden=%3 warningHidden=%4\n").arg(!m_acqCard->isHidden() ? QStringLiteral("shown") : QStringLiteral("HIDDEN")).arg(m_acqTitle->text()).arg(m_acqToggle->isHidden() ? QStringLiteral("yes") : QStringLiteral("no")).arg(m_warning->isHidden() ? QStringLiteral("yes") : QStringLiteral("no"));
+            if (!pendingShown) return false;
+        }
         if (m_pack->key == QStringLiteral("sample")) {
             selectTargetForTest(QStringLiteral("gear"));
             m_qty->setValue(10);
@@ -868,11 +874,18 @@ private:
         QSet<QString> seen;
         QStringList sources;
         QString license, sourceName;
+        int unknown = 0;
         for (const QString& id : ids) {
             if (seen.contains(id)) continue;
             seen.insert(id);
             auto it = m_acq.find(id);
-            if (it == m_acq.end()) continue;
+            if (it == m_acq.end()) {
+                // Natural resource but no verified offline notes yet: show a calm, honest placeholder instead of a fake recipe error.
+                ++unknown;
+                const QString name = m_pack->itemName(id);
+                m_acqCompactLines << QStringLiteral("【%1】自然资源 · 需在游戏内采集 / 抽取（离线获取资料待补全）").arg(name);
+                continue;
+            }
             const AcquisitionInfo& a = it.value();
             // compact: one item per line, enough to know how/where to acquire; long notes stay behind "展开详情"
             m_acqCompactLines << QStringLiteral("【%1】%2  ·  %3").arg(m_pack->itemName(id), a.method, a.facility);
@@ -881,9 +894,19 @@ private:
             license = a.license; sourceName = a.sourceName;
         }
         if (m_acqCompactLines.isEmpty()) { m_acqCard->hide(); return; }
-        m_acqTitle->setText(QStringLiteral("获取提示 · 需要采集 / 抽取的原料（%1 项）· 离线资料").arg(m_acqCompactLines.size()));
-        m_acqSourceFull = QStringLiteral("资料摘要来源：%1\n许可：%2（署名·非商业·相同方式共享；详见 docs/OFFLINE_KNOWLEDGE.md）").arg(sources.join(QStringLiteral("；")), license);
-        m_acqSourceShort = QStringLiteral("离线资料摘要 · 来源与 revision 见「展开详情」· 许可：%1").arg(license);
+        if (m_acqDetailLines.isEmpty()) {
+            m_acqTitle->setText(QStringLiteral("获取提示 · 原料清单（%1 项）· 离线获取资料待补全").arg(m_acqCompactLines.size()));
+            m_acqSourceFull.clear();
+            m_acqSourceShort = QStringLiteral("这些原料尚未录入经核对的离线获取资料；不猜测开采方式，后续将从官方 Wiki / 游戏语言资料逐步补全。");
+            m_acqToggle->hide();
+        } else {
+            m_acqTitle->setText(unknown > 0
+                ? QStringLiteral("获取提示 · 需要采集 / 抽取的原料（%1 项，其中 %2 项资料待补全）").arg(m_acqCompactLines.size()).arg(unknown)
+                : QStringLiteral("获取提示 · 需要采集 / 抽取的原料（%1 项）· 离线资料").arg(m_acqCompactLines.size()));
+            m_acqSourceFull = QStringLiteral("资料摘要来源：%1\n许可：%2（署名·非商业·相同方式共享；详见 docs/OFFLINE_KNOWLEDGE.md）").arg(sources.join(QStringLiteral("；")), license);
+            m_acqSourceShort = QStringLiteral("离线资料摘要 · 来源与 revision 见「展开详情」· 许可：%1").arg(license);
+            m_acqToggle->show();
+        }
         refreshAcqText();
         m_acqCard->show();
     }
@@ -931,9 +954,9 @@ private:
         for (const auto& kv : m_last.unproducible) {
             if (kv.second == 0) continue;
             const QString id = QString::fromStdString(kv.first);
-            if (m_pack->category.value(id) == CatNatural && m_acq.contains(id)) {
+            if (m_pack->category.value(id) == CatNatural) {
                 acqIds << id;
-                continue;  // natural raw material: not a missing recipe error, show how to acquire it below
+                continue;  // natural raw material: not a missing recipe error; show verified or pending acquisition notes below
             }
             warns << QStringLiteral("「%1」没有可扩建的产出配方（缺口 %2）").arg(m_pack->itemName(id), fbcFmtNum(kv.second));
         }

@@ -107,6 +107,13 @@ cmake --build cpp/build/mingw
 - 界面实测截图 1480×920：DSP 左侧 5 个下拉后主按钮紫色区域 y=787–836 仍在窗口内，未挤出屏幕。截图 `cpp/docs/prototype-dsp-device-tiers.png`。
 - 局限：仅 DSP 配了设备族数据；`plan_best` 的自动局部搜索未在 UI 启用，当前自动仍是核心 `choose_producer` 规则；建材自产展开使用默认选线不受设备偏好影响；尚未分析用户给的 dsp-calc.pro / yituliu 参照站。
 
+### v0.9 自然资源提示去干扰（2026-12-26，goal round 8）
+
+- 修复跨游戏体验问题：此前只有录入 `knowledge/acquisition` 的 Factorio 自然资源不再被当作错误；其他游戏（DSP/Satisfactory/Mindustry 等）的天然原料仍会进黄色警告「没有可扩建的产出配方」，看起来像方案失败，实际只是需要在游戏内采集。
+- `runPlan` 现在把所有 `CatNatural` 的不可自产物料统一从 warning 分流到右侧蓝色「获取提示」卡：有核对资料的（Factorio 7 项）仍显示紧凑获取方式并可展开来源/许可；没有核对资料的显示一行「【物品】自然资源 · 需在游戏内采集 / 抽取（离线获取资料待补全）」，标题标明「离线获取资料待补全」，不显示无用的展开按钮，底部说明不猜测开采方式、资料将逐步补全。混合已知+未知时标题标明其中 X 项待补全，已知项仍可展开。
+- 自检新增：Mindustry Serpulo 目标 `copper` 时 `MIND natural-resource pending hint: card=shown title=…待补全 toggleHidden=yes warningHidden=yes` PASS；Factorio 已知资料 compact/expanded、DSP 设备偏好、Sankey、示例计算、Mindustry 双星、ctest 与部署版最小 PATH 复测全部通过。
+- 已重新渲染 DSP 截图 `docs/prototype-dsp-device-tiers.png`（含设备选择器与待补全自然原料提示卡）。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。
