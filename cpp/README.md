@@ -237,6 +237,12 @@ cmake --build cpp/build/mingw
 - 为验证核心确实独立于 Qt/Windows 界面，使用单独临时目录 `/d/tmp/fbc_core_only_build` 配置：`cmake -S cpp -B <tmp> -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++ -DCMAKE_DISABLE_FIND_PACKAGE_Qt6=TRUE`。输出 `Qt6 Widgets not found: only core test target will be built`，成功只构建 172KB `fbc_core_tests.exe`；`ctest` **1/1 passed**（0.30s）。这验证了纯核心 target 不需要 Qt、不依赖界面环境，可独立跨平台编译。
 - 全套 Python 旧版回归复验：`python -m unittest discover -s tests -q` → **Ran 113 tests, OK**；`tools/check_packs.py` 9 个数据包全部 OK（含终末地 267/20/367）。完整带 Qt 的 GCC13 构建 `ctest 2/2 passed`（core + offscreen Qt selftest）仍成立。当前验证矩阵：MinGW GCC13 完整 Qt；MinGW GCC13 无 Qt 核心；Python3.13 113 tests。Clang/macOS 仍未实机。
 
+### v0.31 异常 drop-in 数据包拒绝验证（2026-12-26，goal round 31，兼容）
+
+- 对 Round19/20 的 drop-in 兼容策略做反向冒烟：临时创建 `packs/zz_bad_dropin.json` 内容为损坏的 `{ broken json`，离屏运行完整 selftest。结果退出码0、`PACKS 10`、`SELFTEST PASS`；stderr 明确输出 `load pack zz_bad_dropin failed: JSON 解析失败：… (unterminated object)` 与 `extra pack zz_bad_dropin skipped; built-in packs remain usable.`，十个内置页面全部正常。测试后已用 ops_remove 清理，无残留。
+- 同时从 selftest 输出确认十个内置页签统计：FOUNDRY541/887、Satisfactory152/211、Factorio194/188、Endfield267/367、CivIdle243/131、IndustryIdle87/104、Mindustry Serpulo17/11、Erekir12/7、DSP172/611、sample4/4；所有既有断言通过。
+- 本轮只补验证与文档，不改运行时逻辑；GCC13 构建与 ctest 2/2 通过状态保持。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。
