@@ -3,9 +3,9 @@ project(factory_balancing_calculator_cpp LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_AUTOMOC ON)
 
 # 第一阶段：无第三方依赖的核心规划内核（C++11/14 也可编译）。
-# 后续 Qt 6 界面作为独立 target 加入，不把 GUI 依赖带进核心。
 add_executable(fbc_core_tests tests/test_core.cpp)
 target_include_directories(fbc_core_tests PRIVATE src)
 if(MSVC)
@@ -15,3 +15,20 @@ else()
 endif()
 enable_testing()
 add_test(NAME fbc_core_tests COMMAND fbc_core_tests)
+
+# 第二个 target：Qt 6 Widgets 原型。核心不依赖 Qt，只有界面/JSON 适配层链接 Qt。
+find_package(Qt6 QUIET COMPONENTS Widgets)
+if(Qt6_FOUND)
+  add_executable(fbc_qt WIN32 src/qt/main.cpp src/qt/pack.hpp src/qt/theme.hpp)
+  target_include_directories(fbc_qt PRIVATE src src/qt)
+  target_link_libraries(fbc_qt PRIVATE Qt6::Widgets)
+  if(MSVC)
+    target_compile_options(fbc_qt PRIVATE /utf-8 /W3)
+  else()
+    target_compile_options(fbc_qt PRIVATE -Wall -Wextra -finput-charset=UTF-8 -fexec-charset=UTF-8)
+  endif()
+  set_target_properties(fbc_qt PROPERTIES WIN32_EXECUTABLE TRUE)
+  message(STATUS "Qt6 Widgets found: building prototype target fbc_qt")
+else()
+  message(STATUS "Qt6 Widgets not found: only core test target will be built")
+endif()
