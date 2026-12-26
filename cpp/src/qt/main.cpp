@@ -1160,7 +1160,7 @@ public:
         m_tabs = new QTabWidget;
         m_tabs->setMovable(true);          // native animated drag-to-reorder tabs with visual sliding feedback
         m_tabs->setDocumentMode(true);
-        m_tabs->setUsesScrollButtons(false);
+        m_tabs->setUsesScrollButtons(true);   // with 10 game tabs, narrow/minimized windows must expose arrow buttons instead of clipping tabs
         m_tabs->setElideMode(Qt::ElideNone);
         m_tabs->tabBar()->setExpanding(false);
         m_tabs->tabBar()->setDrawBase(false);

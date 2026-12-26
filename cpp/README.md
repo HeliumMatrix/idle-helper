@@ -133,6 +133,13 @@ cmake --build cpp/build/mingw
 - 修复/增强 `fbcItemIcon`：当传入的是**产线 unit id**（结果建筑表 / 桑基图）时，不再直接拿 unit id 找图标变成下划线占位，而是优先用其 `building` 机器/设施图标，缺失时回退到该配方主产物物品图标，最后才用中文徽章。惠及所有游戏（如 FOUNDRY 建筑显示机器图标/产物图标、sample 显示矿机/熔炉/装配机或对应产物）。
 - 验证：编译通过；ctest通过；selftest PACKS=10、ENDFIELD默认规划正常、全部旧回归 PASS；离屏截图 `docs/prototype-endfield.png`（1480×920，2928色）与 `docs/prototype-recipe-book-endfield.png`（900×700，3474色）显示真实图标。
 
+### v0.13 多页签溢出修复、图标缓存与 Endfield 审计（2026-12-26，goal round 11）
+
+- 新游戏后主界面已有 10 个游戏页签；此前 `QTabWidget::setUsesScrollButtons(false)` 在最小宽度 1120px 或高缩放时会截断靠右页签且无法访问。改为允许滚动箭头（`setUsesScrollButtons(true)`），宽屏外观不变，窄屏可用左右箭头访问隐藏页签。
+- 性能：`PackPage::runPlan` 每次改数量/勾选项都会重建表格图标，持续解码/缩放 PNG。`PackData` 增加 `iconCache`（按 pack variant + icon key + logical size 缓存），`fbcItemIcon` 改为带缓存的 wrapper，保留旧逻辑为 `fbcItemIconUncached`；实时重算不再重复解码。
+- 对新加入的 Endfield 数据用 Python `tools/audit_plans.py endfield` 做了 40 目标×4 数量不变量压力审计：全部通过。
+- 验证：GCC13 编译通过；ctest通过；部署版最小PATH离屏 selftest PASS（PACKS10、ENDFIELD默认规划、状态保持、全部旧回归）；Endfield 100%截图重新渲染成功。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。

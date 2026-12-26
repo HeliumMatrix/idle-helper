@@ -63,6 +63,7 @@ struct PackData {
     fbc::Recipes recipes;
     fbc::Producers producers;
     QString root;
+    mutable QHash<QString, QIcon> iconCache;
 
     const ItemInfo& info(const QString& id) const {
         static const ItemInfo empty;
@@ -190,7 +191,7 @@ inline QPixmap fbcComposeDspTile(const QString& seed, const QImage& glyph, int s
     return tile.scaled(size, size, Qt::KeepAspectRatio, Qt::SmoothTransformation);
 }
 
-inline QIcon fbcItemIcon(const PackData& pack, const QString& itemId, int size) {
+inline QIcon fbcItemIconUncached(const PackData& pack, const QString& itemId, int size) {
     auto tryIconFile = [&](const QString& key) -> QIcon {
         QString path = QDir(pack.root).filePath(QStringLiteral("icons/%1/%2.png").arg(pack.key, key));
         if (pack.key == QStringLiteral("dsp")) {
@@ -227,6 +228,16 @@ inline QIcon fbcItemIcon(const PackData& pack, const QString& itemId, int size) 
     if (!ic.isNull()) return ic;
     return QIcon(fbcMakeBadge(itemId, pack.itemName(itemId), size));
 }
+inline QIcon fbcItemIcon(const PackData& pack, const QString& itemId, int size) {
+    // Decoding/scaling PNGs on every keystroke was unnecessary; cache by pack variant + icon key + logical size.
+    const QString cacheKey = (pack.variant.isEmpty() ? pack.key : pack.variant) + QLatin1Char('|') + itemId + QLatin1Char('|') + QString::number(size);
+    auto hit = pack.iconCache.constFind(cacheKey);
+    if (hit != pack.iconCache.constEnd()) return hit.value();
+    QIcon ic = fbcItemIconUncached(pack, itemId, size);
+    pack.iconCache.insert(cacheKey, ic);
+    return ic;
+}
+
 inline QIcon fbcGameIcon(const QString& root, const QString& key, int size) {
     QString path = QDir(root).filePath(QStringLiteral("icons/games/%1.png").arg(key));
     QPixmap src(path);
