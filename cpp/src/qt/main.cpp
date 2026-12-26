@@ -740,7 +740,7 @@ public:
         auto* flowLay = new QVBoxLayout(flowPage);
         flowLay->setContentsMargins(S(16), S(10), S(16), S(8));
         flowLay->setSpacing(S(4));
-        auto* flowHint = new QLabel(QStringLiteral("流向图（桑基原型）· 色块 = 资源 / 建筑，连线带宽 = 每周期额定流量；悬停节点可看汇总，较大方案可滚动查看"));
+        auto* flowHint = new QLabel(QStringLiteral("流向图（桑基原型）· 颜色：原料/自然 青绿、中间产物 靛蓝、最终产物 琥珀、建筑 蓝色；连线带宽 = 每周期额定流量；悬停节点可看汇总，大方案可滚动"));
         flowHint->setObjectName(QStringLiteral("hint"));
         flowHint->setWordWrap(true);
         flowLay->addWidget(flowHint);
