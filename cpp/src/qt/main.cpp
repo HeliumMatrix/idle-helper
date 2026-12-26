@@ -1665,6 +1665,11 @@ int main(int argc, char** argv) {
         else if (args[i] == QStringLiteral("--pack") && i + 1 < args.size()) packKey = args[++i];
         else if (args[i] == QStringLiteral("--report") && i + 1 < args.size()) reportPath = args[++i];
     }
+    if (selftest) {
+        // Automated/offscreen selftests must never read or leave traces in the real user QSettings namespace.
+        QCoreApplication::setOrganizationName(QStringLiteral("FactoryBalancingCalculatorSelfTest"));
+        QCoreApplication::setApplicationName(QStringLiteral("QtPrototypeSelfTest"));
+    }
     QString root = findProjectRoot(explicitRoot);
     if (root.isEmpty()) {
         const QString msg = QStringLiteral("找不到数据目录（需要包含 packs/sample.json）。\n\n请把程序放在完整数据包目录旁，或设置环境变量 FBC_ROOT / 使用 --root <目录> 指向仓库根目录。");

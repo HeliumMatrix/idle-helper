@@ -220,6 +220,12 @@ cmake --build cpp/build/mingw
 - `CMakeLists.txt`：`fbc_qt` target sources 增加实际依赖的 `src/qt/sankey_widget.hpp`（IDE/打包依赖完整）；Qt6 找到时新增 CTest `fbc_qt_selftest`：运行 `fbc_qt --selftest --report ${CMAKE_BINARY_DIR}/fbc_qt_selftest_report.txt`，测试属性设 `ENVIRONMENT=QT_QPA_PLATFORM=offscreen`、`TIMEOUT=60`。非 Qt 构建仍只跑核心测试，不增加依赖。
 - 验证：重新 `cmake -G Ninja` 配置成功并构建；`ctest --test-dir cpp/build/mingw --output-on-failure` 现在 **2/2 tests passed**：`fbc_core_tests` 0.01s、`fbc_qt_selftest` 2.03s；生成的报告含 PACKS10、SOURCE dialog、SUMMARY、SELFTEST PASS。以后每轮应要求核心 ctest 与 Qt 界面回归一起通过。
 
+### v0.28 自动化测试彻底隔离用户设置（2026-12-26，goal round 27）
+
+- 上轮把 `fbc_qt --selftest` 纳入 CTest 后复查发现：selftest 虽会备份/还原 `sessionStateV1`，但运行在真实应用 QSettings 命名空间（`FactoryBalancingCalculator/FactoryBalancingCalculatorQtPrototype`），仍会短暂改写真实注册表/INI；若测试进程被强杀可能残留测试状态。
+- main 在识别 `--selftest` 后、构造任何 QSettings 前切换到独立命名空间：org `FactoryBalancingCalculatorSelfTest` / app `QtPrototypeSelfTest`。真实交互启动（含主题、缩放、会话、窗口几何）仍用原命名空间，用户既有设置不受影响；自动测试无论通过/失败/被终止都不会污染真实用户配置。
+- 验证：GCC13 编译通过；`ctest --test-dir cpp/build/mingw --output-on-failure` **2/2 passed**（core 0.01s、Qt selftest 2.64s），报告含 PACKS10、SOURCE dialog、SUMMARY、SELFTEST PASS；部署版最小PATH selftest继续 PASS。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。
