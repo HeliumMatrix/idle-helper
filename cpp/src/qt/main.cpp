@@ -77,10 +77,12 @@ public:
         auto* col = new QVBoxLayout;
         col->setSpacing(S(2));
         auto* t = new QLabel(title);
+        m_title = t;
         t->setObjectName(QStringLiteral("kpiTitle"));
         m_value = new QLabel(QStringLiteral("—"));
         m_value->setStyleSheet(QStringLiteral("color:%1;font-size:%2px;font-weight:800;").arg(accent).arg(S(27)));
         auto* u = new QLabel(unitHint);
+        m_unit = u;
         u->setObjectName(QStringLiteral("kpiUnit"));
         col->addWidget(t);
         col->addWidget(m_value);
@@ -89,8 +91,13 @@ public:
         setMinimumHeight(S(106));
     }
     void setValue(const QString& v) { m_value->setText(v); }
+    void setTitle(const QString& v) { m_title->setText(v); }
+    void setUnitHint(const QString& v) { m_unit->setText(v); }
+    QString valueText() const { return m_value->text(); }
 private:
     QLabel* m_value;
+    QLabel* m_title;
+    QLabel* m_unit;
 };
 
 // ---------------------------------------------------------------- Recipe book
@@ -637,6 +644,14 @@ public:
         m_cardPower = new StatCard(QStringLiteral("净新增电力"), fbcC(QStringLiteral("#0f766e"), QStringLiteral("#2dd4bf")), QStringLiteral("正值发电 / 负值耗电"), this);
         m_cardMaterials = new StatCard(QStringLiteral("建材需求"), fbcC(QStringLiteral("#d97706"), QStringLiteral("#fbbf24")), QStringLiteral("件（已扣库存）"), this);
         m_cardByproducts = new StatCard(QStringLiteral("副产物"), fbcC(QStringLiteral("#0891b2"), QStringLiteral("#22d3ee")), QStringLiteral("仅提示，不计入供给"), this);
+        if (pack->key == QStringLiteral("endfield")) {
+            // Endfield pack currently models facility consumption only (pure generators are not in the item-recipe conversion yet).
+            m_cardPower->setTitle(QStringLiteral("预计设备耗电"));
+            m_cardPower->setUnitHint(QStringLiteral("正值耗电 · 暂未计发电"));
+            m_cardMaterials->setTitle(QStringLiteral("建材造价"));
+            m_cardMaterials->setUnitHint(QStringLiteral("暂未收录建筑造价数据"));
+            m_cardMaterials->setValue(QStringLiteral("—"));
+        }
         kpiRow->addWidget(m_cardBuildings, 1);
         kpiRow->addWidget(m_cardPower, 1);
         kpiRow->addWidget(m_cardMaterials, 1);
@@ -847,7 +862,10 @@ public:
         }
         if (m_pack->key == QStringLiteral("endfield")) {
             const bool planOk = m_hasPlan && m_last.total_buildings() > 0 && m_last.power < 0;
+            const bool kpiHonest = m_cardPower->valueText() == QStringLiteral("5") && m_cardMaterials->valueText() == QStringLiteral("—");
             report += QStringLiteral("ENDFIELD default-plan target=%1 buildings=%2 power=%3 status=%4\n").arg(m_targetId).arg(m_last.total_buildings()).arg(fbcFmtNum(m_last.power)).arg(planOk ? QStringLiteral("ok") : QStringLiteral("FAIL"));
+            report += QStringLiteral("ENDFIELD KPI semantics: consumptionShownPositive=%1 constructionUnavailableDash=%2 ok=%3\n").arg(m_cardPower->valueText(), m_cardMaterials->valueText()).arg(kpiHonest ? QStringLiteral("yes") : QStringLiteral("NO"));
+            if (!kpiHonest) return false;
             if (!planOk) return false;
         }
         if (m_pack->key == QStringLiteral("sample")) {
@@ -983,10 +1001,15 @@ private:
 
         // KPI cards
         m_cardBuildings->setValue(QString::number(m_last.total_buildings()));
-        m_cardPower->setValue(QStringLiteral("%1%2").arg(m_last.power > 0 ? QStringLiteral("+") : QString(), fbcFmtNum(m_last.power)));
-        double matSum = 0.0;
-        for (const auto& kv : m_last.materials) matSum += kv.second;
-        m_cardMaterials->setValue(fbcFmtNum(matSum));
+        if (m_pack->key == QStringLiteral("endfield")) {
+            m_cardPower->setValue(fbcFmtNum(std::fabs(m_last.power)));
+            m_cardMaterials->setValue(QStringLiteral("—"));  // construction costs are not in the upstream dataset yet; 0 would be misleading
+        } else {
+            m_cardPower->setValue(QStringLiteral("%1%2").arg(m_last.power > 0 ? QStringLiteral("+") : QString(), fbcFmtNum(m_last.power)));
+            double matSum = 0.0;
+            for (const auto& kv : m_last.materials) matSum += kv.second;
+            m_cardMaterials->setValue(fbcFmtNum(matSum));
+        }
         double bySum = 0.0;
         for (const auto& kv : m_last.byproducts) bySum += kv.second;
         m_cardByproducts->setValue(fbcFmtNum(bySum));

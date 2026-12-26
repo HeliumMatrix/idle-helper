@@ -151,6 +151,12 @@ cmake --build cpp/build/mingw
 - 审计数据时发现：旧版只靠「有产出+是否被消耗」启发式，把终末地可由采种/种植设施产出的种子、作物、气体等（上游 `endfield_category=natural_resource`）误归成最终产物或中间产物。新增 `ItemInfo.sourceCategory/isBaseResource`，`fbcLoadPack` 读取 `endfield_category`；`endfield` 包中官方 category 为 `natural_resource` 或 `collection_material` 的物品统一归类为 `CatNatural`（其获取提示走自然原料卡；有产出也只表示可种植/制取，并不改变其自然资源属性）。
 - 计数变化：final53→**40**、intermediate172→**157**、natural23→**51**、machine0、norecipe19；267 总数不变。原因：28 个有产出的 natural_resource 中13个不再误当最终品、15个不再误当中间品；另2个归自然使51。自检新增 `ENDFIELD categories ... countsOk=yes`；其余既有回归通过。
 
+### v0.16 终末地 KPI 语义修正：耗电不冒充净电力，造价未知不冒充 0（2026-12-26，goal round 14）
+
+- 核对终末地数据时发现两个会误导用户的显示问题：核心目前只建模设施 `powerConsumption` 负值、未纳入正发电，KPI 却统一写「净新增电力（正值发电 / 负值耗电）」显示 -5，容易被理解成电网缺电；建筑造价数据尚未收录，`materials` 为空导致「建材需求 0 件」看起来像不需要建材，其实只是数据缺失。
+- `StatCard` 增加 `setTitle/setUnitHint/valueText`。Endfield 页面专用展示：第二张卡改为「预计设备耗电」+「正值耗电 · 暂未计发电」，显示绝对值 `5`；第三张卡改为「建材造价」+「暂未收录建筑造价数据」，值显示 `—`；其它游戏卡片标题/口径不变。
+- 自检新增 `ENDFIELD KPI semantics: consumptionShownPositive=5 constructionUnavailableDash=— ok=yes`（仍保留核心 `power=-5` 检查），部署版最小PATH复测、ctest及所有旧回归通过；重新渲染 `cpp/docs/prototype-endfield.png`。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。
