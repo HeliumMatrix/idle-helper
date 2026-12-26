@@ -446,6 +446,28 @@ class PackPage : public QWidget {
 public:
     PackPage(const QString& root, const PackData* pack, QWidget* parent = nullptr)
         : QWidget(parent), m_root(root), m_pack(pack) {
+        m_acq = fbcLoadAcquisition(root, pack->key);
+        m_acqCard = new QFrame;
+        m_acqCard->setObjectName(QStringLiteral("acqCard"));
+        auto* acl = new QVBoxLayout(m_acqCard);
+        acl->setContentsMargins(S(18), S(13), S(18), S(13));
+        acl->setSpacing(S(5));
+        m_acqTitle = new QLabel;
+        m_acqTitle->setObjectName(QStringLiteral("acqTitle"));
+        m_acqBody = new QLabel;
+        m_acqBody->setObjectName(QStringLiteral("acqBody"));
+        m_acqBody->setWordWrap(true);
+        m_acqBody->setTextFormat(Qt::PlainText);
+        m_acqBody->setTextInteractionFlags(Qt::TextSelectableByMouse);
+        m_acqSource = new QLabel;
+        m_acqSource->setObjectName(QStringLiteral("acqSource"));
+        m_acqSource->setWordWrap(true);
+        m_acqSource->setTextFormat(Qt::PlainText);
+        m_acqSource->setTextInteractionFlags(Qt::TextSelectableByMouse);
+        acl->addWidget(m_acqTitle);
+        acl->addWidget(m_acqBody);
+        acl->addWidget(m_acqSource);
+        m_acqCard->hide();
         auto* rootLay = new QHBoxLayout(this);
         rootLay->setContentsMargins(0, S(4), 0, 0);
         rootLay->setSpacing(S(18));
@@ -556,6 +578,7 @@ public:
         m_warning->setWordWrap(true);
         m_warning->hide();
         right->addWidget(m_warning);
+        right->addWidget(m_acqCard);
 
         auto* kpiRow = new QHBoxLayout;
         kpiRow->setSpacing(S(12));
@@ -661,6 +684,18 @@ public:
                       .arg(m_pack->key).arg(m_pack->items.size()).arg(m_pack->recipes.size())
                       .arg(m_pack->countCategory(CatFinal)).arg(m_pack->countCategory(CatIntermediate)).arg(m_pack->countCategory(CatNatural)).arg(m_pack->countCategory(CatMachine)).arg(m_pack->countCategory(CatNoRecipe))
                       .arg(m_pack->localizedCount());
+        if (m_pack->key == QStringLiteral("factorio")) {
+            selectTargetForTest(QStringLiteral("iron-plate"));
+            m_qty->setValue(10);
+            runPlan();
+            const bool acqShown = !m_acqCard->isHidden();
+            report += QStringLiteral("FACTORIO iron-plate x10: buildings=%1 acquisitionCard=%2 warningHidden=%3\n").arg(m_last.total_buildings()).arg(acqShown ? QStringLiteral("shown") : QStringLiteral("HIDDEN")).arg(m_warning->isHidden() ? QStringLiteral("yes") : QStringLiteral("no"));
+            if (!acqShown || !m_warning->isHidden()) return false;
+            selectTargetForTest(QStringLiteral("iron-ore"));
+            runPlan();
+            report += QStringLiteral("FACTORIO target iron-ore: acquisitionCard=%1 warningHidden=%2\n").arg(!m_acqCard->isHidden() ? QStringLiteral("shown") : QStringLiteral("HIDDEN"), m_warning->isHidden() ? QStringLiteral("yes") : QStringLiteral("no"));
+            if (m_acqCard->isHidden()) return false;
+        }
         if (m_pack->key == QStringLiteral("sample")) {
             selectTargetForTest(QStringLiteral("gear"));
             m_qty->setValue(10);
@@ -705,6 +740,28 @@ private:
         if (dlg.exec() == QDialog::Accepted && !dlg.selectedId().isEmpty()) setTarget(dlg.selectedId(), true);
     }
     void setRowIcon(QTableWidgetItem* item, const QIcon& icon) { item->setIcon(icon); }
+    void updateAcquisition(const QStringList& ids) {
+        if (ids.isEmpty()) { m_acqCard->hide(); return; }
+        QStringList blocks, sources;
+        QSet<QString> seen;
+        QString license;
+        for (const QString& id : ids) {
+            if (seen.contains(id)) continue;
+            seen.insert(id);
+            auto it = m_acq.find(id);
+            if (it == m_acq.end()) continue;
+            const AcquisitionInfo& a = it.value();
+            blocks << QStringLiteral("【%1】获取方式：%2\n所需设施：%3\n说明：%4").arg(m_pack->itemName(id), a.method, a.facility, a.notes);
+            sources << QStringLiteral("%1 · %2（rev %3）").arg(a.sourceName, a.sourceTitle).arg(a.revision);
+            license = a.license;
+        }
+        if (blocks.isEmpty()) { m_acqCard->hide(); return; }
+        m_acqTitle->setText(QStringLiteral("获取提示 · 需要采集 / 抽取的原料（离线资料）"));
+        m_acqBody->setText(blocks.join(QStringLiteral("\n\n")));
+        m_acqSource->setText(QStringLiteral("资料摘要来源：%1\n许可：%2（署名·非商业·相同方式共享；详见 docs/OFFLINE_KNOWLEDGE.md）").arg(sources.join(QStringLiteral("；")), license));
+        m_acqCard->show();
+    }
+
     void runPlan() {
         m_autoPlanTimer->stop();
         if (m_targetId.isEmpty()) return;
@@ -729,12 +786,19 @@ private:
         for (const auto& kv : m_last.byproducts) bySum += kv.second;
         m_cardByproducts->setValue(fbcFmtNum(bySum));
 
-        // Warnings
-        QStringList warns;
+        // Warnings + acquisition hints for verified natural raw resources
+        QStringList warns, acqIds;
         for (const std::string& w : m_last.warnings) warns << QString::fromStdString(w);
         for (const auto& kv : m_last.unproducible) {
-            if (kv.second != 0) warns << QStringLiteral("「%1」没有可扩建的产出配方（缺口 %2）").arg(m_pack->itemName(QString::fromStdString(kv.first)), fbcFmtNum(kv.second));
+            if (kv.second == 0) continue;
+            const QString id = QString::fromStdString(kv.first);
+            if (m_pack->category.value(id) == CatNatural && m_acq.contains(id)) {
+                acqIds << id;
+                continue;  // natural raw material: not a missing recipe error, show how to acquire it below
+            }
+            warns << QStringLiteral("「%1」没有可扩建的产出配方（缺口 %2）").arg(m_pack->itemName(id), fbcFmtNum(kv.second));
         }
+        updateAcquisition(acqIds);
         if (warns.isEmpty()) m_warning->hide();
         else { m_warning->setText(QStringLiteral("提示：") + warns.join(QStringLiteral("；"))); m_warning->show(); }
 
@@ -827,6 +891,11 @@ private:
     QLabel* m_buildEmpty = nullptr;
     QLabel* m_materialEmpty = nullptr;
     QLabel* m_byproductLabel = nullptr;
+    AcquisitionMap m_acq;
+    QFrame* m_acqCard = nullptr;
+    QLabel* m_acqTitle = nullptr;
+    QLabel* m_acqBody = nullptr;
+    QLabel* m_acqSource = nullptr;
     fbc::PlanResult m_last;
     bool m_hasPlan = false;
 };

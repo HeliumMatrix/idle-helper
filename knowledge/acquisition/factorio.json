@@ -1,0 +1,68 @@
+{
+  "schema": "fbc-acquisition-v1",
+  "pack": "factorio",
+  "source_site": "factorio",
+  "source_name": "Official Factorio Wiki",
+  "license": "CC BY-NC-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+  "retrieved_at": "2026-12-26",
+  "note": "中文摘要根据 Official Factorio Wiki 对应条目 wikitext 整理；事实来源见每条 source_url/source_revision。原文以 CC BY-NC-SA 3.0 发布，Wikitext 快照可用 tools/wiki_fetch.py 重抓。",
+  "items": {
+    "iron-ore": {
+      "method": "采矿（矿脉 / 行星地表资源）",
+      "facility": "Nauvis：采矿机或热能采矿机开采矿脉；Space Age 各星球方式不同",
+      "notes": "可熔炼为铁板，也用于混凝土。Space Age：太空平台粉碎金属小行星碎块；Gleba 用铁细菌腐败获取；Vulcanus 可从地表岩石获得；Fulgora 由废料回收。",
+      "source_title": "Iron ore",
+      "source_revision": 219487,
+      "source_url": "https://wiki.factorio.com/Iron_ore"
+    },
+    "copper-ore": {
+      "method": "采矿（资源矿脉）",
+      "facility": "采矿机 / 热能采矿机；矿脉的储量、密度、丰度可在新建地图时调整",
+      "notes": "常见的基础矿产资源，分布在地图各处矿脉；可在熔炉中熔炼成铜板，是电子电路、铜线、低密度结构等的主要原料。",
+      "source_title": "Copper ore",
+      "source_revision": 221359,
+      "source_url": "https://wiki.factorio.com/Copper_ore"
+    },
+    "coal": {
+      "method": "采矿（矿脉 / 岩石）；Gleba 与太空平台可人工合成",
+      "facility": "采矿机等采矿设备；Space Age 可在化工厂用煤炭合成（需要 Bioflux 科技）",
+      "notes": "分布在 Nauvis 与 Vulcanus，Nauvis 的大型岩石中也能找到；用作热能设备燃料，也用于塑料、炸药、手雷等。Fulgora 与 Aquilo 没有天然煤，需要从其他星球进口。",
+      "source_title": "Coal",
+      "source_revision": 219124,
+      "source_url": "https://wiki.factorio.com/Coal"
+    },
+    "stone": {
+      "method": "采矿（石矿脉 / 岩石 / 遗迹）；部分星球为回收或副产物",
+      "facility": "采矿机等；Nauvis/Vulcanus 可直接采岩石，Gleba 可采集叠层石等",
+      "notes": "Nauvis 与 Gleba 有石矿；Fulgora 从废料回收获得，Vulcanus 熔炼金属时作为副产物；可烧成石砖，也用于石炉、铁轨、填海料。太空平台与 Aquilo 没有天然石来源。",
+      "source_title": "Stone",
+      "source_revision": 221127,
+      "source_url": "https://wiki.factorio.com/Stone"
+    },
+    "crude-oil": {
+      "method": "液体抽取（油田）",
+      "facility": "抽油机（Pumpjack）；用管道、油桶或液体车厢运输",
+      "notes": "由抽油机从油田抽取，在炼油厂可转化为石油气、轻油、重油；也可作为火焰喷射炮塔弹药。油田可长期使用但产量会逐渐下降。Aquilo 也有原油。",
+      "source_title": "Crude oil",
+      "source_revision": 209964,
+      "source_url": "https://wiki.factorio.com/Crude_oil"
+    },
+    "water": {
+      "method": "液体抽取（无限水源）",
+      "facility": "离岸泵 / 抽水泵（Offshore pump）；Space Age 可用化工厂冷凝蒸汽或融冰",
+      "notes": "可从水域无限抽取，通过管道输送；在锅炉或换热器中加热成蒸汽用于发电，也是多种配方的原料。",
+      "source_title": "Water",
+      "source_revision": 213353,
+      "source_url": "https://wiki.factorio.com/Water"
+    },
+    "uranium-ore": {
+      "method": "采矿（铀矿脉，需要硫酸）",
+      "facility": "电动采矿机（Electric mining drill），向钻机供给硫酸；每个矿石消耗硫酸",
+      "notes": "与普通矿石不同，需要把硫酸送入电动采矿机，约每挖 10 个铀矿消耗 10 硫酸；不能手工或热能采矿机开采。铀矿需在离心机中处理得到铀-235/铀-238。",
+      "source_title": "Uranium ore",
+      "source_revision": 211738,
+      "source_url": "https://wiki.factorio.com/Uranium_ore"
+    }
+  }
+}

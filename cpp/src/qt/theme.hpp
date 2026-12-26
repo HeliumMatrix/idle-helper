@@ -81,6 +81,10 @@ QPushButton#dialogPrimary:hover { background: #4338ca; }
 QPushButton#dialogPrimary:disabled { background: #c7d2fe; }
 QLabel#statusOk { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; border-radius: {s10}px; padding: {s9}px {s12}px; font-size: {s12}px; }
 QLabel#statusWarn { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; border-radius: {s10}px; padding: {s9}px {s12}px; font-size: {s12}px; }
+QFrame#acqCard { background: #eef2ff; border: 1px solid #c7d2fe; border-radius: {s16}px; }
+QLabel#acqTitle { color: #1e3a8a; font-size: {s14}px; font-weight: 700; }
+QLabel#acqBody { color: #475569; font-size: {s12}px; }
+QLabel#acqSource { color: #64748b; font-size: {s11}px; }
 )QSS";
     QString css = QString::fromUtf8(tpl);
     QRegularExpression re(QStringLiteral("\\{s(\\d+)\\}"));
@@ -105,7 +109,7 @@ QLabel#statusWarn { background: #fffbeb; color: #b45309; border: 1px solid #fde6
             {"#1e293b", "#e2e8f0"}, {"#0f172a", "#f1f5f9"}, {"#f1f5f9", "#0b1220"},
             {"#e2e8f0", "#334155"}, {"#64748b", "#94a3b8"}, {"#475569", "#cbd5e1"}, {"#94a3b8", "#8296b0"},
             {"#cbd5e1", "#475569"}, {"#eef2ff", "#1e1b4b"}, {"#e0e7ff", "#312e81"}, {"#4338ca", "#a5b4fc"},
-            {"#c7d2fe", "#4f46e5"}, {"#3730a3", "#c7d2fe"}, {"#ecfdf5", "#052e2b"}, {"#047857", "#34d399"},
+            {"#c7d2fe", "#4f46e5"}, {"#3730a3", "#c7d2fe"}, {"#ecfdf5", "#052e2b"}, {"#047857", "#34d399"}, {"#1e3a8a", "#bfdbfe"},
             {"#a7f3d0", "#065f46"}, {"#fffbeb", "#3b1d06"}, {"#b45309", "#fbbf24"}, {"#fde68a", "#92400e"},
             {"#f1f5f9", "#0b1220"}, {"#111827", "#111827"},
         };

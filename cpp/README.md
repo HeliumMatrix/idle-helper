@@ -61,6 +61,12 @@ cmake --build cpp/build/mingw
 - ID 展示目前直接用数据包的物品 id（DSP 为游戏内部数字 id、FOUNDRY `_base_*` 等）；需逐个核对提取脚本是否改写了原游戏标识，再决定显示/映射。
 - 产物与机器只做了大类拆分，机器尚未按冶炼/装配/化工/物流等进一步分类；游戏阶段目标清单目前只补了 DSP，其他游戏需人工/数据补全。
 
+### v0.3 第一步：开采提示卡片 + 离线资料数据层（2026-12-26，goal round 2）
+
+- 新增 `knowledge/acquisition/factorio.json`：Official Factorio Wiki 7 个自然资源条目的中文摘要（获取方式/所需设施/说明/来源 revision/许可）；设计见 `docs/OFFLINE_KNOWLEDGE.md`。
+- `PackPage` 在配平方案需要的上游自然资源有可靠资料时显示「获取提示 · 需要采集 / 抽取的原料（离线资料）」卡片；对这类原料不再用「没有可扩建的产出配方」误报错误。亮/暗主题均有独立柔和蓝色卡片样式，长文本自动换行、可选择复制。截图 `docs/prototype-acquisition-factorio.png`。
+- 自检：`FACTORIO iron-plate x10` 与目标 `iron-ore` 显示卡片且 warning 隐藏；示例 gear×10 结果不变。目前只覆盖 Factorio 7 项，其余游戏待官方资料补全。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。

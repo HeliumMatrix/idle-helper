@@ -292,6 +292,40 @@ inline bool fbcLoadPack(const QString& root, const QString& key, PackData& pack,
     return true;
 }
 
+struct AcquisitionInfo {
+    QString itemId, method, facility, notes, sourceTitle, sourceUrl, license, sourceName;
+    int revision = 0;
+};
+using AcquisitionMap = QMap<QString, AcquisitionInfo>;
+
+inline AcquisitionMap fbcLoadAcquisition(const QString& root, const QString& packKey) {
+    AcquisitionMap out;
+    QFile f(QDir(root).filePath(QStringLiteral("knowledge/acquisition/%1.json").arg(packKey)));
+    if (!f.open(QIODevice::ReadOnly)) return out;
+    QJsonParseError pe;
+    QJsonDocument doc = QJsonDocument::fromJson(f.readAll(), &pe);
+    if (pe.error != QJsonParseError::NoError || !doc.isObject()) return out;
+    QJsonObject obj = doc.object();
+    QString sourceName = obj.value(QStringLiteral("source_name")).toString();
+    QString license = obj.value(QStringLiteral("license")).toString();
+    QJsonObject items = obj.value(QStringLiteral("items")).toObject();
+    for (auto it = items.constBegin(); it != items.constEnd(); ++it) {
+        QJsonObject o = it.value().toObject();
+        AcquisitionInfo a;
+        a.itemId = it.key();
+        a.method = o.value(QStringLiteral("method")).toString();
+        a.facility = o.value(QStringLiteral("facility")).toString();
+        a.notes = o.value(QStringLiteral("notes")).toString();
+        a.sourceTitle = o.value(QStringLiteral("source_title")).toString();
+        a.sourceUrl = o.value(QStringLiteral("source_url")).toString();
+        a.revision = o.value(QStringLiteral("source_revision")).toInt();
+        a.license = o.value(QStringLiteral("license")).toString(license);
+        a.sourceName = o.value(QStringLiteral("source_name")).toString(sourceName);
+        out.insert(a.itemId, a);
+    }
+    return out;
+}
+
 inline QString fbcDefaultTarget(const PackData& pack) {
     for (auto it = pack.items.constBegin(); it != pack.items.constEnd(); ++it) {
         if (pack.category.value(it.key()) == CatFinal && it.value().hasZh) return it.key();

@@ -61,3 +61,11 @@ python tools/wiki_fetch.py fetch --site factorio --titles "Iron ore" "Copper ore
 - M2：wikitext 清洗器 + 语料覆盖（每游戏先抓 20~50 个核心资源/设备页）+ 来源页；生成离线搜索索引。
 - M3：Qt 原型集成物品详情/开采提示面板与离线搜索；游戏内先查本地知识快照，不联网。
 - M4：补全官方 locale 汉化，再逐步扩百科覆盖与自动更新工具。
+
+## 7. 已落地第一份结构化开采资料（2026-12-26，goal round 2）
+
+- 新增 `knowledge/acquisition/factorio.json`（schema `fbc-acquisition-v1`）：由 Official Factorio Wiki 的 7 个页面 wikitext 人工摘要得到 iron-ore、copper-ore、coal、stone、crude-oil、water、uranium-ore 的获取方式/所需设施/注意事项，每条记录 `source_title`、`source_revision`、`source_url`；来源文本 CC BY-NC-SA 3.0，中文摘要仍按同许可归属 Wiki 贡献者。
+- 源页面 revision：Iron ore 219487、Copper ore 221359、Coal 219124、Stone 221127、Crude oil 209964、Water 213353、Uranium ore 211738（原始 wikitext 可用 `tools/wiki_fetch.py fetch --site factorio --titles ... --out <dir> --insecure` 重抓，本轮抓在临时目录未入仓库）。
+- Qt 原型已接入：`fbcLoadAcquisition(root, pack)` 读取知识文件；`PackPage::runPlan` 对 `unproducible` 中归类为 `CatNatural` 且存在可靠资料的原料不再误报「没有产出配方」，改为在右侧 KPI 上方显示「获取提示 · 需要采集 / 抽取的原料（离线资料）」卡片（亮/暗两套样式），列出物品名、获取方式、所需设施、说明、Wiki 来源 revision 与许可。
+- 自检新增：`FACTORIO iron-plate x10` 与目标 `iron-ore` 时 `acquisitionCard=shown warningHidden=yes`；示例 gear×10 结果不变。截图 `cpp/docs/prototype-acquisition-factorio.png`。
+- 目前仅 Factorio 7 项经过核对；其他游戏无数据时保持原提示，不伪造资料。下一批仍应优先补其他游戏自然资源并有清理地扩展。
