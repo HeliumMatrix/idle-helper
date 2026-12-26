@@ -276,7 +276,7 @@ cmake --build cpp/build/mingw
 ### v0.37 可复现 Windows 便携发布包（2026-12-26，用户发布请求）
 
 - 用户确认 `cpp-rewrite` 已 push 并要求像之前一样发布下载包。新增 `tools/make_cpp_release.py --version v0.36.0`：从 Release 构建的 `cpp/build/mingw/fbc_qt.exe` 复制为中文 `配平计算器.exe`，打包 `packs/ icons/ knowledge/ docs/ cpp/docs cpp/assets README DISCLAIMER LICENSE CHANGELOG 运行说明.txt`；调用 Qt `windeployqt --release --compiler-runtime --no-opengl-sw --no-system-d3d-compiler` 自包含部署 Qt，显式补 `qoffscreen.dll/qminimal.dll` 与 MinGW `libgcc_s_seh-1/libstdc++-6/libwinpthread-1`；zip level9 与 SHA256SUMS.txt。输出默认在 `../_local/factory-balancing-calculator/release-cpp/` 不污染仓库。
-- 本机产物：`factory-balancing-calculator-v0.36.0-cpp-prototype-win64.zip` 约28.33MB，1642文件、解压49.2MB，sha256 `66d059e286ed1ba25ffe12831d733c205d4d4ffa2ac6c1ae953301ead5072857`；部署版在剥离 Qt/Python 的最小 Windows PATH 下运行 `配平计算器.exe --selftest` 退出0、`PACKS 11`、所有关键 Assertions/SELFTEST PASS，并且 `--pack evospace --scale100 --screenshot` 成功。
+- 本机产物：`factory-balancing-calculator-v0.36.0-cpp-prototype-win64.zip` 约28.33MB，1642文件、解压49.2MB，最终包（含本说明）sha256 `0668cae66d09e6ffa098b6d38d8710fa80e64f16122400008e41e47a2df8cfb4`；部署版在剥离 Qt/Python 的最小 Windows PATH 下运行 `配平计算器.exe --selftest` 退出0、`PACKS 11`、所有关键 Assertions/SELFTEST PASS，并且 `--pack evospace --scale100 --screenshot` 成功。
 
 ## 尚未完成 / 下一步
 
