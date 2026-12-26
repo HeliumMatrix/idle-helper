@@ -185,6 +185,12 @@ cmake --build cpp/build/mingw
 - 摘要内容：游戏标题；目标名 ×数量/每周期；新增建筑座数；净新增电力（正值发电/负值耗电）或 Endfield 专用「预计设备耗电（仅计耗电，暂未计发电）」；建材需求件数（已扣库存）或 Endfield 专用「建材造价：暂未收录」；副产物（不计入供给）；按座数排序的建筑清单（机器名 ×N 座：产物输出 ← 投入 /周期）；末尾注明离线计算仅供规划参考。中英文/中文名称走 pack 本地化与 fallback，和界面一致。
 - 新增 `PackPage::summaryText()`，自检：`SUMMARY sample plain-text: chars=198 checks=ok`（目标/6座/-70/建材70/建筑清单/×2座）；`ENDFIELD summary-text semantics honest=yes`（耗电正绝对值、造价注明暂未收录）。重新截图 `cpp/docs/prototype-plan-summary-button.png`。构建、ctest、部署版最小PATH selftest全部通过。
 
+### v0.22 启动失败可见诊断 + --root 路径校验（2026-12-26，goal round 21）
+
+- 兼容性/健壮性：Windows GUI 子系统（WIN32_EXECUTABLE）下 stderr 对普通双击用户不可见。此前数据目录缺失或内置 pack 损坏时程序只静默退出；现在在非离屏/selftest 场景弹出 `QMessageBox::critical`，说明找不到含 packs/sample.json 的根目录，或指出具体内置数据包 key + 加载错误，提示重新获取完整发布包 / 查看 selftest。额外可选 drop-in 损坏仍只警告跳过，不弹窗打扰。
+- 修复 `findProjectRoot(explicitRoot)` 的校验漏洞：以前任意 `--root` 路径（即使不存在）直接返回，最终变成晦涩的 `load pack foundry failed: 无法打开 …`；现在显式 root 也必须存在 `packs/sample.json`，否则返回空并走统一「找不到数据目录」诊断（fprintf + GUI 弹窗）。
+- 验证：GCC13 编译通过；`--root D:/tmp/definitely_missing_fbc_root --selftest` 退出码 **2**、stderr `Cannot find project root with packs/sample.json. Use --root <repo> or FBC_ROOT.`；离屏 selftest PACKS10/SELFTEST PASS，核心 ctest通过。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。

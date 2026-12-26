@@ -21,6 +21,7 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QMainWindow>
+#include <QMessageBox>
 #include <QPushButton>
 #include <QSettings>
 #include <QScrollArea>
@@ -1516,7 +1517,10 @@ static QStringList fbcPackOrder(const QString& root) {
 }
 
 static QString findProjectRoot(const QString& explicitRoot) {
-    if (!explicitRoot.isEmpty()) return QDir(explicitRoot).absolutePath();
+    if (!explicitRoot.isEmpty()) {
+        QDir d(explicitRoot);
+        return QFileInfo::exists(d.filePath(QStringLiteral("packs/sample.json"))) ? d.absolutePath() : QString();  // reject typo/missing --root cleanly at root check, not as obscure pack-load error
+    }
     QString env = qEnvironmentVariable("FBC_ROOT");
     if (!env.isEmpty() && QFileInfo::exists(QDir(env).filePath(QStringLiteral("packs/sample.json")))) return QDir(env).absolutePath();
     QDir dir(QCoreApplication::applicationDirPath());
@@ -1550,7 +1554,9 @@ int main(int argc, char** argv) {
     }
     QString root = findProjectRoot(explicitRoot);
     if (root.isEmpty()) {
+        const QString msg = QStringLiteral("找不到数据目录（需要包含 packs/sample.json）。\n\n请把程序放在完整数据包目录旁，或设置环境变量 FBC_ROOT / 使用 --root <目录> 指向仓库根目录。");
         fprintf(stderr, "Cannot find project root with packs/sample.json. Use --root <repo> or FBC_ROOT.\n");
+        if (!selftest && screenshotPath.isEmpty() && dialogScreenshotPath.isEmpty() && reportPath.isEmpty()) QMessageBox::critical(nullptr, QStringLiteral("配平计算器 · 无法启动"), msg);
         return 2;
     }
     const QStringList builtin = {QStringLiteral("foundry"), QStringLiteral("satisfactory"), QStringLiteral("factorio"), QStringLiteral("endfield"), QStringLiteral("cividle"), QStringLiteral("industryidle"), QStringLiteral("mindustry"), QStringLiteral("dsp"), QStringLiteral("sample")};
@@ -1564,7 +1570,9 @@ int main(int argc, char** argv) {
             for (int j = 0; j < 2; ++j) {
                 PackData p; QString err;
                 if (!fbcLoadPack(root, key, p, &err, planets[j], QStringLiteral("mindustry-") + planets[j])) {
+                    const QString msg = QStringLiteral("内置数据包加载失败：%1 / %2\n%3\n\n数据文件可能损坏、版本不配套或缺少必要字段。可重新获取完整发布包，或在仓库中运行 selftest 查看详细错误。").arg(key, planets[j], err);
                     fprintf(stderr, "load pack %s/%s failed: %s\n", key.toUtf8().constData(), planets[j].toUtf8().constData(), err.toUtf8().constData());
+                    if (!selftest && screenshotPath.isEmpty() && dialogScreenshotPath.isEmpty() && reportPath.isEmpty()) QMessageBox::critical(nullptr, QStringLiteral("配平计算器 · 数据包错误"), msg);
                     return 3;
                 }
                 packs.push_back(p);
@@ -1576,6 +1584,8 @@ int main(int argc, char** argv) {
         if (!fbcLoadPack(root, key, p, &err)) {
             fprintf(stderr, "load pack %s failed: %s\n", key.toUtf8().constData(), err.toUtf8().constData());
             if (!builtinSet.contains(key)) { fprintf(stderr, "extra pack %s skipped; built-in packs remain usable.\n", key.toUtf8().constData()); continue; }
+            const QString msg = QStringLiteral("内置数据包加载失败：%1\n%2\n\n数据文件可能损坏、版本不配套或缺少必要字段。可重新获取完整发布包，或在仓库中运行 selftest 查看详细错误。").arg(key, err);
+            if (!selftest && screenshotPath.isEmpty() && dialogScreenshotPath.isEmpty() && reportPath.isEmpty()) QMessageBox::critical(nullptr, QStringLiteral("配平计算器 · 数据包错误"), msg);
             return 3;
         }
         packs.push_back(p);
