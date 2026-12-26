@@ -262,6 +262,12 @@ cmake --build cpp/build/mingw
 - 更新 `docs/EXPANSION_RESEARCH.md`：Evospace 从「暂缓」改为已落地实验性支持，并更新下一步排序（Captain of Industry 仍待清洗）。
 - 验证新增 Evospace 数据包未破坏旧 Python 版：`python -m unittest discover -s tests -q` → **Ran 113 tests, OK**；`tools/check_packs.py` 10 packs OK；CTest 2/2 passed（11 个 C++ 页签）。
 
+### v0.35 Evospace 补齐真实图标（2026-12-26，goal round 36）
+
+- 从 MIT 上游 `daxfb-calculator` 的 `data/evospace/parsed/images.png`（320×2304 RGBA，32px格）与 `images.json`（714 imageKey→[col,row]）提取图标：保存原始快照 `data/_dl/evospace_images.json/png`、新增可复现脚本 `tools/import_evospace_icons.py`，输出 `icons/evospace/` **380个PNG：234物品 + 146机器全部匹配，无缺失**；`icons/games/evospace.png` 选 T_CopperMacerator 作页签图标。上游 LICENSE 副本存 `docs/third_party/daxfb-calculator-LICENSE`，DISCLAIMER/EVOSPACE_DATA 已归属。
+- 通用图标解析（Round10）生效：物料显示自身图标，结果表/桑基建筑优先显示机器实体的32px图标（缺失才回退产物/徽章）。离屏截图验证：主界面1480×920、配方书900×700均成功渲染，更新 `cpp/docs/prototype-evospace.png`、新增 `cpp/docs/prototype-recipe-book-evospace.png`。
+- 本轮仅资源/脚本/文档；上一轮编译与 CTest 2/2、selftest PACKS11、check_packs10 packs、audit_plans evospace 全通过状态保持；本轮无需重编核心。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。
