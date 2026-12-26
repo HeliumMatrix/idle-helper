@@ -232,6 +232,11 @@ cmake --build cpp/build/mingw
 - 现在分支：MSVC 保持 `/utf-8 /W3`；`CMAKE_CXX_COMPILER_ID STREQUAL GNU`（MinGW/Linux GCC）保持 UTF-8 字符集参数 + `-Wall -Wextra`；其他编译器（Clang/AppleClang）只加通用的 `-Wall -Wextra`，其源码/执行字符集默认 UTF-8。纯核心 target 仍只要求标准 C++17，无 Qt/平台依赖。
 - 验证：重新 CMake Ninja 配置成功、构建无错误警告；`ctest` **2/2 passed**（core 0.01s、Qt selftest 2.02s），既有全部回归保持通过。注：本机只有 GCC/MinGW 实测，Clang/macOS 分支为静态兼容修正，仍待对应平台真机构建验证。
 
+### v0.30 无 Qt 纯核心构建/多语言回归复验（2026-12-26，goal round 30，兼容）
+
+- 为验证核心确实独立于 Qt/Windows 界面，使用单独临时目录 `/d/tmp/fbc_core_only_build` 配置：`cmake -S cpp -B <tmp> -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++ -DCMAKE_DISABLE_FIND_PACKAGE_Qt6=TRUE`。输出 `Qt6 Widgets not found: only core test target will be built`，成功只构建 172KB `fbc_core_tests.exe`；`ctest` **1/1 passed**（0.30s）。这验证了纯核心 target 不需要 Qt、不依赖界面环境，可独立跨平台编译。
+- 全套 Python 旧版回归复验：`python -m unittest discover -s tests -q` → **Ran 113 tests, OK**；`tools/check_packs.py` 9 个数据包全部 OK（含终末地 267/20/367）。完整带 Qt 的 GCC13 构建 `ctest 2/2 passed`（core + offscreen Qt selftest）仍成立。当前验证矩阵：MinGW GCC13 完整 Qt；MinGW GCC13 无 Qt 核心；Python3.13 113 tests。Clang/macOS 仍未实机。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。
