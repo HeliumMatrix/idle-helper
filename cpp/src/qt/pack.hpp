@@ -248,6 +248,7 @@ inline bool fbcLoadPack(const QString& root, const QString& key, PackData& pack,
     pack.tabTitle = pack.title;
     if (planetFilter == QStringLiteral("serpulo")) { pack.title = QStringLiteral("Mindustry 像素工厂 · 塞普罗（Serpulo）"); pack.tabTitle = QStringLiteral("Mindustry · 塞普罗"); }
     else if (planetFilter == QStringLiteral("erekir")) { pack.title = QStringLiteral("Mindustry 像素工厂 · 埃里克尔（Erekir）"); pack.tabTitle = QStringLiteral("Mindustry · 埃里克尔"); }
+    if (key == QStringLiteral("endfield")) pack.tabTitle = QStringLiteral("终末地");
     if (key == QStringLiteral("sample")) pack.tabTitle = QStringLiteral("示例");
     if (key == QStringLiteral("cividle") && pack.tabTitle.isEmpty()) pack.tabTitle = QStringLiteral("CivIdle");
     pack.root = root;

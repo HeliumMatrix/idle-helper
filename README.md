@@ -15,6 +15,7 @@
 | CivIdle / Industry Idle | 131 / 104 | 游戏资源只读抽取（Industry Idle 另有 110 座建筑） |
 | Mindustry | 18 | 开源仓库 Blocks.java |
 | DSP 戴森球计划 | 611 | dsp-calc 开源数据集（按机器档位速度折算） |
+| 明日方舟：终末地 | 367 | rmxlinux/EndfieldData 1.7 解包数据 → OoWJZZoO/endfield-recipes 整理（非官方同人；详见 docs/ENDFIELD_DATA.md） |
 | sample | 4 | 纯合成示例（用于测试与演示） |
 
 **本仓库已按作者决定完整公开**：`packs/`、`data/`、`icons/` 随仓库与 Release 提供（来源、许可边界与免责声明见 [DISCLAIMER.md](DISCLAIMER.md)）；也可以用仓库脚本从你本地的游戏文件重新生成；

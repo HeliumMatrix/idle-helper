@@ -120,6 +120,13 @@ cmake --build cpp/build/mingw
 - `PackPage` 新增 `PageState{target,qty,expandMaterials,deviceBuildings}` 捕获/恢复接口；`MainWindow::applyScale` 在清理旧页签前保存每页状态到 `m_pageStates`（按 pack variant 索引，Mindustry 两星球与其它包各自独立），新页面创建后调用 `restoreState` 恢复目标、数量、选项、全部 DSP 设备下拉并重算。启动首次构建仍用默认值。只在本次进程内保留；跨进程启动的偏好仍只有 QSettings 中的 `uiScale/theme`。
 - 自检新增 `STATE retention across UI rebuild: target=1201 device=2303 retainedAfterScale=ok retainedAfterRestore=ok`：在 DSP 页选齿轮 1201、制造台 Mk.I（2303），先重建到 110% 再还原，目标/设备/数量 10/选项均保持；其余全部旧检查与 ctest、部署版最小 PATH 复测通过。
 
+### v0.11 新增《明日方舟：终末地》数据包（2026-12-26，用户新游戏请求）
+
+- 用户要求加入终末地及其他常见自动化游戏。先落地终末地：来源链 rmxlinux/EndfieldData 1.7 解包 → OoWJZZoO/endfield-recipes 整理的 `endfield_recipes.json`（MIT 构建代码；游戏数据/美术版权归鹰角/GRYPHLINE，非官方同人）；原始快照保存 `data/_dl/endfield_recipes.json` sha256 `90ed9157…`。
+- 新增 `tools/make_pack_endfield.py`：267 物品全部保留（中文名 267/267）；23 设施中 20 个用于常驻物品配方；400 原始配方剔除活动限时 21 条、无物品产出纯发电 12 条、无效0 → **367 条常驻物品配方**。速率 `amount*60/craftingTime` 每分；建筑 `powerConsumption` 记负值；construction 为空（造价未建模），producedPowerW 正发电未建模。生成 `packs/endfield.json` 约200KB，`tools/check_packs.py endfield` OK（267物品/20建筑/367单元/225产出/0纯发电/0问题）。
+- C++ 原型 main order 加 `endfield`，页签标题「终末地」（tab icon 暂时为 E 兜底徽章，物品/游戏图标尚未导入，使用中文首字彩色徽章）。PackPage 通用计算直接支持；自检 PACKS=10；`PACK endfield items=267 units=367 final=53 intermediate=172 natural=23 machine=0 norecipe=19 localized=267`；默认目标自动选 `item_Ingredient_flour_1` 面粉 → 1 座、电力 -5，`ENDFIELD default-plan ... status=ok`；其余全部回归 PASS，部署版最小PATH与ctest通过。截图 `docs/prototype-endfield.png`。
+- 文档：`docs/ENDFIELD_DATA.md` 来源链/转换口径/局限；根 README 支持游戏表新增行；DISCLAIMER 新增来源与免责声明。其他自动化游戏待逐个确认可追溯数据源与许可后按同一流水线加入；Endfield 的图标、采集提示、官方类别、设备档位、科技/气体环境后续补全。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。

@@ -844,6 +844,11 @@ public:
             report += QStringLiteral("MIND natural-resource pending hint: card=%1 title=\"%2\" toggleHidden=%3 warningHidden=%4\n").arg(!m_acqCard->isHidden() ? QStringLiteral("shown") : QStringLiteral("HIDDEN")).arg(m_acqTitle->text()).arg(m_acqToggle->isHidden() ? QStringLiteral("yes") : QStringLiteral("no")).arg(m_warning->isHidden() ? QStringLiteral("yes") : QStringLiteral("no"));
             if (!pendingShown) return false;
         }
+        if (m_pack->key == QStringLiteral("endfield")) {
+            const bool planOk = m_hasPlan && m_last.total_buildings() > 0 && m_last.power < 0;
+            report += QStringLiteral("ENDFIELD default-plan target=%1 buildings=%2 power=%3 status=%4\n").arg(m_targetId).arg(m_last.total_buildings()).arg(fbcFmtNum(m_last.power)).arg(planOk ? QStringLiteral("ok") : QStringLiteral("FAIL"));
+            if (!planOk) return false;
+        }
         if (m_pack->key == QStringLiteral("sample")) {
             selectTargetForTest(QStringLiteral("gear"));
             m_qty->setValue(10);
@@ -1247,7 +1252,9 @@ public:
             report += QStringLiteral("STATE retention across UI rebuild: target=%1 device=%2 retainedAfterScale=%3 retainedAfterRestore=%4\n").arg(again ? again->targetId() : QStringLiteral("?")).arg(again ? again->deviceBuilding(QStringLiteral("assembler")) : QStringLiteral("?")).arg(retained ? QStringLiteral("ok") : QStringLiteral("FAIL")).arg(retainedAgain ? QStringLiteral("ok") : QStringLiteral("FAIL"));
             if (!retained || !retainedAgain) ok = false;
         }
-        if (m_tabs->count() != 9) ok = false;
+        PackPage* endfieldPage = pageFor(QStringLiteral("endfield"));
+        if (!endfieldPage || endfieldPage->pack()->items.size() != 267 || endfieldPage->pack()->recipes.size() != 367) ok = false;
+        if (m_tabs->count() != 10) ok = false;
         report += QStringLiteral("SELFTEST %1\n").arg(ok ? QStringLiteral("PASS") : QStringLiteral("FAIL"));
         return ok;
     }
@@ -1354,7 +1361,7 @@ int main(int argc, char** argv) {
         fprintf(stderr, "Cannot find project root with packs/sample.json. Use --root <repo> or FBC_ROOT.\n");
         return 2;
     }
-    const QStringList order = {QStringLiteral("foundry"), QStringLiteral("satisfactory"), QStringLiteral("factorio"), QStringLiteral("cividle"), QStringLiteral("industryidle"), QStringLiteral("mindustry"), QStringLiteral("dsp"), QStringLiteral("sample")};
+    const QStringList order = {QStringLiteral("foundry"), QStringLiteral("satisfactory"), QStringLiteral("factorio"), QStringLiteral("endfield"), QStringLiteral("cividle"), QStringLiteral("industryidle"), QStringLiteral("mindustry"), QStringLiteral("dsp"), QStringLiteral("sample")};
     QVector<PackData> packs;
     for (const QString& key : order) {
         if (key == QStringLiteral("mindustry")) {
