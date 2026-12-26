@@ -1,5 +1,12 @@
 # 交接文档 · Factory Balancing Calculator（C++/Qt 原生原型）
 
+> **2026-12-26 续作更新（v0.39，高于下方旧快照）**：本地分支 `cpp-rewrite` 已提交 `530562a`（v0.39 反馈批量落地），**尚未 push、未打包新 Release**；下方第 1 节及后文关于 HEAD/v0.36/v0.38 的描述为历史快照，以本节与实际 `git log -1` 为准。
+>
+> - 本轮已落地：FOUNDRY 标题补“厂”；示例页签隐藏（仅作 selftest 夹具）；DSP 全部真实彩色物品/建筑图标；DSP 电力建模与 Speed/耗电纠正（白糖=宇宙矩阵 6006×100：424 座、-1,369,200 kW、净副产物 0、造价上游缺失仍显示 —）；DSP 下拉标注速度倍率+kW；FOUNDRY 装配机三档；自定义 FbcTabBar 短拖滑动/长按 1s 环形蓄力后拖动重排、去掉箭头；Mindustry 双星球默认合并到一个页签+内部切换器，设置 splitPacks 拆分为可选；设置重构为 外观与缩放 / 快捷键与操作 / 关于 三页，快捷键可编辑或清空禁用；滚轮防误触 WheelGuard；配方书列表/图标网格切换；明细视图按上下游层级排序并缩进；按游戏分类标题与可选 category 覆盖；移除无说明横线。详见 cpp/README.md v0.39 与 docs/DSP_DATA.md。
+> - 验证：`ctest --test-dir cpp/build/mingw` 2/2 passed（Qt selftest 约 11s，含 PACK_GROUPS/TABS/WHEEL/SETTINGS/BOOK/DETAIL/DSP plan 等新断言）；`python tools/check_packs.py dsp` OK；旧版 Python 113 tests OK。新增 `--book-view grid` 可截图标网格；示例已不是游戏页签，`--pack sample` 不再用于截图。
+> - 本轮未做/后续：其余游戏汉化包调研与补译；更多获取提示（本机 Steam 已安装 DSP/FOUNDRY/Mindustry/CivIdle/IndustryIdle 等，DSP/FOUNDRY 为 Unity，可继续从 Locale/资源提取但注意别提交游戏原始大文件）；剩余徽章图标（FOUNDRY 116、CivIdle 97、IndustryIdle 87、Factorio 17）；逐游戏逐物品的分类数据审计（目前是每游戏标题+启发式+可选覆盖）；DSP 建筑造价暂无上游来源；更多档位族与真实桌面人工验收；发布需用户授权。注意旧 `SettingsDialog` 仍在 main.cpp 中但已不被调用，可后续清理。
+
+
 > 记录时间：2026-12-26（Asia/Shanghai）  
 > 目的：把本轮长期开发/优化/发布结果完整交给同工作区的新会话继续推进。**新会话请先读本文件，再按需读 [cpp/README.md](cpp/README.md) 与 docs/ 专题文档。**
 
