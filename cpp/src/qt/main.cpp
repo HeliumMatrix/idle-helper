@@ -10,6 +10,7 @@
 #include <QButtonGroup>
 #include <QCheckBox>
 #include <QComboBox>
+#include <QCloseEvent>
 #include <QDialog>
 #include <QDoubleSpinBox>
 #include <QFrame>
@@ -1172,7 +1173,8 @@ public:
         footer->setAlignment(Qt::AlignCenter);
         lay->addWidget(footer);
         setCentralWidget(central);
-        applyScale(m_scale, -1);
+        const int savedIndex = loadSession();
+        applyScale(m_scale, savedIndex);
     }
 
     PackPage* pageFor(const QString& key) const {
@@ -1252,6 +1254,22 @@ public:
             report += QStringLiteral("STATE retention across UI rebuild: target=%1 device=%2 retainedAfterScale=%3 retainedAfterRestore=%4\n").arg(again ? again->targetId() : QStringLiteral("?")).arg(again ? again->deviceBuilding(QStringLiteral("assembler")) : QStringLiteral("?")).arg(retained ? QStringLiteral("ok") : QStringLiteral("FAIL")).arg(retainedAgain ? QStringLiteral("ok") : QStringLiteral("FAIL"));
             if (!retained || !retainedAgain) ok = false;
         }
+        if (dspPage) {
+            // Serialization round-trip for restart persistence; restore any pre-existing user setting afterwards.
+            QSettings st;
+            const bool hadOld = st.contains(QStringLiteral("sessionStateV1"));
+            const QVariant oldVal = st.value(QStringLiteral("sessionStateV1"));
+            m_tabs->setCurrentIndex(pageIndex(QStringLiteral("dsp")));
+            persistSession();
+            m_pageStates.clear();
+            const int loadedIdx = loadSession();
+            const PackPage::PageState sd = m_pageStates.value(QStringLiteral("dsp"));
+            const bool sessionOk = loadedIdx == pageIndex(QStringLiteral("dsp")) && sd.target == QStringLiteral("1201") && sd.deviceBuildings.size() > 1 && sd.deviceBuildings.at(1) == QStringLiteral("2303") && std::fabs(sd.qty - 10.0) < 1e-9 && !sd.expandMaterials;
+            if (hadOld) st.setValue(QStringLiteral("sessionStateV1"), oldVal); else st.remove(QStringLiteral("sessionStateV1"));
+            st.sync();
+            report += QStringLiteral("SESSION persistence round-trip: current=dsp target=%1 device=%2 qty=%3 expand=%4 result=%5\n").arg(sd.target, sd.deviceBuildings.size() > 1 ? sd.deviceBuildings.at(1) : QStringLiteral("?")).arg(sd.qty).arg(sd.expandMaterials ? QStringLiteral("true") : QStringLiteral("false")).arg(sessionOk ? QStringLiteral("ok") : QStringLiteral("FAIL"));
+            if (!sessionOk) ok = false;
+        }
         PackPage* endfieldPage = pageFor(QStringLiteral("endfield"));
         if (!endfieldPage || endfieldPage->pack()->items.size() != 267 || endfieldPage->pack()->recipes.size() != 367) ok = false;
         if (m_tabs->count() != 10) ok = false;
@@ -1273,6 +1291,60 @@ private:
             applyScale(ns, idx);
         }
     }
+    void captureCurrentPages() {
+        for (int i = 0; i < m_tabs->count(); ++i) {
+            auto* p = dynamic_cast<PackPage*>(m_tabs->widget(i));
+            if (!p) continue;
+            PackPage::PageState st; p->captureState(st); m_pageStates.insert(p->pack()->variant, st);
+        }
+    }
+    void persistSession() {
+        captureCurrentPages();
+        QJsonObject pagesObj;
+        for (auto it = m_pageStates.constBegin(); it != m_pageStates.constEnd(); ++it) {
+            QJsonObject o;
+            o.insert(QStringLiteral("target"), it.value().target);
+            o.insert(QStringLiteral("qty"), it.value().qty);
+            o.insert(QStringLiteral("expandMaterials"), it.value().expandMaterials);
+            QJsonArray dev; for (const QString& d : it.value().deviceBuildings) dev.append(d);
+            o.insert(QStringLiteral("deviceBuildings"), dev);
+            pagesObj.insert(it.key(), o);
+        }
+        QJsonObject root;
+        root.insert(QStringLiteral("pages"), pagesObj);
+        auto* cur = dynamic_cast<PackPage*>(m_tabs->currentWidget());
+        root.insert(QStringLiteral("currentVariant"), cur ? cur->pack()->variant : QString());
+        QSettings st;
+        st.setValue(QStringLiteral("sessionStateV1"), QString::fromUtf8(QJsonDocument(root).toJson(QJsonDocument::Compact)));
+    }
+    int loadSession() {
+        QSettings st;
+        const QString raw = st.value(QStringLiteral("sessionStateV1")).toString();
+        if (raw.isEmpty()) return -1;
+        QJsonParseError pe;
+        QJsonDocument doc = QJsonDocument::fromJson(raw.toUtf8(), &pe);
+        if (pe.error != QJsonParseError::NoError || !doc.isObject()) return -1;
+        QJsonObject root = doc.object();
+        QJsonObject pagesObj = root.value(QStringLiteral("pages")).toObject();
+        for (auto it = pagesObj.constBegin(); it != pagesObj.constEnd(); ++it) {
+            QJsonObject o = it.value().toObject();
+            PackPage::PageState ps;
+            ps.target = o.value(QStringLiteral("target")).toString();
+            ps.qty = o.value(QStringLiteral("qty")).toDouble(10.0);
+            ps.expandMaterials = o.value(QStringLiteral("expandMaterials")).toBool(false);
+            for (const QJsonValue& dv : o.value(QStringLiteral("deviceBuildings")).toArray()) ps.deviceBuildings << dv.toString();
+            if (ps.qty <= 0.0) ps.qty = 10.0;
+            m_pageStates.insert(it.key(), ps);
+        }
+        const QString curVariant = root.value(QStringLiteral("currentVariant")).toString();
+        for (int i = 0; i < m_packs.size(); ++i) if (m_packs[i].variant == curVariant) return i;
+        return -1;
+    }
+    void closeEvent(QCloseEvent* event) override {
+        persistSession();
+        QMainWindow::closeEvent(event);
+    }
+
     void applyScale(double scale, int keepIndex) {
         double oldScale = gScale;
         bool firstBuild = (m_tabs->count() == 0);

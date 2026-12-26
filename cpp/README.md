@@ -140,6 +140,12 @@ cmake --build cpp/build/mingw
 - 对新加入的 Endfield 数据用 Python `tools/audit_plans.py endfield` 做了 40 目标×4 数量不变量压力审计：全部通过。
 - 验证：GCC13 编译通过；ctest通过；部署版最小PATH离屏 selftest PASS（PACKS10、ENDFIELD默认规划、状态保持、全部旧回归）；Endfield 100%截图重新渲染成功。
 
+### v0.14 会话状态跨重启保存（2026-12-26，goal round 12）
+
+- Round9 只做到同一次会话内切换主题/缩放不丢状态，关闭程序后仍会回到全默认。现增强：`MainWindow::closeEvent` 调用 `persistSession`，把每页 `PageState`（目标/数量/是否展开建材链/DSP 各族设备档位）与当前所在游戏页签 variant 编码为 `sessionStateV1` JSON 存入 QSettings；下次启动 `loadSession` 读取，`applyScale` 首次建页时逐页 `restoreState` 并定位上次游戏页签，随后仍只保存用户的 uiScale/theme 偏好。损坏/旧数据自动忽略并回退默认。
+- 兼容：旧存档里某 target 或设备 building 已不存在时 restore 会忽略并回退安全默认；不在 selftest/离屏截图时主动可写（只有真实关闭窗口触发持久化）。
+- 自检新增 `SESSION persistence round-trip: current=dsp target=1201 device=2303 qty=10 expand=false result=ok`，并在测试中备份/还原原有 `sessionStateV1`，不污染用户设置；部署版最小 PATH 复测 PASS，ctest通过，所有旧回归保持。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。
