@@ -18,15 +18,16 @@
 - 配方：原始 400 条，跳过活动限时配方（`availability.eventId`）21 条、无物品产出的纯发电配方 12 条、无效 0 条 → 保留 **367 条常驻物品配方**。
 - 速率：`每分投入/产出 = 单次 amount × 60 / craftingTime`；若同物品多项合并求和，保留 6 位小数。
 - 电力：建筑耗电 `powerConsumption` 记为负值（每座），例如精炼炉/粉碎机 -5、配件机 -20、反应池 -50、扩容反应池 -100；暂未建模 `producedPowerW` 正发电（纯发电配方已被排除）及不同档位设备效率。
-- 约束/缺口：未建模建筑造价（construction 为空）、科技解锁、气体环境（requiredGasEnv/producedGasEnv）、副产物供给抵扣（与 Python 核心限制一致）；**Endfield 图标尚未导入**，原型使用彩色首字兜底徽章。
+- 约束/缺口：未建模建筑造价（construction 为空）、科技解锁、气体环境（requiredGasEnv/producedGasEnv）、副产物供给抵扣（与 Python 核心限制一致）。
+- 图标：已从 `OoWJZZoO/endfield-recipes` 快照 `165138e` 的 `assets/items/*.webp` 与 `assets/facilities/*.webp` 导入并转成 128px PNG：`icons/endfield/<itemId>.png` **267/267 全部物品有图标**；设施图标 17/20（缺图设施由通用逻辑回退到主产物图标）；页签图标 `icons/games/endfield.png` 使用设施 artwork。该仓库 NOTICE 说明图标原始来源 `gameheads.gg/images/endfield/` 与 `static.warfarin.wiki/v4/itemicon/`，游戏美术不属于 MIT、版权归鹰角/GRYPHLINE；原始 NOTICE/LICENSE 副本保存在 `docs/third_party/endfield-recipes-NOTICE`、`-LICENSE`。
 
 ## 当前 C++ 原型验证
 
 - PACKS=10；`PACK endfield items=267 units=367 final=53 intermediate=172 natural=23 machine=0 norecipe=19 localized=267`。
 - 默认目标由核心自动选为 `item_Ingredient_flour_1`（面粉）：新建 1 座、电力 -5，规划正常；全部包 selftest PASS，ctest 通过。
-- 截图 `cpp/docs/prototype-endfield.png`。
+- 截图 `cpp/docs/prototype-endfield.png`、带图标的配方书 `cpp/docs/prototype-recipe-book-endfield.png`。
 
 ## 后续
 
-- 如要导入图标，需另行从来源仓库获取并保留 NOTICE 署名；本轮没打包游戏艺术。
+- 图标版权与署名见 NOTICE/`docs/third_party/`；如权利人要求移除会依 DISCLAIMER 处理。
 - 其他自动化游戏按同一流水线扩展：合法/可追溯的数据源 → `data/_dl` 快照 → `tools/make_pack_<game>.py` → `packs/<game>.json` → C++ 页签自动出现；官方分类/阶段目标/获取提示/设备档位逐步补全。

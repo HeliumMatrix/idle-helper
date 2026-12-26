@@ -127,6 +127,12 @@ cmake --build cpp/build/mingw
 - C++ 原型 main order 加 `endfield`，页签标题「终末地」（tab icon 暂时为 E 兜底徽章，物品/游戏图标尚未导入，使用中文首字彩色徽章）。PackPage 通用计算直接支持；自检 PACKS=10；`PACK endfield items=267 units=367 final=53 intermediate=172 natural=23 machine=0 norecipe=19 localized=267`；默认目标自动选 `item_Ingredient_flour_1` 面粉 → 1 座、电力 -5，`ENDFIELD default-plan ... status=ok`；其余全部回归 PASS，部署版最小PATH与ctest通过。截图 `docs/prototype-endfield.png`。
 - 文档：`docs/ENDFIELD_DATA.md` 来源链/转换口径/局限；根 README 支持游戏表新增行；DISCLAIMER 新增来源与免责声明。其他自动化游戏待逐个确认可追溯数据源与许可后按同一流水线加入；Endfield 的图标、采集提示、官方类别、设备档位、科技/气体环境后续补全。
 
+### v0.12 终末地图标导入 + 通用产线图标解析（2026-12-26，goal round 10）
+
+- 从 `OoWJZZoO/endfield-recipes` 快照 `165138e`（MIT 构建代码；美术不属于 MIT）获取 assets，Pillow 将 WebP 转成 128px PNG：`icons/endfield/` 共 **267 个物品图标（267/267 全覆盖）+ 17 个设施图标（20 设施中）**，`icons/games/endfield.png` 使用设施 artwork 作页签图标；原始 NOTICE/LICENSE 存 `docs/third_party/endfield-recipes-NOTICE` / `-LICENSE`，DISCLAIMER/ENDFIELD_DATA.md 更新归属。
+- 修复/增强 `fbcItemIcon`：当传入的是**产线 unit id**（结果建筑表 / 桑基图）时，不再直接拿 unit id 找图标变成下划线占位，而是优先用其 `building` 机器/设施图标，缺失时回退到该配方主产物物品图标，最后才用中文徽章。惠及所有游戏（如 FOUNDRY 建筑显示机器图标/产物图标、sample 显示矿机/熔炉/装配机或对应产物）。
+- 验证：编译通过；ctest通过；selftest PACKS=10、ENDFIELD默认规划正常、全部旧回归 PASS；离屏截图 `docs/prototype-endfield.png`（1480×920，2928色）与 `docs/prototype-recipe-book-endfield.png`（900×700，3474色）显示真实图标。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。

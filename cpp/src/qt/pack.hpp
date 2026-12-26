@@ -191,27 +191,42 @@ inline QPixmap fbcComposeDspTile(const QString& seed, const QImage& glyph, int s
 }
 
 inline QIcon fbcItemIcon(const PackData& pack, const QString& itemId, int size) {
-    QString path = QDir(pack.root).filePath(QStringLiteral("icons/%1/%2.png").arg(pack.key, fbcIconFile(pack, itemId)));
-    if (pack.key == QStringLiteral("dsp")) {
-        QImage img(path);
-        if (!img.isNull()) {
-            double graySum = 0.0; int opaque = 0;
-            for (int y = 0; y < img.height(); y += 2) for (int x = 0; x < img.width(); x += 2) {
-                QRgb c = img.pixel(x, y);
-                if (qAlpha(c) > 100) { graySum += qGray(c); ++opaque; }
+    auto tryIconFile = [&](const QString& key) -> QIcon {
+        QString path = QDir(pack.root).filePath(QStringLiteral("icons/%1/%2.png").arg(pack.key, key));
+        if (pack.key == QStringLiteral("dsp")) {
+            QImage img(path);
+            if (!img.isNull()) {
+                double graySum = 0.0; int opaque = 0;
+                for (int y = 0; y < img.height(); y += 2) for (int x = 0; x < img.width(); x += 2) {
+                    QRgb c = img.pixel(x, y);
+                    if (qAlpha(c) > 100) { graySum += qGray(c); ++opaque; }
+                }
+                if (opaque > 0 && graySum / opaque > 235.0) return QIcon(fbcComposeDspTile(key, img, size));
             }
-            if (opaque > 0 && graySum / opaque > 235.0) return QIcon(fbcComposeDspTile(itemId, img, size));
         }
+        QPixmap src(path);
+        if (!src.isNull()) return QIcon(src.scaled(size, size, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+        return QIcon();
+    };
+    // Units in result tables/Sankey: prefer machine/building icon, then primary output product icon, then a readable badge.
+    if (pack.units.contains(itemId)) {
+        const UnitInfo& ui = pack.units.value(itemId);
+        QIcon ic = tryIconFile(ui.building);
+        if (!ic.isNull()) return ic;
+        auto rit = pack.recipes.find(itemId.toStdString());
+        if (rit != pack.recipes.end()) {
+            for (const auto& out : rit->second.output) {
+                QString oid = QString::fromStdString(out.first);
+                ic = tryIconFile(oid);
+                if (!ic.isNull()) return ic;
+            }
+        }
+        return QIcon(fbcMakeBadge(itemId, ui.display(), size));
     }
-    QPixmap src(path);
-    if (!src.isNull()) {
-        QPixmap scaled = src.scaled(size, size, Qt::KeepAspectRatio, Qt::SmoothTransformation);
-        return QIcon(scaled);
-    }
+    QIcon ic = tryIconFile(itemId);
+    if (!ic.isNull()) return ic;
     return QIcon(fbcMakeBadge(itemId, pack.itemName(itemId), size));
 }
-
-
 inline QIcon fbcGameIcon(const QString& root, const QString& key, int size) {
     QString path = QDir(root).filePath(QStringLiteral("icons/games/%1.png").arg(key));
     QPixmap src(path);
