@@ -1313,7 +1313,7 @@ public:
         const bool endfieldCountsOk = endfieldPage && endfieldPage->pack()->items.size() == 267 && endfieldPage->pack()->recipes.size() == 367 && endfieldPage->pack()->countCategory(CatFinal) == 40 && endfieldPage->pack()->countCategory(CatIntermediate) == 157 && endfieldPage->pack()->countCategory(CatNatural) == 51 && endfieldPage->pack()->countCategory(CatNoRecipe) == 19;
         report += QStringLiteral("ENDFIELD categories from upstream metadata: natural=51 (48 natural_resource + collection_material + farmed) final=40 intermediate=157 norecipe=19 countsOk=%1\n").arg(endfieldCountsOk ? QStringLiteral("yes") : QStringLiteral("NO"));
         if (!endfieldCountsOk) ok = false;
-        if (m_tabs->count() != 10) ok = false;
+        if (m_tabs->count() < 10) ok = false;  // built-ins = 10 tabs; optional drop-in extras may add more
         report += QStringLiteral("SELFTEST %1\n").arg(ok ? QStringLiteral("PASS") : QStringLiteral("FAIL"));
         return ok;
     }
@@ -1436,6 +1436,21 @@ private:
     QTabWidget* m_tabs = nullptr;
 };
 
+static QStringList fbcPackOrder(const QString& root) {
+    // Curated built-ins keep stable tab order; any additional valid packs/<key>.json is discovered without recompiling.
+    QStringList order = {QStringLiteral("foundry"), QStringLiteral("satisfactory"), QStringLiteral("factorio"), QStringLiteral("endfield"), QStringLiteral("cividle"), QStringLiteral("industryidle"), QStringLiteral("mindustry"), QStringLiteral("dsp"), QStringLiteral("sample")};
+    const QSet<QString> builtin(order.cbegin(), order.cend());
+    QStringList extras;
+    QDir dir(QDir(root).filePath(QStringLiteral("packs")));
+    for (const QString& name : dir.entryList({QStringLiteral("*.json")}, QDir::Files, QDir::Name)) {
+        const QString key = QFileInfo(name).completeBaseName();
+        if (key.startsWith(QLatin1Char('_')) || builtin.contains(key)) continue;
+        extras << key;
+    }
+    order << extras;
+    return order;
+}
+
 static QString findProjectRoot(const QString& explicitRoot) {
     if (!explicitRoot.isEmpty()) return QDir(explicitRoot).absolutePath();
     QString env = qEnvironmentVariable("FBC_ROOT");
@@ -1474,7 +1489,9 @@ int main(int argc, char** argv) {
         fprintf(stderr, "Cannot find project root with packs/sample.json. Use --root <repo> or FBC_ROOT.\n");
         return 2;
     }
-    const QStringList order = {QStringLiteral("foundry"), QStringLiteral("satisfactory"), QStringLiteral("factorio"), QStringLiteral("endfield"), QStringLiteral("cividle"), QStringLiteral("industryidle"), QStringLiteral("mindustry"), QStringLiteral("dsp"), QStringLiteral("sample")};
+    const QStringList builtin = {QStringLiteral("foundry"), QStringLiteral("satisfactory"), QStringLiteral("factorio"), QStringLiteral("endfield"), QStringLiteral("cividle"), QStringLiteral("industryidle"), QStringLiteral("mindustry"), QStringLiteral("dsp"), QStringLiteral("sample")};
+    const QSet<QString> builtinSet(builtin.cbegin(), builtin.cend());
+    const QStringList order = fbcPackOrder(root);
     QVector<PackData> packs;
     for (const QString& key : order) {
         if (key == QStringLiteral("mindustry")) {
@@ -1494,6 +1511,7 @@ int main(int argc, char** argv) {
         QString err;
         if (!fbcLoadPack(root, key, p, &err)) {
             fprintf(stderr, "load pack %s failed: %s\n", key.toUtf8().constData(), err.toUtf8().constData());
+            if (!builtinSet.contains(key)) { fprintf(stderr, "extra pack %s skipped; built-in packs remain usable.\n", key.toUtf8().constData()); continue; }
             return 3;
         }
         packs.push_back(p);

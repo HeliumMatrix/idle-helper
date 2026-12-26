@@ -173,6 +173,12 @@ cmake --build cpp/build/mingw
 - 用户第一次切到「流向图（桑基）」不一定知道色块含义；在提示行补充「颜色：原料/自然 青绿、中间产物 靛蓝、最终产物 琥珀、建筑 蓝色」并保留连线带宽=每周期额定流量、悬停节点汇总、大方案可滚动说明。无需额外图例面板，不增加布局负担。
 - 构建、核心 ctest、部署版最小PATH selftest全部通过（本轮只改提示文案）。
 
+### v0.20 数据包即插即用发现与扩展兼容（2026-12-26，goal round 19，新目标）
+
+- 之前所谓「加入 packs/<game>.json 就自动出现」并不完全真实：`main.cpp` 里写死了 `order` 列表，每加一个游戏都要改 C++ 重新编译。现新增 `fbcPackOrder(root)`：保留 9 个内置 key 的稳定展示顺序（其中 Mindustry 两星球变体），随后扫描 `packs/*.json` 自动追加未被列出的合法新包（忽略 `_` 开头模板/草稿），无需修改代码或重编译。
+- 兼容/健壮性：内置包加载失败仍是启动错误；**额外 drop-in 包 JSON 损坏/加载失败只输出 stderr 警告并跳过，不影响内置包正常启动**。自检页签数断言从 `==10` 改为 `>=10`，为未来插件包留空间。现有 packs JSON 格式、QSettings 旧字段与 sessionStateV1 回退策略均不变。
+- 验证：GCC13 构建、ctest、部署版最小PATH selftest 全过（PACKS10）。另用 `ops_write_file` 生成临时 `packs/zz_smoke_dropin.json`（复制 sample 改 key），离屏 selftest 自动发现为 **PACKS 11，SELFTEST PASS**；测试后已用 `ops_remove` 清理，无临时文件残留。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。
