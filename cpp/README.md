@@ -162,6 +162,12 @@ cmake --build cpp/build/mingw
 - 之前主窗口只有 `Ctrl+,` 打开设置；现新增 `Ctrl+F` 直接打开当前游戏页签的配方书搜索（调用现有 `showRecipeBook`），以及 `Alt+1`…`Alt+9`、`Alt+0` 直接跳到第 1…10 个游戏页签（顺序按当前标签栏，可拖动排序）。
 - 自检新增 `SHORTCUTS find=Ctrl+F tabHops=10/10`；部署版最小PATH、ctest及全部旧回归通过。`python -m unittest discover -s tests -q` 113 tests OK（新 Endfield 包未破坏 Python 版旧测试）。
 
+### v0.18 游戏化文案清理：自然资源标题不再只写「自然方块」（2026-12-26，goal round 16）
+
+- 新增终末地后，配方书仍把自然资源统一写成「自然资源（自然方块）」——这是 Mindustry 专有说法；Factorio/DSP/Satisfactory/Endfield 等展示都不准确。现按游戏定制标题：Mindustry 保持「自然资源（自然方块）」，Endfield 为「自然资源（野生 / 种植 / 抽取）」（对应其官方 natural_resource 包含矿、液体、种子、作物），其余游戏统一简洁「自然资源」。筛选按钮仍为「自然资源 N」。
+- 主界面顶部版本徽章从早期「C++ / Qt 6 原型 0.2」改为「C++ / Qt 6 原生原型 · 多游戏」，不再显得停留在最初原型阶段。
+- 重渲染终末地配方书截图 `cpp/docs/prototype-recipe-book-endfield.png`（900×700）；编译、ctest、部署版最小PATH selftest 全过，所有旧回归保持通过。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。

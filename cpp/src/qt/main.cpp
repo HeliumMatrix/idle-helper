@@ -298,7 +298,8 @@ private:
             child->setHidden(!show);
             if (show) ++visible[cat];
         }
-        const QString titles[6] = {QStringLiteral("最终产物 / 阶段目标"), QStringLiteral("中间产物"), QStringLiteral("自然资源（自然方块）"), QStringLiteral("建筑与机器"), QStringLiteral("暂无配方"), QStringLiteral("特殊获取（不可合成）")};
+        const QString naturalTitle = m_pack->key == QStringLiteral("mindustry") ? QStringLiteral("自然资源（自然方块）") : (m_pack->key == QStringLiteral("endfield") ? QStringLiteral("自然资源（野生 / 种植 / 抽取）") : QStringLiteral("自然资源"));
+        const QString titles[6] = {QStringLiteral("最终产物 / 阶段目标"), QStringLiteral("中间产物"), naturalTitle, QStringLiteral("建筑与机器"), QStringLiteral("暂无配方"), QStringLiteral("特殊获取（不可合成）")};
         for (int c = 0; c < 6; ++c) {
             m_parent[c]->setHidden(visible[c] == 0);
             m_parent[c]->setText(0, QStringLiteral("%1（%2）").arg(titles[c]).arg(visible[c]));
@@ -1168,7 +1169,7 @@ public:
         titleCol->addWidget(title);
         titleCol->addWidget(sub);
         hl->addLayout(titleCol, 1);
-        auto* badge = new QLabel(QStringLiteral("C++ / Qt 6 原型 0.2"));
+        auto* badge = new QLabel(QStringLiteral("C++ / Qt 6 原生原型 · 多游戏"));
         badge->setObjectName(QStringLiteral("versionBadge"));
         hl->addWidget(badge, 0, Qt::AlignVCenter);
         auto* settingsBtn = new QPushButton(QStringLiteral("设置"));
