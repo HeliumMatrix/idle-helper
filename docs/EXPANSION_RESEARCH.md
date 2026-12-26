@@ -7,7 +7,7 @@
 | 候选 | 上游/数据形态 | 许可 | 评估与阻碍 | 结论 |
 |---|---|---|---|---|
 | Captain of Industry | `doubleaxe/daxfb-calculator`，`data/coi/parsed/data.json` 597KB：361 items、122 recipeDictionaries、691 recipes | 仓库 MIT | 数据完整但仅英文 Label；recipes 含 Worker/Maintenance 消耗、MechPower/Electricity 虚拟产物与 56 条 Contract 贸易配方，需要剔除虚拟流/合同并处理电力正产出；没有官方中文名称，直接机翻会冒充官方，不符合现有汉化口径 | 暂缓，等中文术语来源/或明确允许英文未汉化 pack 后再做 |
-| Evospace | 同仓库 `data/evospace/parsed/data.json` 1.07MB：54 recipe dictionaries、714 items；另有 `images.png` 图集 | 仓库 MIT | 数据可解析且为真正自动化工厂游戏，但 714 items 只有英文 Label；剔除 Constructor/Deconstructor 946 条建筑蓝图配方与 93 条无物品产出条目后仍有 301 条生产配方/234 物品，含 Builder 类物品；更重要的是上游 `calculator.ts` 表明产速=`count*unitMul*1.5^tierDiff*20/Ticks`（每档机器 +50% 速，还有 pump 特殊档位表），Our pack schema only unit rate without tier multiplier, naive amount/Ticks would be wrong | 暂缓；需要先支持机器档位倍率/unitMul 建模后再转换 |
+| Evospace | 同仓库 `data/evospace/parsed/data.json` 1.07MB：54 recipe dictionaries、714 items；另有 `images.png` 图集 | 仓库 MIT | 数据可解析且为真正自动化工厂游戏。已实测落地为**实验性数据包**：剔除蓝图/无物品产出后剩301条基础配方/234物料/146种机器档位，按上游产速公式展开为1786个固定速率 unit；当前全英文、无图标、未建模资源/电力/造价，详见 `docs/EVOSPACE_DATA.md` | ✅ 已落地实验性支持（Round34），继续补质量/汉化/建模 |
 | Techtonica | `rhys-ender/techtonica-calculator`（GPL-3.0）含 extractor 从本机游戏读取 asset，但仓库未提交配方 output；`maxime-lucas/techtonica-calculator` 无 license 且数据硬编码 TS | GPL-3.0 / 无许可 | 没有独立可再分发的干净数据文件；后者缺乏许可不宜复用 | 暂不采用 |
 | Anno 1800 | `NiHoel/Anno1800Calculator` ★119、MIT；另有多个 MIT 计算器 | MIT | 数据可能可提取，但属于城市/生产链模拟而非典型传送带自动化工厂，物品链/人口需求模型与当前单目标 recipe planner 不完全同构 | 候选池，优先级低于纯自动化工厂 |
 | Oxygen Not Included | `david-j-lee/oni-calc`（MIT）、`ChrisBeaumont/oni`（MIT）等 | MIT | 元素/相变/气压/复制人系统与普通配方差异大，数据可能是 Python/JS 模型不可直接映射 packs schema | 候选池，需单独建模 |
@@ -22,6 +22,6 @@
 
 ## 下一步排序
 
-1. 先做「英文可用、明确标未汉化」的通用导入能力，再考虑 Evospace / Captain of Industry 这类 MIT 数据无中文的包；保持不把机翻当官方。
+1. Evospace 已作为首个「英文可用、明确标未汉化 + 未建模 KPI 显示 —」实验性包落地；Captain of Industry 仍待清洗 Worker/Maintenance/虚拟电力与 Contract 后再评估。
 2. 若用户偏好中文完整度，优先寻找带官方中文/官方 Wiki 的新游戏，而不是为了数量堆英文包。
 3. Factorio Mod 支持作为独立里程碑，先做单 Mod 数据来源与许可审计。
