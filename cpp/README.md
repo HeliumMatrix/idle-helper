@@ -257,6 +257,11 @@ cmake --build cpp/build/mingw
 - 数据包自动发现生效：无需改 C++ 列表，selftest 现在 **PACKS 11**；`PACK evospace items=234 units=1786 final=53 intermediate=161 natural=20 machine=0 norecipe=0 localized=0`；默认目标 `AluminiumBlockStaticItem` Aluminium Block → 8座。新增自检 `EVOSPACE experimental: target=AluminiumBlockStaticItem buildings=8 powerModel=no constructionModel=no KPI-dash=yes summaryHonest=yes result=ok`。
 - 验证：`check_packs.py evospace` OK（234/146/1786/214/0问题）；`audit_plans.py evospace` 40目标×4数量全部通过；CTest **2/2 passed**（Qt offscreen selftest ~3s）；截图 `cpp/docs/prototype-evospace.png`，文档 `docs/EVOSPACE_DATA.md`，根 README 支持表与 DISCLAIMER 已更新。
 
+### v0.34 Evospace 文档同步与旧测试复验（2026-12-26，goal round 35）
+
+- 更新 `docs/EXPANSION_RESEARCH.md`：Evospace 从「暂缓」改为已落地实验性支持，并更新下一步排序（Captain of Industry 仍待清洗）。
+- 验证新增 Evospace 数据包未破坏旧 Python 版：`python -m unittest discover -s tests -q` → **Ran 113 tests, OK**；`tools/check_packs.py` 10 packs OK；CTest 2/2 passed（11 个 C++ 页签）。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。
