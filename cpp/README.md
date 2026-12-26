@@ -56,7 +56,7 @@ cmake --build cpp/build/mingw
 ### v0.2 仍待做
 
 - ~~Mindustry 两星球混用~~ → **已在 goal round 4 修复**：见下方 v0.4 说明；旧条目仅保留作历史记录。
-- 桑基图尚未迁回 C++/Qt（目前仍只有 KPI/建筑表/建材表）。
+- ~~桑基图尚未迁回 C++/Qt~~ → 已在 goal round 6 恢复原生流向图页签（见 v0.6）；导出 SVG/PNG 与点击节点联动仍待做。
 - 各游戏原图标：现有图标来源是 Wiki/官方仓库/客户端提取/自生成 badge；FOUNDRY 116、Satisfactory 全有 Wiki 图、Factorio 17、CivIdle 97、Industry Idle 全部 87、DSP 84、sample 4 仍是生成的 badge 占位，需要后续从各游戏原资源/官方资料补齐。
 - ID 展示目前直接用数据包的物品 id（DSP 为游戏内部数字 id、FOUNDRY `_base_*` 等）；需逐个核对提取脚本是否改写了原游戏标识，再决定显示/映射。
 - 产物与机器只做了大类拆分，机器尚未按冶炼/装配/化工/物流等进一步分类；游戏阶段目标清单目前只补了 DSP，其他游戏需人工/数据补全。
@@ -83,6 +83,13 @@ cmake --build cpp/build/mingw
 - 没把表格里的加粗字误当物品名：如 steam-engine 的 `{{Translation|Steam engine}}` 仍未翻译，就拒收而不是取后面的「输出电力」；iron-plate/water/gear wheel 等 128 项保留英文并标「未汉化」。前期宽松提取曾误收「煤炭消耗」「Empty barrel配方：」，已废弃并改为只认首段第一个加粗术语。
 - `fbcLoadPack` 合并 `knowledge/i18n/<pack>.json` 且只补缺失项；`ItemInfo` 记录 `zhFromOfficialWiki/zhSourceTitle/zhSourceRevision`。配方书/主界面目标信息 tooltip 标明译名来源与 revision；搜索仍支持英文名、中文名、id 别名。
 - 自检：`FACTORIO wiki-zh localized=66/194 iron-ore=铁矿 rev=222231 untranslated-fallback(steam-engine)=en`，PASS；其余 selftest 全过。截图 `docs/prototype-recipe-book-factorio-zh.png`。
+
+### v0.6 恢复原生桑基流向图（2026-12-26，goal round 6）
+
+- 新增 `cpp/src/qt/sankey_widget.hpp`（纯 Qt QPainter 绘制，无第三方依赖）：按方案结果自动计算资源/建筑拓扑列：无投入产线/原料在左，沿「建筑 → 产出物料 → 下一层建筑」向右展开；节点按物料类别着色（原料青绿、中间产物靛蓝、最终产物/外供琥珀、建筑蓝色），连线为贝塞尔曲线带，宽度与每周期额定流量成比例；节点显示名称与周期流量/座数，悬停显示输入/输出汇总。
+- 右侧结果区改为内嵌两个视图页签：`明细视图`（原 KPI + 建筑表 + 建材表不变）与 `流向图（桑基）`。流向图放在透明背景滚动区，较大链路可滚动画布；完全离线下实时计算，切换数量/勾选建材扩建会同步刷新。命令行 `--view sankey` 可直接打开该页截图。
+- 当前定位为**桑基原型**：采用各产线额定产能的总流量（含取整带来的富余产出），用于看结构/上下游，不等于最终消费结算；尚未实现旧 Python 版导出的 SVG/PNG 文件或点击节点切换目标。
+- 自检新增 `SANKEY sample nodes=6 edges=5`（mine::ore→ore→smelter::plate→plate→assembler::gear→gear 链），PASS；部署版最小 PATH 复测 PASS，ctest 通过。截图 `cpp/docs/prototype-sankey-sample.png`（浅色 100%）、`cpp/docs/prototype-sankey-factorio-dark.png`（Factorio 暗色）。
 
 ## 尚未完成 / 下一步
 

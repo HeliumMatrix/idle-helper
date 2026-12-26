@@ -4,6 +4,7 @@
 // localization status, and native animated movable game tabs.
 #include "theme.hpp"
 #include "pack.hpp"
+#include "sankey_widget.hpp"
 #include <QAbstractItemView>
 #include <QApplication>
 #include <QButtonGroup>
@@ -19,6 +20,7 @@
 #include <QMainWindow>
 #include <QPushButton>
 #include <QSettings>
+#include <QScrollArea>
 #include <QScreen>
 #include <QGuiApplication>
 #include <QShortcut>
@@ -676,7 +678,28 @@ public:
         split->setStretchFactor(0, 3);
         split->setStretchFactor(1, 2);
         split->setSizes({S(580), S(390)});
-        right->addWidget(split, 1);
+        m_viewTabs = new QTabWidget;
+        m_viewTabs->setDocumentMode(true);
+        m_viewTabs->setFocusPolicy(Qt::NoFocus);
+        m_sankey = new SankeyWidget(pack);
+        m_sankey->setUiScale(gScale);
+        auto* flowPage = new QWidget;
+        auto* flowLay = new QVBoxLayout(flowPage);
+        flowLay->setContentsMargins(S(16), S(10), S(16), S(8));
+        flowLay->setSpacing(S(4));
+        auto* flowHint = new QLabel(QStringLiteral("流向图（桑基原型）· 色块 = 资源 / 建筑，连线带宽 = 每周期额定流量；悬停节点可看汇总，较大方案可滚动查看"));
+        flowHint->setObjectName(QStringLiteral("hint"));
+        flowHint->setWordWrap(true);
+        flowLay->addWidget(flowHint);
+        auto* flowScroll = new QScrollArea;
+        flowScroll->setWidgetResizable(true);
+        flowScroll->setFrameShape(QFrame::NoFrame);
+        flowScroll->setStyleSheet(QStringLiteral("QScrollArea{background:transparent;} QScrollArea > QWidget > QWidget{background:transparent;}"));
+        flowScroll->setWidget(m_sankey);
+        flowLay->addWidget(flowScroll, 1);
+        m_viewTabs->addTab(split, QStringLiteral("明细视图"));
+        m_viewTabs->addTab(flowPage, QStringLiteral("流向图（桑基）"));
+        right->addWidget(m_viewTabs, 1);
 
         rootLay->addWidget(left);
         rootLay->addLayout(right, 1);
@@ -689,6 +712,8 @@ public:
 
     const PackData* pack() const { return m_pack; }
     const fbc::PlanResult& lastResult() const { return m_last; }
+    void showFlow() { if (m_viewTabs) m_viewTabs->setCurrentIndex(1); }
+    SankeyWidget* sankey() const { return m_sankey; }
     void selectTargetForTest(const QString& id) { setTarget(id, false); runPlan(); }
 
     bool selftest(QString& report) {
@@ -731,6 +756,10 @@ public:
             m_expand->setChecked(true);
             if (m_last.total_buildings() != 16) return false;
             m_expand->setChecked(false);
+            const int sn = m_sankey ? m_sankey->nodeCount() : -1;
+            const int se = m_sankey ? m_sankey->edgeCount() : -1;
+            report += QStringLiteral("SANKEY sample nodes=%1 edges=%2\n").arg(sn).arg(se);
+            if (sn != 6 || se != 5) return false;
         }
         return true;
     }
@@ -905,6 +934,7 @@ private:
             m_byproductLabel->setText(QStringLiteral("副产物（不计入供给）：") + parts.join(QStringLiteral("，")));
             m_byproductLabel->show();
         }
+        if (m_sankey) m_sankey->setPlan(m_last);
     }
 
     QString m_root;
@@ -929,6 +959,8 @@ private:
     QLabel* m_buildEmpty = nullptr;
     QLabel* m_materialEmpty = nullptr;
     QLabel* m_byproductLabel = nullptr;
+    QTabWidget* m_viewTabs = nullptr;
+    SankeyWidget* m_sankey = nullptr;
     AcquisitionMap m_acq;
     QFrame* m_acqCard = nullptr;
     QLabel* m_acqTitle = nullptr;
@@ -1018,6 +1050,7 @@ public:
         return -1;
     }
     void selectPack(const QString& key) { int i = pageIndex(key); if (i >= 0) m_tabs->setCurrentIndex(i); }
+    void showFlowFor(const QString& key) { PackPage* p = key.isEmpty() ? nullptr : pageFor(key); if (!p) p = dynamic_cast<PackPage*>(m_tabs->currentWidget()); if (p) p->showFlow(); }
     void showRecipeBook(const QString& key, const QString& initial) {
         PackPage* page = pageFor(key);
         if (!page) return;
@@ -1135,7 +1168,7 @@ int main(int argc, char** argv) {
     QCoreApplication::setOrganizationName(QStringLiteral("FactoryBalancingCalculator"));
     QCoreApplication::setApplicationName(QStringLiteral("FactoryBalancingCalculatorQtPrototype"));
 
-    QString explicitRoot, screenshotPath, dialogScreenshotPath, reportPath, packKey;
+    QString explicitRoot, screenshotPath, dialogScreenshotPath, reportPath, packKey, viewName;
     double forcedScale = -1.0;
     int forcedDark = -1;
     bool selftest = false;
@@ -1147,6 +1180,7 @@ int main(int argc, char** argv) {
         else if (args[i] == QStringLiteral("--dialog-screenshot") && i + 1 < args.size()) dialogScreenshotPath = args[++i];
         else if (args[i] == QStringLiteral("--scale") && i + 1 < args.size()) forcedScale = args[++i].toDouble() / 100.0;
         else if (args[i] == QStringLiteral("--theme") && i + 1 < args.size()) forcedDark = (args[++i].toLower() == QStringLiteral("dark")) ? 1 : 0;
+        else if (args[i] == QStringLiteral("--view") && i + 1 < args.size()) viewName = args[++i].toLower();
         else if (args[i] == QStringLiteral("--pack") && i + 1 < args.size()) packKey = args[++i];
         else if (args[i] == QStringLiteral("--report") && i + 1 < args.size()) reportPath = args[++i];
     }
@@ -1194,6 +1228,7 @@ int main(int argc, char** argv) {
     if (!appIcon.isNull()) app.setWindowIcon(appIcon);
     MainWindow win(root, packs, scale, dark);
     if (!packKey.isEmpty()) win.selectPack(packKey);
+    if (viewName == QStringLiteral("sankey")) win.showFlowFor(packKey);
     if (selftest) {
         QString report;
         bool ok = win.runSelftest(report);
