@@ -226,6 +226,12 @@ cmake --build cpp/build/mingw
 - main 在识别 `--selftest` 后、构造任何 QSettings 前切换到独立命名空间：org `FactoryBalancingCalculatorSelfTest` / app `QtPrototypeSelfTest`。真实交互启动（含主题、缩放、会话、窗口几何）仍用原命名空间，用户既有设置不受影响；自动测试无论通过/失败/被终止都不会污染真实用户配置。
 - 验证：GCC13 编译通过；`ctest --test-dir cpp/build/mingw --output-on-failure` **2/2 passed**（core 0.01s、Qt selftest 2.64s），报告含 PACKS10、SOURCE dialog、SUMMARY、SELFTEST PASS；部署版最小PATH selftest继续 PASS。
 
+### v0.29 构建脚本跨编译器兼容：GCC 专属 UTF-8 编译选项不再套给 Clang（2026-12-26，goal round 28）
+
+- 复查 CMake 可移植性：`fbc_qt` 原先对一切非 MSVC 编译器都加 `-finput-charset=UTF-8 -fexec-charset=UTF-8`，这是 GCC 选项；Clang（尤其 macOS/Xcode Clang）对字符集参数支持不同，可能产生未知参数警告甚至构建失败。中文源码字面量需要 UTF-8，但不能用 GCC 专属参数换跨平台构建风险。
+- 现在分支：MSVC 保持 `/utf-8 /W3`；`CMAKE_CXX_COMPILER_ID STREQUAL GNU`（MinGW/Linux GCC）保持 UTF-8 字符集参数 + `-Wall -Wextra`；其他编译器（Clang/AppleClang）只加通用的 `-Wall -Wextra`，其源码/执行字符集默认 UTF-8。纯核心 target 仍只要求标准 C++17，无 Qt/平台依赖。
+- 验证：重新 CMake Ninja 配置成功、构建无错误警告；`ctest` **2/2 passed**（core 0.01s、Qt selftest 2.02s），既有全部回归保持通过。注：本机只有 GCC/MinGW 实测，Clang/macOS 分支为静态兼容修正，仍待对应平台真机构建验证。
+
 ## 尚未完成 / 下一步
 
 1. 继续打磨 Qt UI：真实运行反馈、主题/暗色模式、空状态/提示、表格列宽自适应、键盘导航、页签拖拽的进一步插入指示。
